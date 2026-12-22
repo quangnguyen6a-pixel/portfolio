@@ -2,6 +2,7 @@
   "slug": "umc",
   "order": 4,
   "color": "shutter",
+  "art": "pulse",
   "type": "Course project, pitched to the client",
   "client": "University Medical Centre HCMC",
   "question": "How does a hospital mark 30 years and keep patients in treatment?",

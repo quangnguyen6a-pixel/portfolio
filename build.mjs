@@ -1,6 +1,7 @@
 // Turns the files in content/ into a finished website in dist/.
 // Run with: node build.mjs (Node 18 or newer, nothing to install)
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { art } from "./art.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const esc = (value) =>
@@ -17,7 +18,7 @@ const bySlug = Object.fromEntries(projects.map((project) => [project.slug, proje
 
 // The Q: the inside of the ring has radius 40 in a 100 by 100 box
 const qMark = (className = "q-mark") => `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
-  <circle cx="50" cy="50" r="45"/><path d="M70 70 106 106"/></svg>`;
+  <circle cx="50" cy="50" r="45" pathLength="1"/><path d="M70 70 106 106" pathLength="1"/></svg>`;
 
 const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE html>
 <html lang="en">
@@ -34,6 +35,7 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="${root}style.css">
+  <link rel="stylesheet" href="${root}motion.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +48,8 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
     </nav>
   </header>
   <main id="main">${body}</main>
-  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>${script}
+  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
+  <script src="${root}motion.js"></script>${script}
 </body>
 </html>
 `;
@@ -55,7 +58,7 @@ const block = (project, root) => `
       <a class="block ${esc(project.color)}" href="${root}work/${esc(project.slug)}.html">
         <span class="block-client">${esc(project.client)}</span>
         <h3 class="question">${esc(project.question)}</h3>
-        <span class="block-foot"><span><strong>${esc(project.answer)}</strong><br>${esc(project.type)}</span>${qMark()}</span>
+        <span class="block-foot"><span><strong>${esc(project.answer)}</strong><br>${esc(project.type)}</span>${art[project.art] ?? qMark()}</span>
       </a>`;
 
 const contactLinks = ({ email, linkedin, cv }) =>
@@ -120,10 +123,13 @@ const home = page({
     </section>
 
     <section class="contact mai" id="contact">
-      <h2>Have a question for Q?</h2>
-      <ul>
+      <div>
+        <h2>Have a question for Q?</h2>
+        <ul>
           ${contactLinks(site.contact)}
-      </ul>
+        </ul>
+      </div>
+      ${qMark("contact-q")}
     </section>
   `,
 });
@@ -134,8 +140,9 @@ const casePage = (project, next) => page({
   root: "../",
   body: `
     <div class="case-hero ${esc(project.color)}">
-      <p>${esc(project.client)}</p>
-      <h1 class="question">${esc(project.question)}</h1>
+      <div><p>${esc(project.client)}</p>
+        <h1 class="question">${esc(project.question)}</h1></div>
+      ${art[project.art] ?? ""}
     </div>
     <dl class="facts">${Object.entries({ ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}

@@ -7,6 +7,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Câu mở đầu, kỹ năng, kinh nghiệm, liên hệ | `content/site.json` |
 | Một dự án | `content/projects/<tên>.json` |
 | Màu, font, bố cục | `src/style.css` |
+| Chuyển động | `src/motion.css` và `src/motion.js` |
+| Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
 | CV | `public/docs/` |
 
@@ -20,7 +22,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
 
-**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung. Màu có sẵn: `mai`, `tile`, `thanhlong`, `shutter`, `brick`.
+**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, bỏ trống thì hiện chữ Q. Màu có sẵn: `mai`, `tile`, `thanhlong`, `shutter`, `brick`.
 
 ## Đưa lên mạng
 

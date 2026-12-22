@@ -160,6 +160,7 @@ strong { font-weight: 500; }
 .block:first-child .question { font-size: clamp(2.125rem, 5.6vw, 5.25rem); }
 .block:hover .question { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .block-foot { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: auto; }
+.block-foot .art { flex: none; width: clamp(7rem, 13vw, 11.5rem); }
 .block-foot .q-mark { flex: none; width: 2.5rem; margin: 0 0.5rem 0.5rem 0; transition: rotate 0.25s; }
 .block:hover .q-mark, .block:focus-visible .q-mark { rotate: -45deg; }
 
@@ -174,14 +175,16 @@ strong { font-weight: 500; }
 .prose ul { padding-left: 1.2em; list-style: disc; }
 .prose li + li { margin-top: 0.6rem; }
 
-.contact { padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+.contact { display: grid; gap: 2.5rem; padding: clamp(3rem, 7vw, 6rem) var(--gutter); overflow: clip; }
+.contact-q { justify-self: end; width: 7rem; margin-right: 0.75rem; }
 .contact h2 { text-wrap: balance; font-size: clamp(2.125rem, 5.6vw, 5.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 .contact ul { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.2vw, 1.625rem); }
 .contact li + li { margin-top: 0.5rem; }
 .contact a { overflow-wrap: anywhere; }
 
 /* ---------- Project page ---------- */
-.case-hero { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+.case-hero { display: grid; gap: 2rem 3rem; align-items: center; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+.case-hero .art { width: 9.5rem; }
 .case-hero .question { max-width: 18ch; margin-top: 1rem; font-size: clamp(2.375rem, 6.4vw, 6rem); }
 .facts {
   display: grid;
@@ -206,7 +209,13 @@ strong { font-weight: 500; }
   .hero-layer { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
   .intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .block:first-child { grid-column: 1 / -1; }
+  .block:first-child { position: relative; grid-column: 1 / -1; min-height: clamp(20rem, 32vw, 30rem); }
+  .block:first-child .question { max-width: 14ch; }
+  .block:first-child .art { position: absolute; top: 50%; right: var(--gutter); width: clamp(13rem, 24vw, 23rem); translate: 0 -50%; }
+  .case-hero { grid-template-columns: minmax(0, 1fr) auto; }
+  .case-hero .art { width: clamp(12rem, 22vw, 21rem); }
+  .contact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .contact-q { width: clamp(9rem, 17vw, 16rem); margin-right: 1.5rem; }
   .block:nth-child(even) { padding-right: 3rem; }
   .block:nth-child(odd):not(:first-child) { padding-left: 3rem; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }

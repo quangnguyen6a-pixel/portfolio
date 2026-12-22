@@ -2,6 +2,7 @@
   "slug": "savills",
   "order": 2,
   "color": "tile",
+  "art": "search",
   "type": "Internship",
   "client": "Savills Vietnam",
   "question": "How do you make property advice worth finding?",
