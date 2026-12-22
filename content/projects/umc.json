@@ -1,0 +1,32 @@
+{
+  "slug": "umc",
+  "order": 4,
+  "color": "shutter",
+  "type": "Course project, pitched to the client",
+  "client": "University Medical Centre HCMC",
+  "question": "How does a hospital mark 30 years and keep patients in treatment?",
+  "answer": "First runner up, IMC plan",
+  "facts": {
+    "Role": "Client pitch team, RMIT IMC course",
+    "When": "Jul 2024 to Sep 2024",
+    "Result": "First runner up"
+  },
+  "sections": [
+    {
+      "heading": "The brief",
+      "text": "University Medical Centre HCMC was celebrating 30 years of medical excellence. Alongside the anniversary, our plan took on a quieter problem: patients who stop treatment before they should."
+    },
+    {
+      "heading": "What we made",
+      "points": [
+        "An integrated marketing communications plan for the anniversary.",
+        "A parallel social marketing plan on treatment discontinuation, across traditional and digital channels."
+      ]
+    },
+    {
+      "heading": "The result",
+      "text": "We reached the final client pitch as one of ten finalists from a field of more than 500 students, and were named first runner up for best IMC plan and creative strategy."
+    }
+  ],
+  "images": []
+}

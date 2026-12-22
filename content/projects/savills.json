@@ -1,0 +1,29 @@
+{
+  "slug": "savills",
+  "order": 2,
+  "color": "tile",
+  "type": "Internship",
+  "client": "Savills Vietnam",
+  "question": "How do you make property advice worth finding?",
+  "answer": "SEO and content in Vietnamese",
+  "facts": {
+    "Role": "Marketing and Communications Intern",
+    "When": "2026",
+    "Focus": "SEO and content"
+  },
+  "sections": [
+    {
+      "heading": "The work",
+      "text": "I worked on articles that help people understand property in Vietnam, from choosing where to live to looking after a factory."
+    },
+    {
+      "heading": "What I made",
+      "points": [
+        "Audited and rewrote a Vietnamese guide to urban areas in Ho Chi Minh City after the 2025 boundary changes.",
+        "Wrote search articles on factory management, supported by Vietnamese regulatory sources.",
+        "Made infographics that explain technical topics in Vietnamese."
+      ]
+    }
+  ],
+  "images": []
+}

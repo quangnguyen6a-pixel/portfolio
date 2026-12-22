@@ -1,0 +1,227 @@
+/* ---------- Fonts (stored in the project, both cover Vietnamese) ---------- */
+@font-face { font-family: "Bitter"; src: url("fonts/bitter.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("fonts/firasans-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("fonts/firasans-500.woff") format("woff"); font-weight: 500; font-display: swap; }
+
+/* ---------- Colours and sizes: change the look of the whole site here ---------- */
+:root {
+  color-scheme: light;
+  --ink: #1f1b3a;
+  --soft-ink: #56526e;
+  --paper: #ffffff;
+  --line: #d5d3df;
+
+  --mai: #f8c22e;       /* apricot blossom */
+  --tile: #9fc4f3;      /* cement floor tiles */
+  --thanhlong: #f394b7; /* dragon fruit */
+  --shutter: #84cbaa;   /* old window shutters */
+  --brick: #f4936a;     /* roof tiles */
+  --q: #e23d78;         /* the Q itself */
+
+  --display: "Bitter", Georgia, serif;
+  --body: "Fira Sans", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+.mai { background-color: var(--mai); }
+.tile { background-color: var(--tile); }
+.thanhlong { background-color: var(--thanhlong); }
+.shutter { background-color: var(--shutter); }
+.brick { background-color: var(--brick); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--body);
+}
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+strong { font-weight: 500; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 5; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); }
+
+.q-mark, .lens-ring { overflow: visible; fill: none; stroke: var(--ink); stroke-width: 10; }
+.q-mark path, .lens-ring path { stroke-width: 15; }
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 1.25rem var(--gutter);
+}
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header nav { display: flex; gap: 1.5rem; }
+.site-name { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 500; }
+.site-name .q-mark { width: 1.1rem; stroke-width: 18; }
+.site-name .q-mark path { stroke-width: 22; }
+.site-footer { padding: 1.5rem var(--gutter); color: var(--soft-ink); font-size: 1rem; }
+
+/* ---------- Hero: two headlines, one Q ---------- */
+.hero {
+  --r: 4.25rem;
+  --home-x: calc(100% - 7.5rem);
+  --home-y: calc(100% - 6.75rem);
+  --x: var(--home-x);
+  --y: var(--home-y);
+  position: relative;
+  display: grid;
+  overflow: clip;
+}
+.hero-layer {
+  grid-area: 1 / 1;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 13.5rem;
+}
+.hero-vi {
+  background: var(--mai);
+  clip-path: circle(var(--r) at var(--x) var(--y));
+}
+.hero.is-vi .hero-vi { clip-path: circle(150vmax at var(--x) var(--y)); }
+.hello {
+  position: absolute;
+  left: var(--home-x);
+  top: var(--home-y);
+  translate: -50% -55%;
+  font-family: var(--display);
+  font-size: calc(var(--r) * 0.5);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.hero.is-vi .hello { visibility: hidden; }
+.headline {
+  max-width: 17ch;
+  font-family: var(--display);
+  font-size: clamp(2.375rem, 6.1vw, 6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.lens {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  translate: -50% -50%;
+  cursor: pointer;
+  touch-action: none;
+}
+/* The ring's inside edge matches the circle cut in the layer above */
+.lens-ring { stroke: var(--q); position: absolute; inset: -12.4%; width: 124.8%; height: 124.8%; }
+
+.intro {
+  display: grid;
+  gap: 1rem 3rem;
+  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+.hero + .intro { padding-top: 1.75rem; }
+.intro-text { max-width: 60ch; }
+.hint { max-width: 40ch; color: var(--soft-ink); }
+
+/* ---------- Project wall ---------- */
+.wall-title, .row h2, .contact h2 {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.wall-title { padding: 0 var(--gutter) 1.25rem; }
+.wall { display: grid; }
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3.5vw, 3.25rem) var(--gutter);
+  text-decoration: none;
+}
+.block:focus-visible { outline-offset: -8px; }
+.question {
+  max-width: 19ch;
+  font-family: var(--display);
+  font-size: clamp(1.875rem, 3.7vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.block:first-child .question { font-size: clamp(2.125rem, 5.6vw, 5.25rem); }
+.block:hover .question { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.block-foot { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: auto; }
+.block-foot .q-mark { flex: none; width: 2.5rem; margin: 0 0.5rem 0.5rem 0; transition: rotate 0.25s; }
+.block:hover .q-mark, .block:focus-visible .q-mark { rotate: -45deg; }
+
+/* ---------- Rows: heading on the left, detail on the right ---------- */
+.row { display: grid; gap: 1.5rem 3rem; padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+.row + .row { border-top: 1px solid var(--line); }
+.list { display: grid; gap: 2.25rem 3rem; }
+.list h3 { font-size: 1.125rem; font-weight: 500; }
+.when, .see { color: var(--soft-ink); }
+.see a { color: var(--ink); }
+.prose { max-width: 62ch; }
+.prose ul { padding-left: 1.2em; list-style: disc; }
+.prose li + li { margin-top: 0.6rem; }
+
+.contact { padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+.contact h2 { text-wrap: balance; font-size: clamp(2.125rem, 5.6vw, 5.25rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.contact ul { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.2vw, 1.625rem); }
+.contact li + li { margin-top: 0.5rem; }
+.contact a { overflow-wrap: anywhere; }
+
+/* ---------- Project page ---------- */
+.case-hero { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+.case-hero .question { max-width: 18ch; margin-top: 1rem; font-size: clamp(2.375rem, 6.4vw, 6rem); }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 2rem;
+  padding: 1.75rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.facts dt { color: var(--soft-ink); font-size: 1rem; }
+.facts dd { font-weight: 500; }
+.case { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem); }
+.case .row { padding-block: clamp(1.25rem, 2.5vw, 2rem); border: 0; }
+.shots { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
+.shots figcaption { margin-top: 0.5rem; color: var(--soft-ink); font-size: 1rem; }
+
+@media (min-width: 52rem) {
+  .hero {
+    --r: clamp(5rem, 9.5vw, 9.5rem);
+    --home-x: 84.5%;
+    --home-y: 45%;
+  }
+  .hero-layer { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .block:first-child { grid-column: 1 / -1; }
+  .block:nth-child(even) { padding-right: 3rem; }
+  .block:nth-child(odd):not(:first-child) { padding-left: 3rem; }
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  #skills .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-vi { transition: clip-path 0.45s ease-out; }
+  .lens { transition: left 0.45s ease-out, top 0.45s ease-out; }
+  .hero.is-moving .hero-vi, .hero.is-moving .lens { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .block-foot .q-mark { transition: none; }
+}

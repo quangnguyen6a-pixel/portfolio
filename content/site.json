@@ -1,0 +1,76 @@
+{
+  "name": "Nguyen Hung Quang",
+  "title": "Nguyen Hung Quang, digital marketing portfolio",
+  "description": "Portfolio of Nguyen Hung Quang, a Digital Marketing student at RMIT University Vietnam working on campaigns, content and research in Ho Chi Minh City.",
+  "url": "",
+  "hero": {
+    "english": "Marketing student in Ho Chi Minh City, working on campaigns, content and research.",
+    "vietnamese": "Sinh viên marketing ở Sài Gòn, làm chiến dịch, nội dung và nghiên cứu.",
+    "hello": "Chào!",
+    "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
+    "intro": "I study Digital Marketing at RMIT University Vietnam and have interned at Savills and Vietsol. I have also pitched student work to Dragon Capital, University Medical Centre HCMC and CANIFA."
+  },
+  "skills": [
+    {
+      "name": "Content and SEO",
+      "evidence": "Search articles for Savills, a content calendar for Vietsol, and video and social content for Dragon Capital.",
+      "projects": [
+        "savills",
+        "dragon-capital"
+      ]
+    },
+    {
+      "name": "Campaign planning",
+      "evidence": "Integrated plans that connect one message across channels, pitched to the client.",
+      "projects": [
+        "umc",
+        "dragon-capital"
+      ]
+    },
+    {
+      "name": "Audience research",
+      "evidence": "Comparing markets and defining who a brand should speak to first.",
+      "projects": [
+        "canifa"
+      ]
+    },
+    {
+      "name": "Working with partners",
+      "evidence": "Aligning organisers and two sponsors on one contest brief.",
+      "projects": [
+        "peaking-point"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Marketing and Communications Intern",
+      "place": "Savills Vietnam",
+      "when": "2026",
+      "text": "SEO, content production and real estate marketing."
+    },
+    {
+      "role": "Content Marketing Intern",
+      "place": "Vietsol JSC",
+      "when": "Dec 2025 to Feb 2026",
+      "text": "Built a 3 month content calendar for Facebook and LinkedIn, and wrote social content in English and Vietnamese."
+    },
+    {
+      "role": "Head of Specialised Department",
+      "place": "Peaking Point 2025",
+      "when": "Nov 2024 to Oct 2025",
+      "text": "Shaped the Season 5 theme with the core team and secured two sponsors."
+    },
+    {
+      "role": "Assistant, Specialised Department",
+      "place": "Peaking Point 2024",
+      "when": "Mar 2024 to Oct 2024",
+      "text": "Prepared an opening workshop for 80 participants and coordinated the technical team for a finale with 400 guests."
+    }
+  ],
+  "contact": {
+    "email": "quangnguyen6a@gmail.com",
+    "linkedin": "",
+    "cv": ""
+  }
+}

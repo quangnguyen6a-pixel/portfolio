@@ -1,0 +1,36 @@
+{
+  "slug": "canifa",
+  "order": 5,
+  "color": "brick",
+  "type": "Course project, pitched to the client",
+  "client": "CANIFA",
+  "question": "Where should a Vietnamese family brand go next?",
+  "answer": "Malaysia, top 12 finalist",
+  "facts": {
+    "Role": "Research and strategy, RMIT Global Business course",
+    "Result": "Top 12 finalist"
+  },
+  "sections": [
+    {
+      "heading": "The brief",
+      "text": "CANIFA is a Vietnamese casual fashion brand that wanted to test an international move. The question was which market suited it, and how to introduce a brand nobody there had heard of."
+    },
+    {
+      "heading": "What we found",
+      "text": "We compared markets with PESTLE and CAGE, and recommended Malaysia. The audience was young parents who wanted reliable basics that fit family life, more than fashion in the trend sense."
+    },
+    {
+      "heading": "The plan",
+      "points": [
+        "Position CANIFA as a trusted family basics brand.",
+        "Build visibility through mall partnerships first.",
+        "Use social and ecommerce to test messages before spending more."
+      ]
+    },
+    {
+      "heading": "The result",
+      "text": "The proposal was shortlisted as a top 12 finalist in the client pitching session."
+    }
+  ],
+  "images": []
+}

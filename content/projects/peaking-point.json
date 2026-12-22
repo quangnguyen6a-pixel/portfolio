@@ -1,0 +1,33 @@
+{
+  "slug": "peaking-point",
+  "order": 3,
+  "color": "thanhlong",
+  "type": "Student organisation",
+  "client": "Peaking Point 2025",
+  "question": "What does it take to write the brief instead of answering it?",
+  "answer": "1,022 registrations for Season 5",
+  "facts": {
+    "Role": "Head of Specialised Department",
+    "When": "Nov 2024 to Oct 2025",
+    "Result": "1,022 registrations"
+  },
+  "sections": [
+    {
+      "heading": "The brief",
+      "text": "Peaking Point is an annual marketing contest by SIFE RMIT Vietnam, where students take on real social challenges. For Season 5 the theme was Smart Spending, and it had to become a clear direction for every competing team."
+    },
+    {
+      "heading": "What I did",
+      "points": [
+        "Defined and delivered the season theme with the core team.",
+        "Secured TOPI as social sponsor and RMIT The Business School as specialised sponsor.",
+        "Aligned the organisers and both sponsors on the contest briefs, judging criteria and moderation framework."
+      ]
+    },
+    {
+      "heading": "The result",
+      "text": "The season drew 1,022 registrations and more than 1 million social media impressions."
+    }
+  ],
+  "images": []
+}

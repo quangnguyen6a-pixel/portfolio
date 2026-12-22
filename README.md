@@ -1,38 +1,35 @@
 # Portfolio của Nguyen Hung Quang
 
-Website tĩnh viết bằng HTML và CSS. Không cần cài đặt gì, mở `index.html` bằng trình duyệt là xem được.
+Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần bạn lưu thay đổi trên GitHub, website tự cập nhật.
 
-## Cấu trúc
-
-| Đường dẫn | Nội dung |
+| Muốn sửa | Mở file |
 | --- | --- |
-| `index.html` | Trang chủ: giới thiệu, dự án, kinh nghiệm, liên hệ |
-| `work/` | Mỗi dự án là một trang riêng |
-| `assets/css/style.css` | Màu, font, bố cục của toàn site |
-| `assets/img/` | Hình ảnh |
-| `assets/docs/` | CV dạng PDF |
+| Câu mở đầu, kỹ năng, kinh nghiệm, liên hệ | `content/site.json` |
+| Một dự án | `content/projects/<tên>.json` |
+| Màu, font, bố cục | `src/style.css` |
+| Hình ảnh | `public/img/` |
+| CV | `public/docs/` |
 
-## Việc cần làm trước khi công khai
+## Việc hay làm
 
-1. Mở `index.html`, tìm `TODO` và thay email, link LinkedIn.
-2. Bỏ CV vào `assets/docs/cv.pdf`, rồi xoá dấu `<!--` và `-->` quanh dòng link CV.
-3. Bỏ hình dự án vào `assets/img/`, rồi mở khối `IMAGES` trong từng trang ở `work/`.
-4. Kiểm tra lại số liệu và ngày tháng.
+**Thêm LinkedIn hoặc CV:** trong `content/site.json`, điền `linkedin`, và điền `cv` là `docs/cv.pdf` sau khi tải CV lên `public/docs/cv.pdf`. Ô nào để trống thì không hiện.
 
-## Thêm một dự án mới
+**Thêm hình vào dự án:** tải hình lên `public/img/`, rồi thêm vào `images` của dự án:
 
-1. Nhân bản một file trong `work/`, đổi tên, ví dụ `work/ten-du-an.html`, rồi sửa nội dung.
-2. Trong `index.html`, copy một khối `<a class="band ...">` và trỏ link về file mới.
-3. Chọn màu bằng class `mai`, `shutter` hoặc `thanhlong`. Muốn thêm màu thì khai báo ở đầu `style.css`.
+```json
+"images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
+```
 
-## Đưa website lên mạng bằng GitHub Pages
+**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung. Màu có sẵn: `mai`, `tile`, `thanhlong`, `shutter`, `brick`.
 
-1. Vào Settings, chọn Pages.
-2. Ở mục Source chọn "Deploy from a branch", branch `main`, thư mục `/ (root)`, rồi bấm Save.
-3. Sau khoảng một đến hai phút, địa chỉ website sẽ hiện ngay trên trang đó.
+## Đưa lên mạng
 
-Với tài khoản GitHub miễn phí, repo phải ở chế độ Public thì Pages mới hoạt động.
+Trong Settings, chọn Pages, ở mục Source chọn **GitHub Actions**. Tài khoản GitHub miễn phí cần để repo ở chế độ Public.
+
+## Xem thử trên máy
+
+Cần Node 18 trở lên. Chạy `node build.mjs` rồi mở `dist/index.html`.
 
 ## Font
 
-Bitter và Fira Sans, giấy phép SIL Open Font License 1.1 (https://openfontlicense.org).
+Bitter và Fira Sans, giấy phép SIL Open Font License 1.1, xem trong `public/fonts/`.

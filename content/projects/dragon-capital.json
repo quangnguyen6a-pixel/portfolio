@@ -1,0 +1,33 @@
+{
+  "slug": "dragon-capital",
+  "order": 1,
+  "color": "mai",
+  "type": "Course project, pitched to the client",
+  "client": "Dragon Capital",
+  "question": "How do you get mothers to see investing differently?",
+  "answer": "Grand prize, digital video and content strategy",
+  "facts": {
+    "Role": "Client pitch team, RMIT Digital Content Creation course",
+    "When": "Nov 2024 to Jan 2025",
+    "Result": "Grand prize"
+  },
+  "sections": [
+    {
+      "heading": "The brief",
+      "text": "Dragon Capital was marking its 30th anniversary in Vietnam. Our team was asked for a digital video concept and a content strategy. We chose to speak to mothers, an audience that often held an older view of what investing means."
+    },
+    {
+      "heading": "What we made",
+      "points": [
+        "A digital video concept and content strategy for the anniversary campaign.",
+        "Content pillars with a 3 month IMC and social media calendar.",
+        "Facebook copy and long blog articles, optimised for search."
+      ]
+    },
+    {
+      "heading": "The result",
+      "text": "We were one of ten finalists from a field of more than 500 students, pitched to Dragon Capital representatives, and received the grand prize for best digital video creation and content strategy."
+    }
+  ],
+  "images": []
+}
