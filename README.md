@@ -8,6 +8,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Một dự án | `content/projects/<tên>.json` |
 | Màu, font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
+| Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
 | CV | `public/docs/` |

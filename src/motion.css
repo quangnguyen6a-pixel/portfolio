@@ -1,6 +1,10 @@
 /* All movement on the site lives here and in motion.js.
    Without JavaScript, or when a visitor asks for less motion, everything simply shows its final state. */
 
+/* ---------- Living background, drawn by field.js ---------- */
+.top, .wall-title, .block, .row, .case, .case-hero, .contact { position: relative; isolation: isolate; }
+.field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
 /* ---------- Drawing style ---------- */
 .art { display: block; overflow: visible; stroke-width: 9; stroke-linejoin: miter; }
 .art * { transform-box: fill-box; transform-origin: center; }

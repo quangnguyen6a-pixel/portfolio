@@ -49,6 +49,7 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
   </header>
   <main id="main">${body}</main>
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
+  <script src="${root}field.js"></script>
   <script src="${root}motion.js"></script>${script}
 </body>
 </html>
@@ -90,6 +91,7 @@ const home = page({
   root: "",
   script: `\n  <script src="lens.js"></script>`,
   body: `
+    <div class="top">
     <section class="hero" id="hero">
       <div class="hero-layer"><h1 class="headline">${esc(hero.english)}</h1></div>
       <div class="hero-layer hero-vi" lang="vi" aria-hidden="true"><p class="headline">${esc(hero.vietnamese)}</p><span class="hello" aria-hidden="true">${esc(hero.hello)}</span></div>
@@ -98,6 +100,7 @@ const home = page({
     <div class="intro">
       <p class="intro-text">${esc(hero.intro)}</p>
       <p class="hint">${esc(hero.hint)}</p>
+    </div>
     </div>
 
     <section id="work">
