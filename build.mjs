@@ -30,6 +30,9 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
   <link rel="icon" href="${root}img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="${root}style.css">
 </head>
 <body>

@@ -32,4 +32,4 @@ Cần Node 18 trở lên. Chạy `node build.mjs` rồi mở `dist/index.html`.
 
 ## Font
 
-Bitter và Fira Sans, giấy phép SIL Open Font License 1.1, xem trong `public/fonts/`.
+Google Sans, tải từ Google Fonts, giấy phép SIL Open Font License 1.1.

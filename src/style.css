@@ -1,8 +1,3 @@
-/* ---------- Fonts (stored in the project, both cover Vietnamese) ---------- */
-@font-face { font-family: "Bitter"; src: url("fonts/bitter.woff") format("woff"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Fira Sans"; src: url("fonts/firasans-400.woff") format("woff"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Fira Sans"; src: url("fonts/firasans-500.woff") format("woff"); font-weight: 500; font-display: swap; }
-
 /* ---------- Colours and sizes: change the look of the whole site here ---------- */
 :root {
   color-scheme: light;
@@ -18,8 +13,9 @@
   --brick: #f4936a;     /* roof tiles */
   --q: #e23d78;         /* the Q itself */
 
-  --display: "Bitter", Georgia, serif;
-  --body: "Fira Sans", system-ui, sans-serif;
+  /* Google Sans is loaded in build.mjs. Weights run from 400 to 700. */
+  --display: "Google Sans", system-ui, sans-serif;
+  --body: "Google Sans", system-ui, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 .mai { background-color: var(--mai); }
@@ -95,18 +91,19 @@ strong { font-weight: 500; }
   translate: -50% -55%;
   font-family: var(--display);
   font-size: calc(var(--r) * 0.5);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.2;
 }
 .hero.is-vi .hello { visibility: hidden; }
 .headline {
-  max-width: 17ch;
+  max-width: 16ch;
+  text-wrap: balance;
   font-family: var(--display);
   font-size: clamp(2.375rem, 6.1vw, 6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 .lens {
   position: absolute;
@@ -155,9 +152,9 @@ strong { font-weight: 500; }
   max-width: 19ch;
   font-family: var(--display);
   font-size: clamp(1.875rem, 3.7vw, 3.5rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .block:first-child .question { font-size: clamp(2.125rem, 5.6vw, 5.25rem); }
@@ -178,7 +175,7 @@ strong { font-weight: 500; }
 .prose li + li { margin-top: 0.6rem; }
 
 .contact { padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
-.contact h2 { text-wrap: balance; font-size: clamp(2.125rem, 5.6vw, 5.25rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.contact h2 { text-wrap: balance; font-size: clamp(2.125rem, 5.6vw, 5.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 .contact ul { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.2vw, 1.625rem); }
 .contact li + li { margin-top: 0.5rem; }
 .contact a { overflow-wrap: anywhere; }
