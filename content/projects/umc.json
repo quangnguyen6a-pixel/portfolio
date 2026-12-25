@@ -1,7 +1,6 @@
 {
   "slug": "umc",
   "order": 4,
-  "color": "shutter",
   "art": "pulse",
   "type": "Competition",
   "client": "University Medical Centre HCMC",
@@ -29,11 +28,6 @@
       "text": "We reached the final client pitch as one of ten finalist teams from a field of more than 500 participants, and were named first runner up for best IMC plan and creative strategy."
     }
   ],
-  "crowd": {
-    "total": 500,
-    "marked": 10,
-    "caption": "One small Q is one of more than 500 participants. The ten pink Qs mark the ten finalist teams, and ours finished as first runner up."
-  },
   "images": [],
   "figure": "First runner up",
   "label": "best IMC plan and creative strategy"

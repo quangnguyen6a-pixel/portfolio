@@ -2,17 +2,17 @@
    Without JavaScript, or when a visitor asks for less motion, everything simply shows its final state. */
 
 /* ---------- Living background, drawn by field.js ---------- */
-.top, .wall-title, .block, .row, .case, .case-hero, .contact { position: relative; isolation: isolate; }
+.top, .page-head, .case-hero, .contact { position: relative; isolation: isolate; }
 .field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- Drawing style ---------- */
 .art { display: block; overflow: visible; stroke-width: 9; stroke-linejoin: miter; }
 .art * { transform-box: fill-box; transform-origin: center; }
-.art .paper { fill: var(--paper); stroke: var(--ink); }
-.art .accent { fill: var(--q); stroke: var(--ink); }
-.art .ink { fill: var(--ink); }
-.art .line { fill: none; stroke: var(--ink); stroke-dasharray: 1.01; }
-.art .white { stroke: var(--paper); }
+.art .paper { fill: var(--color-surface); stroke: var(--color-ink); }
+.art .accent { fill: var(--color-primary); stroke: var(--color-ink); }
+.art .ink { fill: var(--color-ink); }
+.art .line { fill: none; stroke: var(--color-ink); stroke-dasharray: 1.01; }
+.art .white { stroke: var(--color-surface); }
 
 /* ---------- Illustrations: wait on the first frame, then play ---------- */
 .motion .art[class] * { animation-play-state: paused; animation-fill-mode: both; }
@@ -89,11 +89,21 @@
 .motion .hero.is-closed .hero-vi { clip-path: circle(0px at var(--x) var(--y)); transition: none; }
 
 /* ---------- Contact: the Q rolls in ---------- */
-.contact-q { overflow: visible; fill: none; stroke: var(--q); stroke-width: 10; }
+.contact-q { overflow: visible; fill: none; stroke: var(--color-academic); stroke-width: 10; }
 .contact-q path { stroke-width: 15; }
-.motion .contact-q { animation: roll 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both paused; }
+.motion .contact-q { animation: roll 0.9s var(--ease) both paused; }
 .motion .contact.play .contact-q { animation-play-state: running; }
-@keyframes roll { from { transform: translateX(calc(100% + 30vw)) rotate(540deg); } }
+@keyframes roll { from { transform: translateX(45%) rotate(200deg); opacity: 0; } }
+
+/* ---------- Data: first the number, then what it means, then the proof ---------- */
+.motion .surface:not(.play) .figure, .motion .shares:not(.play) .figure { clip-path: inset(0 0 100% 0); }
+.motion .play .figure { animation: uncover 0.42s var(--ease) both; }
+.motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
+.motion .play .count { animation: settle 0.36s 0.26s var(--ease) both; }
+.motion .play .count .is-marked { animation: pick 0.3s calc(0.45s + var(--i) * 0.025s) ease-out both; }
+@keyframes uncover { from { clip-path: inset(-10% 0 100% 0); } to { clip-path: inset(-10% -5% -20% -5%); } }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pick { from { stroke: var(--color-ink); stroke-width: 1.8; } }
 
 /* ---------- Opening a project: its colour spreads over the page ---------- */
 .wipe { position: fixed; inset: 0; z-index: 10; }

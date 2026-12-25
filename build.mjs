@@ -13,6 +13,8 @@ const projects = readdirSync("content/projects")
   .map((file) => read(`content/projects/${file}`))
   .sort((a, b) => a.order - b.order);
 const bySlug = Object.fromEntries(projects.map((project) => [project.slug, project]));
+// A project takes its colour from its category
+const categoryOf = Object.fromEntries(site.categories.flatMap((category) => category.projects.map((slug) => [slug, category])));
 
 /* ---------- Components ---------- */
 
@@ -20,7 +22,7 @@ const bySlug = Object.fromEntries(projects.map((project) => [project.slug, proje
 const qMark = (className = "q-mark") => `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
   <circle cx="50" cy="50" r="45" pathLength="1"/><path d="M70 70 106 106" pathLength="1"/></svg>`;
 
-const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE html>
+const page = ({ title, description, root, body, current = "", script = "" }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -42,33 +44,33 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
   <header class="site-header">
     <a class="site-name" href="${root}index.html">${qMark()}<span>${esc(site.name)}</span></a>
     <nav aria-label="Main">
-      <a href="${root}index.html#work">Work</a>
-      <a href="${root}index.html#story">Story</a>
-      <a href="${root}index.html#experience">Roles</a>
+      ${site.categories.map(({ slug, nav }) =>
+        `<a class="${slug}" href="${root}${slug}.html"${slug === current ? ' aria-current="true"' : ""}>${esc(nav)}</a>`).join("\n      ")}
       <a href="${root}index.html#contact">Contact</a>
     </nav>
   </header>
   <main id="main">${body}</main>
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
   <script src="${root}field.js"></script>
-  <script src="${root}motion.js"></script>
-  <script src="${root}crowd.js"></script>${script}
+  <script src="${root}motion.js"></script>${script}
 </body>
 </html>
 `;
 
-// A project with no sections yet is shown as a card without a link or a page of its own
+// A project with no sections yet is shown without a link or a page of its own
 const isReady = (project) => project.sections.length > 0;
-const block = (project, root, level = "h3") => {
+const projectLink = (slug, text, root = "") => isReady(bySlug[slug])
+  ? `<a class="${categoryOf[slug].slug}" data-wipe href="${root}work/${slug}.html">${text}</a>` : `<span>${text}</span>`;
+
+const block = (project, root, level = "h2") => {
   const tag = isReady(project) ? "a" : "div";
-  const small = project.size === "small";
-  // The group heading already says these are competitions, so their cards carry no label
+  // The page heading already says these are competitions, so their cards carry no label
   const type = project.type === "Competition" ? "" : `<br><span class="block-type">${esc(project.type)}</span>`;
   return `
-      <${tag} class="block ${esc(project.color)}${small ? " is-small" : ""}"${isReady(project) ? ` href="${root}work/${esc(project.slug)}.html"` : ""}>
+      <${tag} class="block ${categoryOf[project.slug].slug}"${isReady(project) ? ` data-wipe href="${root}work/${esc(project.slug)}.html"` : ""}>
         <span class="block-client">${esc(project.client)}${type}</span>
-        <${level} class="question">${esc(project.question)}</${level}>${small ? "" : `
-        <span class="block-foot"><span><strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}</span>${art[project.art] ?? qMark()}</span>`}
+        <${level} class="question">${esc(project.question)}</${level}>
+        <span class="block-foot"><span>${project.figure ? `<strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}` : ""}</span>${art[project.art] ?? ""}</span>
       </${tag}>`;
 };
 
@@ -92,57 +94,47 @@ const figures = (images = []) => images.length ? `
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
-// A chart where one small Q is one person. Drawn by src/crowd.js
-const crowdData = ({ total, marked, winner }) =>
-  `data-total="${Number(total)}"${marked ? ` data-marked="${Number(marked)}"` : ""}${winner ? " data-winner" : ""}`;
-
-const crowdFigure = ({ crowd, color }) => crowd ? `
-    <figure class="crowd ${esc(color)}" ${crowdData(crowd)}>
-      <canvas aria-hidden="true"></canvas>
-      <figcaption>${esc(crowd.caption)}</figcaption>
-    </figure>` : "";
-
-const story = ({ heading, text, steps }) => `
-    <section class="story" id="story">
-      <div class="story-head"><h2>${esc(heading)}</h2><p>${esc(text)}</p></div>
-      <div class="story-body">
-        <div class="story-stage ${esc(steps[0].color)}"><canvas aria-hidden="true"></canvas></div>
-        <ol class="story-steps">${steps.map((step) => `
-          <li class="story-step" data-color="${esc(step.color)}" ${crowdData(step)}>
-            <p class="when">${esc(step.when)}</p>
-            <h3><span class="figure">${esc(step.figure)}</span> ${esc(step.label)}</h3>
-            <p>${esc(step.text)}</p>${step.project ? `
-            <p class="see"><a href="work/${esc(step.project)}.html">See the project</a></p>` : ""}
-          </li>`).join("")}
-        </ol>
-      </div>
-    </section>`;
-
-// Small counts drawn as Qs, always at the same size so they can be compared
-const countQs = ({ total, marked = 0 }) => {
-  const columns = 16, step = 15;
-  const rows = Math.ceil(total / columns);
+// Small Qs that count something. The legend always says what one Q stands for
+const countQs = ({ total, marked = 0, columns = 16, legend }) => {
+  const step = 15, rows = Math.ceil(total / columns);
   const mark = (i) => {
     const x = (i % columns) * step + 7, y = Math.floor(i / columns) * step + 7;
-    return `<g${i < marked ? ' class="is-marked"' : ""}><circle cx="${x}" cy="${y}" r="4"/><path d="M${x + 1.5} ${y + 1.5}l3.6 3.6"/></g>`;
+    return `<g${i < marked ? ` class="is-marked" style="--i:${i}"` : ""}><circle cx="${x}" cy="${y}" r="4"/><path d="M${x + 1.5} ${y + 1.5}l3.6 3.6"/></g>`;
   };
-  return `<svg class="count" viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>`;
+  return `<figure class="count"><svg viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>
+          <figcaption>${esc(legend)}</figcaption></figure>`;
 };
 
-const clientLink = (slug) => isReady(bySlug[slug])
-  ? `<a href="work/${esc(slug)}.html">${esc(bySlug[slug].client)}</a>`
-  : esc(bySlug[slug].client.split(",")[0]);
+const seeMore = ({ slug, link }) => `<a class="more ${slug}" data-wipe href="${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
+const lead = (item) => `
+          <p class="lead"><span class="figure">${esc(item.figure)}</span> <span class="label">${esc(item.label)}</span></p>
+          ${countQs(item)}`;
 
-const number = (item) => `
-          <li><span class="figure">${esc(item.figure)}</span><span class="label">${esc(item.label)}</span>
-            <span class="source">${[item.project].flat().map(clientLink).join(" and ")}</span>${item.total ? countQs(item) : ""}</li>`;
+// Each category has a composition of its own, because each has a different story to tell
+const compositions = {
+  professional: (c) => `
+        <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
+        <div class="surface">${lead(c.lead)}
+          <ul class="roles">${c.roles.map((r) => `
+            <li><h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
+          </ul></div>`,
+  academic: (c) => `
+        <div class="surface"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
+          <ul class="results">${c.results.map((r) => `
+            <li><span class="figure">${esc(r.figure)}</span> <span class="label">${projectLink(r.project, esc(r.name))}${r.detail ? `<br>${esc(r.detail)}` : ""}</span></li>`).join("")}
+          </ul>
+          <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
+  leadership: (c) => `
+        <div class="surface">${lead(c.lead)}</div>
+        <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
+          <div class="shares">${c.groups.map((g) => `
+            <div><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `<li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul></div>`).join("")}
+          </div>${seeMore(c)}</div>`,
+};
 
-const workGroup = ({ id, name, text, projects: slugs }) => `
-      <section class="group" id="${esc(id)}">
-        <div class="group-head"><h3>${esc(name)}</h3><p>${esc(text)}</p></div>
-        <div class="wall">${slugs.map((slug) => block(bySlug[slug], "", "h4")).join("")}
-        </div>
-      </section>`;
+const crumbs = (root, category, name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>
+        <li><a href="${root}index.html">Home</a></li><li>${name ? `<a href="${root}${category.slug}.html">${esc(category.name)}</a>` : `<span aria-current="page">${esc(category.name)}</span>`}</li>${
+          name ? `<li><span aria-current="page">${esc(name)}</span></li>` : ""}</ol></nav>`;
 
 const articles = (shelf) => shelf ? `
     <section class="shelf">
@@ -180,39 +172,29 @@ const home = page({
     </div>
     </div>
 
-    <section class="overview" id="numbers">
-      <div class="work-head"><h2>${esc(site.numbers.heading)}</h2><p>${esc(site.numbers.text)}</p></div>
-      <ul class="numbers">${site.numbers.items.map(number).join("")}
-      </ul>
+    <section class="glance" id="work">
+      <h2>${esc(site.glance.heading)}</h2>${site.categories.map((c) => `
+      <article class="glance-block is-${c.slug} ${c.slug}">${compositions[c.slug](c)}
+      </article>`).join("")}
     </section>
-
-    <section id="work">
-      <div class="work-head">
-        <h2>${esc(site.work.heading)}</h2>
-        <ul class="jump">${site.work.groups.map(({ id, name, projects: slugs }) =>
-          `<li><a href="#${esc(id)}">${esc(name)} <span>${slugs.length} ${slugs.length === 1 ? "project" : "projects"}</span></a></li>`).join("")}</ul>
-      </div>${site.work.groups.map(workGroup).join("")}
-    </section>
-
-${story(site.story)}
 
     <section class="row" id="skills">
       <h2>What I can help with</h2>
       <ul class="list">${site.skills.map((skill) => `
         <li><h3>${esc(skill.name)}</h3><p>${esc(skill.evidence)}</p>
           <p class="see">See ${skill.projects.map((slug) =>
-            `<a href="work/${esc(slug)}.html">${esc(bySlug[slug].client)}</a>`).join(" and ")}</p></li>`).join("")}
+            projectLink(slug, esc(bySlug[slug].client))).join(" and ")}</p></li>`).join("")}
       </ul>
     </section>
 
     <section class="row" id="experience">
-      <h2>Roles and dates</h2>
-      <ul class="list">${site.experience.map((job) => `
-        <li><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
+      <h2>Journey</h2>
+      <ul class="list journey">${site.experience.map((job) => `
+        <li class="${esc(job.category)}"><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
       </ul>
     </section>
 
-    <section class="contact mai" id="contact">
+    <section class="contact" id="contact">
       <div>
         <h2>Have a question for Q?</h2>
         <ul>
@@ -224,23 +206,40 @@ ${story(site.story)}
   `,
 });
 
+const categoryPage = (category) => page({
+  title: `${category.name}, ${site.name}`,
+  description: category.line,
+  root: "",
+  current: category.slug,
+  body: `
+    <div class="page-head ${category.slug}">${crumbs("", category)}
+      <h1>${esc(category.name)}</h1><p>${esc(category.line)}</p>
+    </div>
+    <div class="wall">${category.projects.map((slug) => block(bySlug[slug], "")).join("")}
+    </div>
+    <nav class="others" aria-label="Other categories">${site.categories.filter((c) => c !== category).map(seeMore).join("")}</nav>
+  `,
+});
+
 const casePage = (project, next) => page({
   title: `${project.client}, ${site.name}`,
   description: `${project.question} ${project.answer}.`,
   root: "../",
+  current: categoryOf[project.slug].slug,
   body: `
-    <div class="case-hero ${esc(project.color)}">
-      <div><p>${esc(project.client)}</p>
+    <div class="case-hero ${categoryOf[project.slug].slug}">
+      <div>${crumbs("../", categoryOf[project.slug], project.client)}
         <h1 class="question">${esc(project.question)}</h1></div>
       ${art[project.art] ?? ""}
     </div>
     <dl class="facts">${Object.entries({ ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>${crowdFigure(project)}
-    <div class="case">${project.sections.map(section).join("")}
+    </dl>
+    <div class="case">${project.sections.map(section).join("")}${project.team ? `
+      <div class="team ${categoryOf[project.slug].slug}">${countQs(project.team)}</div>` : ""}
     </div>${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>
-    <div class="wall">${block(next, "../")}
+    <div class="wall is-single">${block(next, "../", "h3")}
     </div>
   `,
 });
@@ -252,7 +251,8 @@ mkdirSync("dist/work", { recursive: true });
 cpSync("public", "dist", { recursive: true });
 cpSync("src", "dist", { recursive: true });
 writeFileSync("dist/index.html", home);
-const ready = projects.filter(isReady);
+site.categories.forEach((category) => writeFileSync(`dist/${category.slug}.html`, categoryPage(category)));
+const ready = site.categories.flatMap((category) => category.projects.map((slug) => bySlug[slug])).filter(isReady);
 ready.forEach((project, i) =>
   writeFileSync(`dist/work/${project.slug}.html`, casePage(project, ready[(i + 1) % ready.length])));
-console.log(`Built ${ready.length + 1} pages in dist/`);
+console.log(`Built ${ready.length + 1 + site.categories.length} pages in dist/`);

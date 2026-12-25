@@ -1,7 +1,6 @@
 {
   "slug": "dragon-capital",
   "order": 3,
-  "color": "mai",
   "art": "eye",
   "type": "Competition",
   "client": "Dragon Capital",
@@ -30,12 +29,6 @@
       "text": "We were one of ten finalist teams from a field of more than 500 participants, pitched to Dragon Capital representatives, and received the grand prize for best digital video creation and content strategy."
     }
   ],
-  "crowd": {
-    "total": 500,
-    "marked": 10,
-    "winner": true,
-    "caption": "One small Q is one of more than 500 participants. The ten pink Qs mark the ten finalist teams, and the largest is the grand prize."
-  },
   "images": [],
   "figure": "Grand prize",
   "label": "best digital video creation and content strategy"

@@ -1,7 +1,6 @@
 {
   "slug": "peaking-point",
   "order": 9,
-  "color": "thanhlong",
   "art": "brief",
   "type": "Leadership, Nov 2024 to Oct 2025",
   "client": "Peaking Point 2025",
@@ -30,11 +29,13 @@
       "text": "The season drew 1,022 registrations and more than 1 million social media impressions."
     }
   ],
-  "crowd": {
-    "total": 1022,
-    "caption": "1,022 registrations for Season 5. One small Q is one registration."
-  },
   "images": [],
   "figure": "15",
-  "label": "people in the department I led, inside a team of about 80"
+  "label": "people in the department I led, inside a team of about 80",
+  "team": {
+    "total": 80,
+    "marked": 15,
+    "columns": 20,
+    "legend": "One Q is one organiser, in a team of about 80. The 15 blue Qs are the department I led."
+  }
 }

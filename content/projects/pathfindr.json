@@ -1,7 +1,6 @@
 {
   "slug": "pathfindr",
   "order": 5,
-  "color": "tile",
   "art": "ask",
   "type": "Competition",
   "client": "Pathfindr",

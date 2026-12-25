@@ -1,8 +1,8 @@
-// The living background: a field of small Qs behind every section.
+// The living background: a field of small Qs in the opening, the page headings and the contact section.
 // They turn towards the pointer or finger, grow and take colour near it, and ripple when the page is pressed.
 // They never sit behind text or pictures, and nothing is drawn while the page is still.
 const FIELD = {
-  sections: ".top, .wall-title, .block, main > .row, .case, .case-hero, .contact",
+  sections: ".top, .page-head, .case-hero, .contact",
   gap: 46,       // distance between Qs
   size: 5,       // ring radius at rest
   grow: 1.7,     // how much bigger a Q gets right beside the pointer
@@ -134,14 +134,15 @@ function wakeField() {
 function startField() {
   observers.forEach((observer) => observer.disconnect());
   document.querySelectorAll("canvas.field").forEach((canvas) => canvas.remove());
-  const bright = ["--mai", "--thanhlong", "--shutter", "--tile", "--brick"].map(inkOf);
+  const bright = [inkOf("--color-primary")];
   fields = [...document.querySelectorAll(FIELD.sections)].map((section) => {
     const canvas = document.createElement("canvas");
     canvas.className = "field";
     canvas.setAttribute("aria-hidden", "true");
     section.prepend(canvas);
-    const coloured = section.matches(".block, .case-hero, .contact");
-    return { section, canvas, marks: [], visible: false, rest: coloured ? "rgb(31 27 58 / 0.2)" : "#dedbe9", bright: coloured ? ["#ffffff"] : bright };
+    const coloured = !section.matches(".top");
+    const onBlue = section.matches(".contact");
+    return { section, canvas, marks: [], visible: false, rest: onBlue ? "rgb(255 255 255 / 0.28)" : coloured ? "rgb(31 27 58 / 0.18)" : "#dddbd8", bright: onBlue ? ["#ffffff"] : bright };
   });
   const find = (element) => fields.find((field) => field.section === element);
 

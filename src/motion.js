@@ -10,8 +10,8 @@ function startMotion() {
       target.classList.add("play");
       watcher.unobserve(target);
     }
-  }, { threshold: 0.45 });
-  document.querySelectorAll(".art, .contact").forEach((item) => watcher.observe(item));
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".art, .contact, .surface, .shares").forEach((item) => watcher.observe(item));
 
   // Pointing at a project plays its illustration again, once the last run is over
   document.querySelectorAll(".block").forEach((block) => {
@@ -30,24 +30,33 @@ function startMotion() {
   });
 }
 
+// The category's colour spreads from the press, so the next page starts in the colour the visitor chose
 document.addEventListener("click", (event) => {
-  const block = event.target.closest("a.block");
-  if (!block || calm.matches || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a[data-wipe]");
+  if (!link || calm.matches || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const href = link.getAttribute("href");
+  let left = false;
+  const leave = () => {
+    if (left) return;
+    left = true;
+    (window.openPage ?? ((to) => location.assign(to)))(href);
+  };
   event.preventDefault();
-  const box = block.getBoundingClientRect();
-  // A keyboard press has no pointer position, so start from the middle of the block
-  const x = event.detail ? event.clientX : box.left + box.width / 2;
-  const y = event.detail ? event.clientY : box.top + box.height / 2;
-  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const wipe = document.createElement("div");
-  wipe.className = "wipe";
-  wipe.style.backgroundColor = getComputedStyle(block).backgroundColor;
-  document.body.append(wipe);
-  const open = window.openPage ?? ((href) => location.assign(href));
-  const spread = wipe.animate(
-    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
-    { duration: 480, easing: "cubic-bezier(0.6, 0, 0.3, 1)", fill: "forwards" });
-  spread.onfinish = () => open(block.getAttribute("href"));
+  setTimeout(leave, 420); // the page opens even if the animation never finishes
+  try {
+    const box = link.getBoundingClientRect();
+    // A keyboard press has no pointer position, so start from the middle of the link
+    const x = event.detail ? event.clientX : box.left + box.width / 2;
+    const y = event.detail ? event.clientY : box.top + box.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const wipe = document.createElement("div");
+    wipe.className = "wipe";
+    wipe.style.backgroundColor = getComputedStyle(link).getPropertyValue("--category");
+    document.body.append(wipe);
+    wipe.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }).onfinish = leave;
+  } catch { leave(); }
 });
 
 // Clear the colour when a visitor comes back with the browser's Back button
