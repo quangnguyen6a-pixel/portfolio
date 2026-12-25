@@ -1,0 +1,9 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node --watch-path=./content --watch-path=./src --watch-path=./public --watch-path=./build.mjs --watch-path=./art.mjs build.mjs"
+  }
+}

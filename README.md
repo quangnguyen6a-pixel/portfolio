@@ -29,9 +29,15 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 Trong Settings, chọn Pages, ở mục Source chọn **GitHub Actions**. Tài khoản GitHub miễn phí cần để repo ở chế độ Public.
 
-## Xem thử trên máy
+## Sửa bằng VS Code
 
-Cần Node 18 trở lên. Chạy `node build.mjs` rồi mở `dist/index.html`.
+Cần cài một lần: Git, Node.js (bản LTS) và extension **Live Server** trong VS Code.
+
+1. Mở thư mục này trong VS Code, vào Terminal, chạy `npm run watch`. Mỗi lần bạn lưu file, website được dựng lại vào thư mục `dist/`.
+2. Bấm chuột phải vào `dist/index.html`, chọn **Open with Live Server** để xem.
+3. Xong thì vào Source Control, viết một dòng mô tả, bấm **Commit** rồi **Sync Changes** để đưa lên GitHub.
+
+Đừng sửa trong `dist/`, vì thư mục này bị ghi đè mỗi lần dựng lại.
 
 ## Font
 
