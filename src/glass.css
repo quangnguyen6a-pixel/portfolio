@@ -21,11 +21,11 @@
 
   /* Shapes that stand behind the glass, one for each category */
   --shape-professional: radial-gradient(closest-side, #000 99.5%, transparent);
-  --shape-academic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='25' r='22.5'/%3E%3Ccircle cx='73.8' cy='42.3' r='22.5'/%3E%3Ccircle cx='64.7' cy='70.2' r='22.5'/%3E%3Ccircle cx='35.3' cy='70.2' r='22.5'/%3E%3Ccircle cx='26.2' cy='42.3' r='22.5'/%3E%3Ccircle cx='50' cy='50' r='18'/%3E%3C/svg%3E");
+  --shape-academic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath id='p' d='M50 51C27 39 27 9 41 4C45 3 48 4 50 7C52 4 55 3 59 4C73 9 73 39 50 51'/%3E%3Cuse href='%23p' transform='rotate(72 50 50)'/%3E%3Cuse href='%23p' transform='rotate(144 50 50)'/%3E%3Cuse href='%23p' transform='rotate(216 50 50)'/%3E%3Cuse href='%23p' transform='rotate(288 50 50)'/%3E%3C/svg%3E");
   --shape-leadership: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='34' cy='36' r='30'/%3E%3Ccircle cx='70' cy='54' r='27'/%3E%3Ccircle cx='38' cy='78' r='19'/%3E%3C/svg%3E");
 }
 .professional { --partner: var(--lilac); --shape: var(--shape-professional); }
-.academic { --partner: #ffab7d; --shape: var(--shape-academic); }
+.academic { --heart: radial-gradient(circle at 50% 50%, #ff8a4c 5%, rgb(255 138 76 / 0.55) 8%, transparent 26%); --partner: #ffab7d; --shape: var(--shape-academic); }
 .leadership { --partner: #ffa3a8; --shape: var(--shape-leadership); }
 
 /* ---------- The sky behind every page ---------- */
@@ -44,7 +44,9 @@ body::before {
     radial-gradient(56vmax 50vmax at 30% 104%, var(--peach), transparent 72%),
     linear-gradient(160deg, #e9f0ff, #f6efff 45%, #fff3e6 80%);
 }
-main > * { position: relative; }
+main { overflow-x: clip; }
+main > *, .glance-block { position: relative; }
+.field { z-index: -2; } /* the small Qs stay behind the shapes */
 
 /* ---------- A pane of glass ---------- */
 .glass {
@@ -76,10 +78,11 @@ main > * { position: relative; }
 .glance-block::before, .page-head::before, .case-hero::before {
   content: "";
   position: absolute;
-  z-index: -2;
+  z-index: -1;
   width: var(--shape-size);
   aspect-ratio: 1;
   background:
+    var(--heart, linear-gradient(transparent, transparent)),
     radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.85), transparent 42%),
     linear-gradient(150deg, var(--category) 30%, var(--partner) 88%);
   -webkit-mask: var(--shape) center / 100% 100% no-repeat;
@@ -88,11 +91,10 @@ main > * { position: relative; }
 }
 .glance-block { --shape-size: clamp(16rem, 38vw, 36rem); }
 .is-professional::before { right: -4%; top: -2%; }
-.is-academic::before { left: 34%; bottom: -13%; }
+.is-academic::before { left: 52%; top: -11%; }
 .is-leadership::before { left: -5%; top: 2%; }
-.page-head::before { --shape-size: clamp(15rem, 38vw, 36rem); right: 3%; top: 50%; translate: 0 -46%; }
-.case-hero::before { --shape-size: clamp(13rem, 33vw, 32rem); right: 0; top: 50%; translate: 0 -50%; }
-.top, .page-head, .case-hero { overflow: clip; }
+.page-head::before { --shape-size: clamp(15rem, 38vw, 36rem); right: 4%; top: 50%; translate: 0 -34%; }
+.case-hero::before { --shape-size: clamp(13rem, 33vw, 32rem); right: 1%; top: 50%; translate: 0 -44%; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -100,6 +102,7 @@ main > * { position: relative; }
   align-items: center;
   margin: 0.75rem var(--outside) 0;
   padding: 0.6rem var(--inside);
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.62));
 }
 .site-header nav a { border-radius: 99rem; }
 .site-header nav a[aria-current] { background: linear-gradient(120deg, var(--category), var(--partner)); }
@@ -182,7 +185,7 @@ main > * { position: relative; }
   padding-inline: var(--inside);
   border-radius: var(--round);
   background:
-    radial-gradient(34rem 26rem at 108% 118%, rgb(255 171 125 / 0.85), transparent 70%),
+    radial-gradient(34rem 26rem at 108% 118%, rgb(224 170 255 / 0.75), transparent 70%),
     linear-gradient(115deg, #2b48c9, #3a56de 42%, #6c50dc);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), inset 0 1.5px 0 rgb(255 255 255 / 0.7), var(--glass-shadow);
 }
@@ -199,6 +202,8 @@ main > * { position: relative; }
   .is-leadership .surface { margin-right: 0; padding: var(--inside); }
   .wall .block:nth-child(n) { padding: var(--inside); border: 0; }
   .js .results .pane { border-radius: var(--round-inner); background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 1.25rem 2.5rem -1.5rem rgb(58 48 130 / 0.35); }
+  .results summary { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .results summary .figure { font-size: clamp(1.625rem, 2.45vw, 2.5rem); }
   .js .results details:last-of-type { border-bottom: 0; }
 }
 
