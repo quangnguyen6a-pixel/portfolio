@@ -242,11 +242,17 @@ const numbersBand = (project) => project.numbers.length ? `
       <li${n.main ? ' class="is-main"' : ""}>${chaptersOf(project).some((c) => c.key === n.chapter) ? `<a href="#${n.chapter}">${inside}</a>` : inside}</li>`;}).join("")}
     </ul>` : "";
 
+// Rounds of a competition in order, with who moved on after each one
+const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
+          <li><h3>${esc(step.name)}</h3><p class="when">${esc(step.when)}</p><p>${esc(step.text)}</p><p class="step-result">${esc(step.result)}</p></li>`).join("")}</ol>` : "";
+// Facts that come from someone else always name their source
+const sources = (list) => list ? `<p class="sources">Sources: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
+
 const chapters = (project) => `
     <div class="pick chapters ${categoryOf[project.slug].slug}">${chaptersOf(project).map((c, i) => `
       <details name="chapters"${i ? "" : " open"}${draft && c.need ? ' class="is-waiting"' : ""}>
         <summary><h2>${esc(c.name)}</h2></summary>
-        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${
+        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${steps(c.steps)}${sources(c.sources)}${
           c.need && draft ? `<p class="need" lang="vi"><strong>Chờ nội dung của bạn.</strong> ${esc(c.need)}</p>` : ""}</div>
       </details>`).join("")}
     </div>`;

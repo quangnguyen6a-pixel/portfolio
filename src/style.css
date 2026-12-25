@@ -270,6 +270,15 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .chapters .pane { padding: 1.25rem 0 2rem; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.5; scroll-margin-top: 6rem; }
 .chapters .pane ul { margin-top: 1.25rem; padding-left: 1.2em; list-style: disc; }
 .chapters .pane li + li { margin-top: 0.6rem; }
+/* Rounds: the line gets shorter as fewer people move on */
+.steps { display: grid; gap: 1.75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; counter-reset: round; }
+.chapters .pane .steps li { counter-increment: round; position: relative; margin: 0; padding-left: 3.75rem; font-size: 1.125rem; }
+.steps li::before { content: counter(round); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: linear-gradient(140deg, var(--category), var(--partner, var(--category))); font-weight: 700; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.25rem; top: 3rem; bottom: -1.25rem; border-left: 2px solid rgb(31 27 58 / 0.2); }
+.steps h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+.steps p { margin-top: 0.25rem; }
+.step-result { font-weight: 700; }
+.sources { margin-top: 1.5rem; color: var(--color-muted); font-size: 1rem; }
 .need { padding: 1rem 1.25rem; border: 2px dashed var(--color-primary); font-size: 1.125rem; }
 .pane p + .need { margin-top: 1.5rem; }
 .is-waiting > summary h2::after { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-left: 0.6rem; border: 2px dashed var(--color-primary); border-radius: 50%; vertical-align: middle; }

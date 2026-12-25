@@ -34,7 +34,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Thẻ dự án:** mọi thẻ đi theo một thứ tự. Trong file dự án, `role` là vai trò hoặc trọng tâm, `question` là câu hỏi, `figure` và `title` là kết quả chính, `label` là bối cảnh, `status` là trạng thái nếu cuộc thi còn diễn ra.
 
-**Các mục của một case study:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Tên và thứ tự các mục nằm ở `chapters` trong `content/site.json`. Dự án cần thứ tự riêng thì thêm `plan`, như `peaking-point.json`. Mục chưa có nội dung thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
+**Các mục của một case study:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Tên và thứ tự các mục nằm ở `chapters` trong `content/site.json`. Dự án cần thứ tự riêng thì thêm `plan`, như `peaking-point.json`. Mục chưa có nội dung thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `steps` là các vòng thi, `sources` là nguồn của số liệu bên ngoài. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
 
 **Thông tin đầu trang dự án:** sửa `facts`. **Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
 
