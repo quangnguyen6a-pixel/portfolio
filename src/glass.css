@@ -89,9 +89,9 @@ main > *, .glance-block { position: relative; }
   mask: var(--shape) center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.glance-block { --shape-size: clamp(16rem, 38vw, 36rem); }
+.glance-block { --shape-size: clamp(14rem, 38vw, 36rem); --drift: 2rem; }
 .is-professional::before { right: -4%; top: -2%; }
-.is-academic::before { left: 52%; top: -11%; }
+.is-academic::before { left: 52%; top: -4.5rem; }
 .is-leadership::before { left: -5%; top: 2%; }
 .page-head::before { --shape-size: clamp(15rem, 38vw, 36rem); right: 4%; top: 50%; translate: 0 -34%; }
 .case-hero::before { --shape-size: clamp(13rem, 33vw, 32rem); right: 1%; top: 50%; translate: 0 -44%; }
@@ -128,7 +128,7 @@ main > *, .glance-block { position: relative; }
 .surface {
   margin-inline: var(--outside);
   padding: var(--inside);
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.62), color-mix(in srgb, var(--category) 46%, rgb(255 255 255 / 0.3)));
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.62), color-mix(in srgb, var(--category) 38%, rgb(255 255 255 / 0.62)));
 }
 .glance-block { padding-top: 0; margin-top: clamp(3rem, 7vw, 6.5rem); }
 .ask .figure { background-image: radial-gradient(circle var(--lens) at var(--px, 50%) var(--py, 50%), #6a4fe6, var(--color-primary) 55% 99%, var(--color-ink)); }
@@ -195,7 +195,9 @@ main > *, .glance-block { position: relative; }
 
 @media (max-width: 51.99rem) {
   :root { --glass-blur: 14px; }
-  .glance-block::before { opacity: 0.9; }
+  .glance-block { --drift: 0.75rem; }
+  .is-academic::before { left: auto; right: -3rem; top: -1.5rem; }
+  .site-header nav { flex-wrap: nowrap; justify-content: space-between; width: calc(100% + var(--pad) * 2); --pad: 0.3rem; font-size: 0.9375rem; }
 }
 @media (min-width: 52rem) {
   .is-professional .surface { margin-left: 0; padding: var(--inside); }
@@ -210,7 +212,7 @@ main > *, .glance-block { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .glance-block::before { animation: pass linear both; animation-timeline: view(); }
-    @keyframes pass { from { transform: translateY(4rem) rotate(-14deg); } to { transform: translateY(-4rem) rotate(14deg); } }
+    @keyframes pass { from { transform: translateY(var(--drift)) rotate(-14deg); } to { transform: translateY(calc(var(--drift) * -1)) rotate(14deg); } }
   }
 }
 
