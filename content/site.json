@@ -1,77 +1,15 @@
 {
   "name": "Nguyen Hung Quang",
   "title": "Nguyen Hung Quang, digital marketing portfolio",
-  "description": "Portfolio of Nguyen Hung Quang, a Digital Marketing student at RMIT University Vietnam working on campaigns, content and research in Ho Chi Minh City.",
+  "description": "Portfolio of Nguyen Hung Quang, a final-year Digital Marketing student at RMIT University Vietnam and Performance Marketing Intern at redBus Vietnam.",
   "url": "",
   "hero": {
     "english": "I start with a question and follow the evidence.",
     "vietnamese": "Tôi bắt đầu từ một câu hỏi và lần theo bằng chứng.",
     "hello": "Chào!",
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
-    "intro": "I am a marketing student at RMIT University Vietnam, based in Ho Chi Minh City. I work on performance marketing at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
+    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam, following a Digital Marketing internship at Savills Vietnam. My work spans SEO, consumer research, marketing strategy and business case competitions, with one focus throughout: turning evidence into decisions a team can act on."
   },
-  "skills": [
-    {
-      "name": "Content and SEO",
-      "evidence": "Search articles for Savills, and video and social content for Dragon Capital.",
-      "projects": [
-        "savills",
-        "dragon-capital"
-      ]
-    },
-    {
-      "name": "Campaign planning",
-      "evidence": "Integrated plans that connect one message across channels, pitched to the client.",
-      "projects": [
-        "umc",
-        "dragon-capital"
-      ]
-    },
-    {
-      "name": "Audience research",
-      "evidence": "Comparing markets and defining who a brand should speak to first.",
-      "projects": [
-        "canifa"
-      ]
-    },
-    {
-      "name": "Working with partners",
-      "evidence": "Aligning organisers and two sponsors on one contest brief.",
-      "projects": [
-        "peaking-point"
-      ]
-    }
-  ],
-  "experience": [
-    {
-      "role": "Performance Marketing Intern",
-      "place": "redBus Vietnam",
-      "when": "Nov 2026 to present",
-      "text": "Search content for intercity route pages, in Vietnamese and English.",
-      "category": "professional"
-    },
-    {
-      "role": "Marketing and Communications Intern",
-      "place": "Savills Vietnam",
-      "when": "Jun to Sep 2026",
-      "text": "SEO, content production and real estate marketing.",
-      "category": "professional"
-    },
-    {
-      "role": "Head of Specialised Department",
-      "place": "Peaking Point 2025",
-      "when": "Nov 2024 to Oct 2025",
-      "text": "Shaped the Season 5 theme with the core team and secured two sponsors.",
-      "category": "leadership"
-    },
-    {
-      "role": "Assistant, Specialised Department",
-      "place": "Peaking Point 2024",
-      "when": "Mar 2024 to Oct 2024",
-      "text": "Prepared an opening workshop for 80 participants and coordinated the technical team for a finale with 400 guests.",
-      "category": "leadership"
-    }
-  ],
   "contact": {
     "email": "quangnguyen6a@gmail.com",
     "linkedin": "",
@@ -79,47 +17,47 @@
   },
   "glance": {
     "heading": "My work at a glance",
-    "hint": "Press a number or a result to see what is behind it."
+    "hint": "Select a figure or a result to see its context and evidence."
   },
   "categories": [
     {
       "slug": "professional",
       "nav": "Professional",
-      "name": "Professional experience",
-      "line": "Two internships in digital marketing, from search content to performance marketing.",
-      "link": "See professional experience",
+      "name": "Professional Experience",
+      "line": "Applying search insight and content strategy to real marketing challenges.",
+      "link": "View all professional experience",
       "projects": [
-        "savills",
-        "redbus"
+        "redbus",
+        "savills"
       ],
       "lead": {
         "figure": "~30",
-        "label": "content pieces a month at Savills Vietnam",
-        "question": "What did they cover?",
-        "answer": "Search articles on property topics, researched, outlined and written in Vietnamese and English.",
+        "label": "content pieces per month at Savills Vietnam",
+        "question": "What does this include?",
+        "answer": "SEO articles on property topics, researched, outlined and written in Vietnamese and English.",
         "project": "savills"
       },
       "roles": [
         {
-          "project": "savills",
-          "role": "Marketing and Communications Intern",
-          "when": "Jun to Sep 2026",
-          "evidence": "Search content, in Vietnamese and English"
-        },
-        {
           "project": "redbus",
           "role": "Performance Marketing Intern",
-          "when": "Nov 2026 to present",
-          "evidence": "Route pages, in Vietnamese and English"
+          "when": "Nov 2026–Present",
+          "evidence": "Organic search, content localisation and on-page optimisation"
+        },
+        {
+          "project": "savills",
+          "role": "Digital Marketing Intern",
+          "when": "Jun–Sep 2026",
+          "evidence": "SEO, bilingual content and website optimisation"
         }
       ]
     },
     {
       "slug": "academic",
       "nav": "Academic",
-      "name": "Academic projects and competitions",
-      "line": "Research and strategy, tested in front of judges and clients.",
-      "link": "See projects and competitions",
+      "name": "Academic Projects & Competitions",
+      "line": "Developing evidence-led marketing and business strategies for real client challenges.",
+      "link": "View academic projects",
       "projects": [
         "dragon-capital",
         "umc",
@@ -128,57 +66,57 @@
         "pathfindr",
         "canifa"
       ],
-      "note": "These come from separate competitions and course projects, so they are not ranked against each other."
+      "note": "These are separate competitions, so the results are not ranked against each other."
     },
     {
       "slug": "leadership",
       "nav": "Leadership",
-      "name": "Leadership and extracurricular experience",
-      "line": "At SIFE RMIT Vietnam, I went from assistant to head of department on its competition, Peaking Point.",
-      "link": "See leadership experience",
+      "name": "Leadership & Extracurricular Experience",
+      "line": "Progressing from assistant to head of department on Peaking Point, the marketing competition run by SIFE RMIT Vietnam.",
+      "link": "View leadership experience",
       "projects": [
         "peaking-point",
         "sife"
       ],
       "lead": {
         "figure": "15",
-        "label": "people in the department I led, inside an organising team of about 80",
-        "question": "What did the department do?",
-        "answer": "We wrote the briefs and rubrics, and supported contestants through every round.",
+        "label": "members led within an organising team of about 80",
+        "question": "What was the department responsible for?",
+        "answer": "Competition briefs, judging criteria and support for contestants through every round.",
         "project": "peaking-point"
       },
       "groups": [
         {
-          "name": "What I led",
+          "name": "Leadership responsibilities",
           "items": [
             {
               "figure": "4",
               "label": "competition rounds developed",
-              "question": "What went into each round?",
+              "question": "What did each round involve?",
               "answer": "A brief, the round requirements and the judging criteria."
             },
             {
               "figure": "2",
               "label": "sponsors secured",
-              "question": "Who were they?",
+              "question": "Who were the sponsors?",
               "answer": "TOPI as social sponsor, and RMIT The Business School as specialised sponsor."
             }
           ]
         },
         {
-          "name": "What the whole team reached",
+          "name": "Collective campaign outcomes",
           "items": [
             {
               "figure": "1,022",
-              "label": "registrations for Season 5",
-              "question": "Whose result is this?",
-              "answer": "The whole organising team of about 80, for a season themed Smart Spending."
+              "label": "registrations",
+              "question": "Which season does this cover?",
+              "answer": "Season 5 in 2025, themed Smart Spending."
             },
             {
               "figure": "1M+",
               "label": "social media impressions",
-              "question": "Over what period?",
-              "answer": "The full season, earned by the whole organising team."
+              "question": "What period does this cover?",
+              "answer": "The full 2025 season, across the competition's social media activity."
             }
           ]
         }
@@ -192,23 +130,97 @@
     },
     {
       "key": "evidence",
-      "name": "What we looked at"
+      "name": "Research and evidence"
     },
     {
       "key": "insight",
-      "name": "What we learned"
+      "name": "Key insights"
     },
     {
       "key": "decision",
-      "name": "What we proposed"
+      "name": "Strategic approach"
     },
     {
       "key": "part",
-      "name": "My part"
+      "name": "My contribution"
+    },
+    {
+      "key": "deliverables",
+      "name": "Deliverables"
     },
     {
       "key": "outcome",
-      "name": "The outcome"
+      "name": "Outcomes and recognition"
     }
-  ]
+  ],
+  "capabilities": {
+    "heading": "Core capabilities",
+    "items": [
+      {
+        "name": "Search & Content Optimisation",
+        "evidence": "SEO content, bilingual localisation, internal linking and content auditing.",
+        "projects": [
+          "redbus",
+          "savills"
+        ]
+      },
+      {
+        "name": "Consumer & Market Intelligence",
+        "evidence": "Audience research, qualitative research and market evaluation.",
+        "projects": [
+          "pathfindr",
+          "canifa"
+        ]
+      },
+      {
+        "name": "Integrated & Omnichannel Marketing Strategy",
+        "evidence": "Campaign planning, content strategy and customer journey analysis.",
+        "projects": [
+          "dragon-capital",
+          "umc",
+          "heading-for-the-future"
+        ]
+      },
+      {
+        "name": "Leadership & Stakeholder Coordination",
+        "evidence": "Team leadership, competition development and sponsor alignment.",
+        "projects": [
+          "peaking-point"
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "heading": "Experience & Leadership",
+    "items": [
+      {
+        "role": "Performance Marketing Intern",
+        "place": "redBus Vietnam",
+        "when": "Nov 2026–Present",
+        "text": "Search-oriented content and localisation for intercity route pages.",
+        "category": "professional"
+      },
+      {
+        "role": "Digital Marketing Intern",
+        "place": "Savills Vietnam",
+        "when": "Jun–Sep 2026",
+        "text": "SEO, bilingual content production and real estate marketing.",
+        "category": "professional"
+      },
+      {
+        "role": "Head of Specialised Department",
+        "place": "Peaking Point 2025",
+        "when": "Nov 2024–Oct 2025",
+        "text": "Led 15 members, developed four competition rounds and secured two sponsors.",
+        "category": "leadership"
+      },
+      {
+        "role": "Assistant, Specialised Department",
+        "place": "Peaking Point 2024",
+        "when": "Mar–Oct 2024",
+        "text": "Supported the opening workshop and coordinated the technical team for the finale.",
+        "category": "leadership"
+      }
+    ]
+  }
 }

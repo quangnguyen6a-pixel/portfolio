@@ -8,81 +8,79 @@
     }
   ],
   "art": "search",
-  "type": "Internship, Jun to Sep 2026",
   "client": "Savills Vietnam",
+  "role": "Digital Marketing Intern, Jun–Sep 2026",
   "question": "How do you turn search demand into discoverable property content?",
-  "answer": "About 30 content pieces a month",
+  "summary": "SEO content that connects property buyers and business owners with the answers they search for.",
+  "figure": "~30",
+  "title": "content pieces per month",
+  "label": "SEO, bilingual content and website optimisation",
   "facts": {
-    "Role": "Marketing and Communications Intern",
-    "When": "Jun to Sep 2026",
-    "Output": "About 30 pieces a month",
-    "Tools used": "Semrush, Google Search Console, Google Analytics 4"
+    "Organisation": "Savills Vietnam",
+    "Role": "Digital Marketing Intern",
+    "Duration": "Jun–Sep 2026",
+    "Core focus": "SEO and bilingual content",
+    "Tools": "Semrush, Google Search Console, Google Analytics 4"
   },
-  "sections": [
+  "numbers": [
     {
-      "heading": "The work",
-      "text": "I worked on articles that help people understand property in Vietnam, from choosing where to live to looking after a factory."
-    },
-    {
-      "heading": "What I made",
-      "points": [
-        "Audited and rewrote a Vietnamese guide to urban areas in Ho Chi Minh City after the 2025 boundary changes.",
-        "Wrote search articles on factory management, supported by Vietnamese regulatory sources.",
-        "Made infographics that explain technical topics in Vietnamese."
-      ]
+      "figure": "~30",
+      "label": "content pieces per month, in Vietnamese and English",
+      "chapter": "part",
+      "main": true
     }
   ],
-  "images": [],
+  "chapters": {
+    "challenge": {
+      "text": "Property buyers and business owners search with very different questions. My role was to translate that search demand into SEO content that answers both."
+    },
+    "evidence": {
+      "text": "I used Semrush, Google Search Console and Google Analytics 4 to review website performance, and supported technical articles with Vietnamese regulatory sources.",
+      "need": "Bạn nghiên cứu từ khóa, ý định tìm kiếm và khoảng trống nội dung của đối thủ như thế nào? Kể một ví dụ thật."
+    },
+    "part": {
+      "text": "I researched, outlined and wrote SEO articles on property topics, in Vietnamese and English."
+    },
+    "deliverables": {
+      "points": [
+        "An audited and rewritten Vietnamese guide to urban areas in Ho Chi Minh City, updated after the 2025 boundary changes.",
+        "SEO articles on factory management.",
+        "Infographics that explain technical topics in Vietnamese."
+      ]
+    },
+    "outcome": {
+      "need": "Bài nào vào Top 5, với từ khóa nào, và có ảnh Semrush không? 50+ bài và 30+ từ khóa tính như thế nào?"
+    }
+  },
   "articles": {
     "heading": "Selected articles",
-    "text": "I contributed to these as an intern. They are published under the names of Savills experts. One block is one section, table, picture or question.",
+    "text": "I contributed to these articles as an intern. They are published under the names of Savills experts.",
     "items": [
       {
         "title": "Factory maintenance guide",
         "note": "Written for factory owners, with a process diagram and a cost infographic.",
         "url": "https://vn.savills.com.vn/blog/article/236661/vietnam-viet/bao-tri-nha-may.aspx",
-        "parts": {
-          "Sections": 17,
-          "Tables": 2,
-          "Pictures": 2,
-          "Questions": 2
-        }
+        "composition": "17 sections, 2 tables, 2 images, 2 questions answered"
       },
       {
         "title": "15 urban areas in Ho Chi Minh City",
         "note": "An older guide, audited and rewritten after the 2025 boundary changes.",
         "url": "https://vn.savills.com.vn/blog/article/208173/vietnam-viet/cac-khu-do-thi-tai-tp-ho-chi-minh.aspx",
-        "parts": {
-          "Sections": 19,
-          "Tables": 2,
-          "Pictures": 16,
-          "Questions": 3
-        }
+        "composition": "19 sections, 2 tables, 16 images, 3 questions answered"
       },
       {
         "title": "Factory management services",
         "note": "Explains what a factory needs to keep production running.",
         "url": "https://vn.savills.com.vn/blog/article/239211/vietnam-viet/quan-ly-nha-may.aspx",
-        "parts": {
-          "Sections": 11,
-          "Tables": 3,
-          "Pictures": 4,
-          "Questions": 8
-        }
+        "composition": "11 sections, 3 tables, 4 images, 8 questions answered"
       },
       {
         "title": "Property projects in Thu Thiem",
         "note": "Seven projects compared by location, price and progress.",
         "url": "https://vn.savills.com.vn/blog/article/239117/vietnam-viet/cac-du-an-thu-thiem.aspx",
-        "parts": {
-          "Sections": 11,
-          "Tables": 0,
-          "Pictures": 7,
-          "Questions": 5
-        }
+        "composition": "11 sections, 7 images, 5 questions answered"
       }
     ]
   },
-  "figure": "~30",
-  "label": "content pieces a month, in Vietnamese and English"
+  "images": []
 }

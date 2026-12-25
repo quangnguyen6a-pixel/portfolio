@@ -73,22 +73,28 @@ const logos = (list = [], root = "") => {
   return tiles && `<span class="logos">${tiles}</span>`;
 };
 
+// Chapters follow one order for every project. A project can set its own with "plan", and name its own chapters.
 // A project with fewer than three written chapters is shown without a link or a page of its own
-const chaptersOf = (project) => project.chapters
-  ? site.chapters.map((chapter) => ({ ...chapter, ...project.chapters[chapter.key] })).filter((c) => c.text || draft) : [];
-const isReady = (project) => project.sections?.length > 0 || chaptersOf(project).length >= 3;
+const chapterName = Object.fromEntries(site.chapters.map(({ key, name }) => [key, name]));
+const chaptersOf = (project) => (project.plan ?? site.chapters.map(({ key }) => key))
+  .map((key) => ({ key, name: chapterName[key], ...project.chapters[key] })).filter((c) => c.text || c.points || (draft && c.need));
+const isReady = (project) => chaptersOf(project).length >= 3;
 const projectLink = (slug, text, root = "") => isReady(bySlug[slug])
   ? `<a class="${categoryOf[slug].slug}" data-wipe href="${root}work/${slug}.html">${text}</a>` : `<span>${text}</span>`;
 
+// The main result: the figure is large, the rest of the achievement stands beside it
+const result = ({ figure, title }) => `<strong class="figure">${esc(figure).replace("-", "\u2060-\u2060")}${title ? ` <span>${esc(title)}</span>` : ""}</strong>`;
+const status = (project) => project.status ? `<span class="status">${esc(project.status)}</span>` : "";
+
+// Every card reads in the same order: name, role or focus, question, result, context, link
 const block = (project, root, level = "h2") => {
   const tag = isReady(project) ? "a" : "div";
-  // The page heading already says these are competitions, so their cards carry no label
-  const type = project.type === "Competition" ? "" : `<br><span class="block-type">${esc(project.type)}</span>`;
   return `
       <${tag} class="block glass ${categoryOf[project.slug].slug}"${isReady(project) ? ` data-wipe href="${root}work/${esc(project.slug)}.html"` : ""}>
-        <span class="block-top">${logos(project.logos, root)}<span class="block-client">${esc(project.client)}${type}</span></span>
+        <span class="block-top">${logos(project.logos, root)}<span class="block-client"><strong>${esc(project.client)}</strong><br><span class="block-type">${esc(project.role)}</span></span></span>
         <${level} class="question">${esc(project.question)}</${level}>
-        <span class="block-foot"><span>${project.figure ? `<strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}` : ""}</span>${art[project.art] ?? ""}</span>
+        <span class="block-foot"><span>${project.figure ? `${result(project)}<span class="block-label">${esc(project.label)}</span>${status(project)}` : ""}${
+          isReady(project) ? `<span class="block-more">Explore case study</span>` : ""}</span>${art[project.art] ?? ""}</span>
       </${tag}>`;
 };
 
@@ -99,26 +105,19 @@ const contactLinks = ({ email, linkedin, cv }) =>
     cv && `<li><a href="${esc(cv)}">Read my CV (PDF)</a></li>`,
   ].filter(Boolean).join("\n          ");
 
-const section = ({ heading, text, points }) => `
-    <section class="row">
-      <h2>${esc(heading)}</h2>
-      <div class="prose">${text ? `<p>${esc(text)}</p>` : ""}${
-        points ? `<ul>${points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}</div>
-    </section>`;
-
 const figures = (images = []) => images.length ? `
     <div class="shots">${images.map(({ file, alt, caption }) => `
       <figure><img src="../img/${esc(file)}" alt="${esc(alt)}" loading="lazy">${
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
-const seeMore = ({ slug, link }) => `<a class="more ${slug}" data-wipe href="${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
+const seeMore = ({ slug, link }, root = "") => `<a class="more ${slug}" data-wipe href="${root}${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
 // A number that can be asked about: pressing it shows the question and the evidence behind it.
 // It is a native details element, so it works with a keyboard and without JavaScript
 const ask = ({ figure, label, question, answer, project }, group, kind = "") => `<details class="ask ${kind}" name="${group}">
-            <summary><span class="figure">${esc(figure)}</span> <span class="label">${label}</span><span class="ask-mark" aria-hidden="true">?</span></summary>
+            <summary><span class="figure">${esc(figure)}</span> <span class="label">${label}</span><span class="ask-mark" aria-hidden="true"></span></summary>
             <div class="answer"><p class="asked">${esc(question)}</p>${answer ? `<p>${esc(answer)}</p>` : ""}${
-              project && isReady(bySlug[project]) ? `<p>${projectLink(project, "Read the case study")}</p>` : ""}</div>
+              project && isReady(bySlug[project]) ? `<p>${projectLink(project, "Explore case study")}</p>` : ""}</div>
           </details>`;
 const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) }, group, kind);
 
@@ -139,10 +138,11 @@ const compositions = {
             <details name="results"${i ? "" : " open"}>
               <summary><span class="figure">${esc(main.figure)}</span> <span class="label">${esc(project.client)}</span></summary>
               <div class="pane">
-                <div class="pane-head"><p><strong class="figure">${esc(main.figure)}</strong> <span class="label">${esc(main.label)}</span></p>${logos(project.logos) || (art[project.art] ?? "")}</div>
+                <div class="pane-head"><p>${result(main)} <span class="label">${esc(main.label)}</span>${status(project)}</p>${logos(project.logos) || (art[project.art] ?? "")}</div>
                 <h4>${esc(project.question)}</h4>
-                <ul class="trail">${project.numbers.filter((n) => !n.main).map((n) => `<li><strong>${esc(n.figure)}</strong> ${esc(n.label)}</li>`).join("")}</ul>
-                ${isReady(project) ? `<a class="button academic" data-wipe href="work/${slug}.html">Open the project</a>` : ""}
+                <p class="pane-summary">${esc(project.summary)}</p>
+                ${project.numbers.length > 1 ? `<ul class="trail">${project.numbers.filter((n) => !n.main).map((n) => `<li><strong>${esc(n.figure)}</strong> ${esc(n.label)}</li>`).join("")}</ul>` : ""}
+                ${isReady(project) ? `<a class="button academic" data-wipe href="work/${slug}.html">Explore case study</a>` : ""}
               </div>
             </details>`;}).join("")}
           </div>
@@ -152,13 +152,13 @@ const compositions = {
               <li>${askPlain(i, c.slug)}</li>`).join("")}</ul></div>`;
     const [mine, everyone] = c.groups;
     return `
+        <div class="glance-text glance-head"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
         <div class="surface glass"><h4>${esc(mine.name)}</h4>
           ${askPlain(c.lead, c.slug, "lead")}
           <ul class="wins">${mine.items.map((i) => `
             <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
           ${logos([...bySlug.sife.logos, ...bySlug["peaking-point"].logos])}</div>
-        <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
-          ${share(everyone)}${seeMore(c)}</div>`;
+        <div class="glance-text">${share(everyone)}${seeMore(c)}</div>`;
   },
 };
 
@@ -174,9 +174,7 @@ const articles = (shelf) => shelf ? `
         <li>
           <h3><a href="${esc(item.url)}">${esc(item.title)}</a></h3>
           <p>${esc(item.note)}</p>
-          <dl>${Object.entries(item.parts).filter(([, n]) => n).map(([name, n]) => `
-            <div><dt>${n} ${esc(n === 1 ? name.replace(/s$/, "") : name).toLowerCase()}</dt><dd aria-hidden="true">${`<i class="part-${name.toLowerCase()}"></i>`.repeat(n)}</dd></div>`).join("")}
-          </dl>
+          <p class="composition">${esc(item.composition)}</p>
         </li>`).join("")}
       </ul>
     </section>` : "";
@@ -210,17 +208,16 @@ const home = page({
     </section>
 
     <section class="row glass" id="skills">
-      <h2>What I can help with</h2>
-      <ul class="list">${site.skills.map((skill) => `
+      <h2>${esc(site.capabilities.heading)}</h2>
+      <ul class="list">${site.capabilities.items.map((skill) => `
         <li><h3>${esc(skill.name)}</h3><p>${esc(skill.evidence)}</p>
-          <p class="see">See ${skill.projects.map((slug) =>
-            projectLink(slug, esc(bySlug[slug].client))).join(" and ")}</p></li>`).join("")}
+          <p class="see">See ${new Intl.ListFormat("en-GB").format(skill.projects.map((slug) => projectLink(slug, esc(bySlug[slug].client))))}</p></li>`).join("")}
       </ul>
     </section>
 
     <section class="row glass" id="experience">
-      <h2>Journey</h2>
-      <ul class="list journey">${site.experience.map((job) => `
+      <h2>${esc(site.timeline.heading)}</h2>
+      <ul class="list journey">${site.timeline.items.map((job) => `
         <li class="${esc(job.category)}"><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
       </ul>
     </section>
@@ -238,21 +235,50 @@ const home = page({
 });
 
 // Every number leads to the chapter that explains it
-const numbersBand = (project) => project.numbers ? `
+const numbersBand = (project) => project.numbers.length ? `
     <ul class="band ${categoryOf[project.slug].slug}">${project.numbers.map((n) => {
-      const inside = `<span class="figure">${esc(n.figure)}</span> <span class="label">${esc(n.label)}</span>`;
+      const inside = `${n.title ? result(n) : `<span class="figure">${esc(n.figure)}</span>`} <span class="label">${esc(n.label)}</span>`;
       return `
       <li${n.main ? ' class="is-main"' : ""}>${chaptersOf(project).some((c) => c.key === n.chapter) ? `<a href="#${n.chapter}">${inside}</a>` : inside}</li>`;}).join("")}
     </ul>` : "";
 
-const chapters = (project) => project.chapters ? `
+// Rounds of a competition in order, with who moved on after each one
+const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
+          <li><h3>${esc(step.name)}</h3>${step.when ? `<p class="when">${esc(step.when)}</p>` : ""}<p>${esc(step.text)}</p>${step.result ? `<p class="step-result">${esc(step.result)}</p>` : ""}</li>`).join("")}</ol>` : "";
+// Facts that come from someone else always name their source
+const sources = (list) => list ? `<p class="sources">${list.length > 1 ? "Sources" : "Source"}: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
+
+const chapters = (project) => `
     <div class="pick chapters ${categoryOf[project.slug].slug}">${chaptersOf(project).map((c, i) => `
-      <details name="chapters"${i ? "" : " open"}${c.need ? ' class="is-waiting"' : ""}>
+      <details name="chapters"${i ? "" : " open"}${draft && c.need ? ' class="is-waiting"' : ""}>
         <summary><h2>${esc(c.name)}</h2></summary>
-        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${
+        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${steps(c.steps)}${sources(c.sources)}${
           c.need && draft ? `<p class="need" lang="vi"><strong>Chờ nội dung của bạn.</strong> ${esc(c.need)}</p>` : ""}</div>
       </details>`).join("")}
-    </div>` : "";
+    </div>`;
+
+// The work a team handed in. Files in public/work appear by themselves:
+// <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
+const workFiles = readdirSync("public/work");
+const submission = ({ slug, client }) => {
+  const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
+  const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
+  const deck = workFiles.includes(`${slug}.pdf`);
+  if (!slides.length && !deck) return draft && categoryOf[slug].slug === "academic" ? `
+    <section class="submission glass">
+      <h2>Our submission</h2>
+      <p class="need" lang="vi"><strong>Chờ bài làm của bạn.</strong> ${slug}.pdf</p>
+    </section>` : "";
+  return `
+    <section class="submission glass">
+      <h2>Our submission</h2>
+      <p>The work our team handed in.</p>${slides.length ? `
+      <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
+        <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(client)} submission, slide ${i + 1} of ${slides.length}" loading="lazy"></a></li>`).join("")}
+      </ul>` : ""}${deck ? `
+      <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
+    </section>`;
+};
 
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,
@@ -265,29 +291,30 @@ const categoryPage = (category) => page({
     </div>
     <div class="wall">${category.projects.map((slug) => block(bySlug[slug], "")).join("")}
     </div>
-    <nav class="others" aria-label="Other categories">${site.categories.filter((c) => c !== category).map(seeMore).join("")}</nav>
+    <nav class="others" aria-label="Other categories">${site.categories.filter((c) => c !== category).map((c) => seeMore(c)).join("")}</nav>
   `,
 });
 
 const casePage = (project, next) => page({
   title: `${project.client}, ${site.name}`,
-  description: `${project.question} ${project.answer}.`,
+  description: `${project.client}, ${project.role}. ${project.summary}`,
   root: "../",
   current: categoryOf[project.slug].slug,
   body: `
     <div class="case-hero ${categoryOf[project.slug].slug}">
       <div>${crumbs("../", categoryOf[project.slug], project.client)}${logos(project.logos, "../")}
-        <h1 class="question">${esc(project.question)}</h1></div>
+        <h1 class="question">${esc(project.question)}</h1><p class="summary">${esc(project.summary)}</p></div>
       ${art[project.art] ?? ""}
     </div>
-    <dl class="facts glass">${Object.entries(project.chapters ? project.facts : { ...project.facts, Type: project.type }).map(([label, value]) => `
+    <dl class="facts glass">${Object.entries({ ...project.facts, ...(project.status && { Status: project.status }) }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>${numbersBand(project)}${chapters(project)}
-    <div class="case${project.sections?.length ? " glass" : ""}">${(project.sections ?? []).map(section).join("")}
-    </div>${articles(project.articles)}${figures(project.images)}
-    <h2 class="wall-title">Next question</h2>
+    </dl>${numbersBand(project)}${chapters(project)}${submission(project)}${articles(project.articles)}${figures(project.images)}
+${next ? `
+    <h2 class="wall-title">Explore next</h2>
     <div class="wall is-single">${block(next, "../", "h3")}
-    </div>
+    </div>` : ""}
+    <nav class="others" aria-label="More work">${seeMore({ ...categoryOf[project.slug], link: `Back to ${categoryOf[project.slug].name}` }, "../")}${
+      next ? "" : site.categories.filter((c) => c !== categoryOf[project.slug]).map((c) => seeMore(c, "../")).join("")}</nav>
   `,
 });
 
@@ -299,7 +326,11 @@ cpSync("public", "dist", { recursive: true });
 cpSync("src", "dist", { recursive: true });
 writeFileSync("dist/index.html", home);
 site.categories.forEach((category) => writeFileSync(`dist/${category.slug}.html`, categoryPage(category)));
-const ready = site.categories.flatMap((category) => category.projects.map((slug) => bySlug[slug])).filter(isReady);
-ready.forEach((project, i) =>
-  writeFileSync(`dist/work/${project.slug}.html`, casePage(project, ready[(i + 1) % ready.length])));
+const ready = projects.filter(isReady);
+// The next project always comes from the same category
+for (const project of ready) {
+  const family = categoryOf[project.slug].projects.map((slug) => bySlug[slug]).filter(isReady);
+  const next = family[(family.indexOf(project) + 1) % family.length];
+  writeFileSync(`dist/work/${project.slug}.html`, casePage(project, next === project ? null : next));
+}
 console.log(`Built ${ready.length + 1 + site.categories.length} pages in dist/`);

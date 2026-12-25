@@ -16,34 +16,76 @@
     }
   ],
   "art": "brief",
-  "type": "Leadership, Nov 2024 to Oct 2025",
   "client": "Peaking Point 2025",
+  "role": "Head of Specialised Department, Nov 2024–Oct 2025",
   "question": "What does it take to design the brief instead of answering it?",
-  "answer": "1,022 registrations for Season 5",
+  "summary": "From assistant to head of department on a student marketing competition about real social issues.",
+  "figure": "15",
+  "title": "members led",
+  "label": "Within an organising team of about 80",
   "facts": {
+    "Organisation": "SIFE RMIT Vietnam",
+    "Initiative": "Peaking Point 2025, Season 5",
     "Role": "Head of Specialised Department",
-    "When": "Nov 2024 to Oct 2025",
-    "Result": "1,022 registrations"
+    "Duration": "Nov 2024–Oct 2025",
+    "Leadership scope": "15 members"
   },
-  "sections": [
+  "numbers": [
     {
-      "heading": "The brief",
-      "text": "Peaking Point is an annual marketing contest by SIFE RMIT Vietnam, where students take on real social challenges. For Season 5 the theme was Smart Spending, and it had to become a clear direction for every competing team."
+      "figure": "15",
+      "label": "members led, within an organising team of about 80",
+      "chapter": "year-2025",
+      "main": true
     },
     {
-      "heading": "What I did",
-      "points": [
-        "Defined and delivered the season theme with the core team.",
-        "Secured TOPI as social sponsor and RMIT The Business School as specialised sponsor.",
-        "Aligned the organisers and both sponsors on the contest briefs, judging criteria and moderation framework."
-      ]
+      "figure": "4",
+      "label": "competition rounds developed",
+      "chapter": "year-2025"
     },
     {
-      "heading": "The result",
-      "text": "The season drew 1,022 registrations and more than 1 million social media impressions."
+      "figure": "2",
+      "label": "sponsors secured",
+      "chapter": "year-2025"
+    },
+    {
+      "figure": "1,022",
+      "label": "registrations, a collective outcome",
+      "chapter": "outcome"
     }
   ],
-  "images": [],
-  "figure": "15",
-  "label": "people in the department I led, inside a team of about 80"
+  "plan": [
+    "challenge",
+    "year-2024",
+    "year-2025",
+    "outcome"
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "Peaking Point is an annual marketing competition by SIFE RMIT Vietnam, in which students respond to real social issues. Season 5 took Smart Spending as its theme, which had to become a clear direction for every competing team."
+    },
+    "year-2024": {
+      "name": "My contribution in 2024",
+      "text": "Assistant, Specialised Department, Mar–Oct 2024.",
+      "points": [
+        "Supported an opening workshop for 80 participants.",
+        "Coordinated the technical team for a finale with 400 guests."
+      ]
+    },
+    "year-2025": {
+      "name": "My contribution in 2025",
+      "text": "Head of Specialised Department, Nov 2024–Oct 2025.",
+      "points": [
+        "Led 15 members within an organising team of about 80.",
+        "Developed four competition rounds, including briefs, requirements and judging criteria.",
+        "Contributed to developing the Smart Spending theme with the core team.",
+        "Secured TOPI as social sponsor and RMIT The Business School as specialised sponsor.",
+        "Aligned the organisers and both sponsors on the briefs, judging criteria and moderation framework."
+      ]
+    },
+    "outcome": {
+      "name": "Collective outcomes",
+      "text": "The 2025 season recorded 1,022 registrations and more than 1 million social media impressions. Both are collective outcomes of the organising team."
+    }
+  },
+  "images": []
 }

@@ -8,48 +8,111 @@
     }
   ],
   "art": "podium",
-  "type": "Competition",
   "client": "HSBC Business Case Competition",
+  "role": "Solution Strategist",
   "question": "How do you turn a business case into a clear recommendation?",
-  "answer": "Top 3 best performing teams",
+  "summary": "The RMIT selection for what HSBC calls the world's largest undergraduate case competition.",
   "figure": "Top 3",
-  "label": "best performing teams",
+  "title": "Best Performing Teams",
+  "label": "RMIT SGS Screening, 2027 season",
   "facts": {
-    "Organiser": "HSBC",
-    "Round": "RMIT SGS screening for 2027"
+    "Project type": "Competition",
+    "Stage": "RMIT Saigon South Screening, 2027 season",
+    "Role": "Solution Strategist",
+    "Duration": "Aug–Oct 2026"
   },
-  "images": [],
   "numbers": [
     {
-      "figure": "1 of 4",
-      "label": "people invited to a Second Chance Team for Round 3",
+      "figure": "Top 3",
+      "title": "Best Performing Teams",
+      "label": "RMIT SGS Screening",
+      "chapter": "outcome",
+      "main": true
+    },
+    {
+      "figure": "Top 5",
+      "label": "finalist teams in the final round",
       "chapter": "outcome"
     },
     {
-      "figure": "Top 3",
-      "label": "best performing teams",
-      "chapter": "outcome",
-      "main": true
+      "figure": "100,000+",
+      "label": "students in the competition since 2008",
+      "chapter": "scale"
+    },
+    {
+      "figure": "20",
+      "label": "markets in the 2026 Asia Pacific final",
+      "chapter": "scale"
     }
   ],
+  "plan": [
+    "scale",
+    "format",
+    "part",
+    "outcome"
+  ],
   "chapters": {
-    "challenge": {
-      "need": "Đề bài là gì? Case AI cloud của Tencent có đúng là bài thi này không?"
+    "scale": {
+      "name": "Why this competition matters",
+      "text": "The screening is the first step towards a national round in Vietnam and an Asia Pacific final in Hong Kong. HSBC calls it the world's largest undergraduate case competition.",
+      "points": [
+        "More than 100,000 students have taken part since 2008.",
+        "In 2026, more than 12,000 students competed in local rounds, and 24 teams from 20 markets reached the Asia Pacific final.",
+        "In Vietnam, the 2026 season brought together 40 teams from 25 universities, with senior leaders from HSBC Vietnam and VietSeeds Foundation judging the final.",
+        "RMIT Vietnam won the Asia Pacific title in 2025, a first for a university from Vietnam. The screening selects the students who represent it next."
+      ],
+      "sources": [
+        {
+          "name": "HSBC, June 2026",
+          "url": "https://www.about.hsbc.com.hk/news-and-media/hsbc-and-hku-bring-the-worlds-largest-undergraduate-case-competition-back-for-a-19th-year"
+        },
+        {
+          "name": "Vietnam Investment Review, April 2026",
+          "url": "https://vir.com.vn/foreign-trade-university-hanoi-students-win-hsbc-business-case-competition-151390.html"
+        },
+        {
+          "name": "RMIT Vietnam, June 2025",
+          "url": "https://www.rmit.edu.vn/news/all-news/2025/jun/rmit-makes-history-with-landmark-win-at-hsbc-asia-pacific-business-case-competition"
+        }
+      ]
     },
-    "evidence": {
-      "need": "Đội bạn so sánh bao nhiêu thị trường, theo tiêu chí nào?"
-    },
-    "insight": {
-      "need": "Điều quan trọng nhất đội bạn rút ra là gì?"
-    },
-    "decision": {
-      "need": "Khuyến nghị cuối cùng là gì, chọn thị trường nào?"
+    "format": {
+      "name": "Competition format",
+      "text": "Three rounds narrowed the field, each with a different kind of pressure.",
+      "steps": [
+        {
+          "name": "Application",
+          "when": "10 Aug–28 Sep 2026",
+          "text": "Online submission with a CV and written responses, as a team of four or as an individual.",
+          "result": "12 teams and 10 individuals selected"
+        },
+        {
+          "name": "Case solving",
+          "when": "2–4 Oct 2026",
+          "text": "A three-day case, answered with a handwritten deck of up to 25 slides and a 20-minute video presentation.",
+          "result": "5 teams and 5 individuals moved on to the final"
+        },
+        {
+          "name": "Final",
+          "when": "22–23 Oct 2026",
+          "text": "Three hours to solve a case on campus, a 20-minute presentation, then 15 minutes of questions from the judges.",
+          "result": "Top 3 teams named"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RMIT Vietnam, competition page",
+          "url": "https://www.rmit.edu.vn/students/student-news-and-events/student-events-2026/hsbc-business-case-competition-2027-rmit-saigon-south-screening"
+        }
+      ]
     },
     "part": {
-      "need": "Bạn làm phần nào trong bài?"
+      "text": "I competed as Solution Strategist, focused on developing the solution my team put forward.",
+      "need": "Bạn kiểm tra câu này giúp tôi. Nếu muốn, thêm một hoặc hai việc bạn trực tiếp làm."
     },
     "outcome": {
-      "text": "Our team was one of the top 3 best performing teams. Separately, I was one of four people invited to join a Second Chance Team for Round 3."
+      "text": "My team was one of the Top 5 finalist teams in the final round, and was named among the Top 3 Best Performing Teams."
     }
-  }
+  },
+  "images": []
 }

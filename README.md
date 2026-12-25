@@ -16,6 +16,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
+| Bài làm của từng cuộc thi | thả file vào `public/work/` |
 | CV | `public/docs/` |
 
 ## Việc hay làm
@@ -30,17 +31,23 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Thêm logo:** thả file vào `public/img/logos/` với đúng tên trong `logos` của dự án, ví dụ `savills.svg`. Nhận `svg`, `png`, `webp`, `jpg`. Logo tự hiện ở trang chủ, trang nhóm và trang dự án. Chưa có file thì ô logo không hiện trên web.
 
-**Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. 
+**Phần mở ra sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`.
 
-**Các mục của một dự án Academic:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Mục chưa có `text` thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
+**Thẻ dự án:** mọi thẻ đi theo một thứ tự. Trong file dự án, `role` là vai trò hoặc trọng tâm, `question` là câu hỏi, `figure` và `title` là kết quả chính, `label` là bối cảnh, `status` là trạng thái nếu cuộc thi còn diễn ra.
 
-**Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
+**Các mục của một case study:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Tên và thứ tự các mục nằm ở `chapters` trong `content/site.json`. Dự án cần thứ tự riêng thì thêm `plan`, như `peaking-point.json`. Mục chưa có nội dung thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `steps` là các vòng thi, `sources` là nguồn của số liệu bên ngoài. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
 
-**Con số lớn trên thẻ:** sửa `figure` và `label` trong file dự án.
+**Thông tin đầu trang dự án:** sửa `facts`. **Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
+
+**Năng lực và dòng thời gian:** sửa `capabilities` và `timeline` trong `content/site.json`.
+
+**Bài làm của từng cuộc thi:** thả file vào `public/work/`. `<slug>.pdf` là bài đầy đủ, ví dụ `dragon-capital.pdf`. `<slug>-1.jpg`, `<slug>-2.jpg` là các slide muốn trưng bày. Mục "Our submission" tự hiện khi có file. Trước khi thả, xóa mã số sinh viên, số điện thoại và email của cả đội.
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 
-**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Dự án chưa có `sections` chỉ hiện thẻ và chưa bấm vào được. Điền `sections` thì trang riêng tự xuất hiện. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `slice`, bỏ trống thì hiện chữ Q.
+**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `slice`.
+
+**Quy ước chữ:** tiếng Anh kiểu Anh, ngày viết như `Jun–Sep 2026`, giải thưởng viết hoa như `Top 5 Finalist`.
 
 ## Đưa lên mạng
 
