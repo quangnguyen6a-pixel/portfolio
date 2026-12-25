@@ -112,8 +112,13 @@ main > *, .glance-block { position: relative; }
 }
 
 /* ---------- Opening ---------- */
+.top { --vi-light: linear-gradient(90deg, #f8d558, #fbd878 45%, #ffbf92); }
+.hero { overflow: visible; } /* the tail of the Q is never cut off */
+/* In Vietnamese the light spreads behind the whole opening */
+.top::before { content: ""; position: absolute; inset: -6rem 0 0; z-index: -1; background: var(--vi-light); -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); opacity: 0; transition: opacity 0.45s ease-out; pointer-events: none; }
+.top:has(.hero.is-vi)::before { opacity: 1; }
 .hero-vi {
-  background: radial-gradient(60vmax 50vmax at 88% 30%, #ffe891, transparent 70%), linear-gradient(120deg, #f8d558, #fbcf6a 50%, #ffb98f);
+  background: var(--vi-light);
   -webkit-mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent);
   mask: linear-gradient(transparent, #000 1.75rem calc(100% - 1.75rem), transparent);
 }
