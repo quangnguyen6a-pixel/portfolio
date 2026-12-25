@@ -30,8 +30,8 @@
       "main": true
     },
     {
-      "figure": "1 of 4",
-      "label": "people invited to the Second Chance Team, an individual recognition",
+      "figure": "Top 5",
+      "label": "finalist teams in the final round",
       "chapter": "outcome"
     },
     {
@@ -90,7 +90,7 @@
           "name": "Case solving",
           "when": "2–4 Oct 2026",
           "text": "A three-day case, answered with a handwritten deck of up to 25 slides and a 20-minute video presentation.",
-          "result": "4 teams, 5 individuals and 1 Second Chance Team selected"
+          "result": "5 teams and 5 individuals moved on to the final"
         },
         {
           "name": "Final",
@@ -111,8 +111,7 @@
       "need": "Bạn kiểm tra câu này giúp tôi. Nếu muốn, thêm một hoặc hai việc bạn trực tiếp làm."
     },
     "outcome": {
-      "text": "My team was named among the Top 3 Best Performing Teams. I was also one of four people invited to join the Second Chance Team for Round 3, an individual recognition.",
-      "need": "Top 3 là của đội đăng ký ban đầu, hay của Second Chance Team ở vòng 3?"
+      "text": "My team was one of the Top 5 finalist teams in the final round, and was named among the Top 3 Best Performing Teams."
     }
   },
   "images": []
