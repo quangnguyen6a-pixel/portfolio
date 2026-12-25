@@ -22,9 +22,8 @@
   "status": "Competition in progress",
   "facts": {
     "Client": "Pizza 4P's",
-    "Project type": "Competition",
+    "Project type": "Competition, Season 4",
     "Organiser": "AIESEC in Vietnam, Ho Chi Minh South",
-    "Track": "Digital Marketing, Season 4",
     "Role": "Strategic Planner"
   },
   "numbers": [
@@ -83,7 +82,7 @@
     },
     "format": {
       "name": "Competition format",
-      "text": "Each stage moved closer to how a brand works with real customers and real data.",
+      "text": "Four stages, from an entry test to the final.",
       "steps": [
         {
           "name": "Initial Test",
