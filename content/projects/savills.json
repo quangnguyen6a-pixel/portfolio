@@ -1,7 +1,12 @@
 {
   "slug": "savills",
   "order": 1,
-  "color": "tile",
+  "logos": [
+    {
+      "file": "savills",
+      "name": "Savills"
+    }
+  ],
   "art": "search",
   "type": "Internship, Jun to Sep 2026",
   "client": "Savills Vietnam",

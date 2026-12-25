@@ -1,18 +1,72 @@
 {
   "slug": "heading-for-the-future",
   "order": 8,
-  "color": "mai",
+  "logos": [
+    {
+      "file": "hftf",
+      "name": "Heading for the Future"
+    },
+    {
+      "file": "pizza-4ps",
+      "name": "Pizza 4P's"
+    }
+  ],
   "art": "slice",
   "type": "Competition",
-  "client": "Heading for the Future, a Pizza 4P's case",
+  "client": "Heading for the Future",
   "question": "How can Pizza 4P's create a more connected omnichannel customer experience?",
   "answer": "Top 4 finalist teams, final still to come",
   "figure": "Top 4",
   "label": "finalist teams, final still to come",
   "facts": {
+    "Client": "Pizza 4P's",
     "Organiser": "AIESEC Vietnam",
-    "Case client": "Pizza 4P's"
+    "Track": "Digital Marketing, Season 4",
+    "When": "Ongoing, December 2026"
   },
-  "sections": [],
-  "images": []
+  "images": [],
+  "numbers": [
+    {
+      "figure": "Top 70",
+      "label": "after the Initial Test",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "72",
+      "label": "hours to solve the case",
+      "chapter": "evidence"
+    },
+    {
+      "figure": "3",
+      "label": "people in our team",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "Top 4",
+      "label": "finalist teams, final still to come",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "A case from Pizza 4P's on omnichannel marketing and the customer journey.",
+      "need": "Đề bài gốc yêu cầu gì? Ghi một hoặc hai câu là đủ."
+    },
+    "evidence": {
+      "text": "We had 72 hours. We mapped the customer journey, reviewed each touchpoint and read the marketing data in the case."
+    },
+    "insight": {
+      "need": "Dữ liệu cho thấy khách bị vướng ở điểm nào trong hành trình?"
+    },
+    "decision": {
+      "need": "Đội bạn đề xuất gì? Chung kết chưa xong, bạn có muốn để sau chung kết mới công khai không?"
+    },
+    "part": {
+      "need": "Trong đội ba người, bạn làm phần nào?"
+    },
+    "outcome": {
+      "text": "Our team of three passed the Initial Test and the Assessment Center, and is now one of the top 4 finalist teams. The final is still to come."
+    }
+  }
 }

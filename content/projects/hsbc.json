@@ -1,15 +1,55 @@
 {
   "slug": "hsbc",
   "order": 7,
-  "color": "thanhlong",
+  "logos": [
+    {
+      "file": "hsbc",
+      "name": "HSBC"
+    }
+  ],
   "art": "podium",
   "type": "Competition",
-  "client": "RMIT SGS screening, 2027",
-  "question": "HSBC Business Case Competition",
+  "client": "HSBC Business Case Competition",
+  "question": "How do you turn a business case into a clear recommendation?",
   "answer": "Top 3 best performing teams",
   "figure": "Top 3",
   "label": "best performing teams",
-  "facts": {},
-  "sections": [],
-  "images": []
+  "facts": {
+    "Organiser": "HSBC",
+    "Round": "RMIT SGS screening for 2027"
+  },
+  "images": [],
+  "numbers": [
+    {
+      "figure": "1 of 4",
+      "label": "people invited to a Second Chance Team for Round 3",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "Top 3",
+      "label": "best performing teams",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "need": "Đề bài là gì? Case AI cloud của Tencent có đúng là bài thi này không?"
+    },
+    "evidence": {
+      "need": "Đội bạn so sánh bao nhiêu thị trường, theo tiêu chí nào?"
+    },
+    "insight": {
+      "need": "Điều quan trọng nhất đội bạn rút ra là gì?"
+    },
+    "decision": {
+      "need": "Khuyến nghị cuối cùng là gì, chọn thị trường nào?"
+    },
+    "part": {
+      "need": "Bạn làm phần nào trong bài?"
+    },
+    "outcome": {
+      "text": "Our team was one of the top 3 best performing teams. Separately, I was one of four people invited to join a Second Chance Team for Round 3."
+    }
+  }
 }

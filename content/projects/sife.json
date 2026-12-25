@@ -1,7 +1,12 @@
 {
   "slug": "sife",
   "order": 10,
-  "color": "shutter",
+  "logos": [
+    {
+      "file": "sife",
+      "name": "SIFE RMIT Vietnam"
+    }
+  ],
   "art": "",
   "type": "Student organisation, Hanoi Campus",
   "client": "SIFE RMIT Vietnam",

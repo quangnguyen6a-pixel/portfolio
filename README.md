@@ -5,13 +5,14 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Muốn sửa | Mở file |
 | --- | --- |
 | Câu mở đầu, kỹ năng, kinh nghiệm, liên hệ | `content/site.json` |
-| Sáu con số ở trang chủ | `numbers` trong `content/site.json` |
-| Ba nhóm dự án và thứ tự thẻ | `work` trong `content/site.json` |
+| Ba nhóm, con số và thứ tự dự án | `categories` trong `content/site.json` |
 | Một dự án | `content/projects/<tên>.json` |
-| Màu, font, bố cục | `src/style.css` |
+| Màu | `:root` ở đầu `src/style.css` |
+| Nền chuyển sắc, độ mờ và viền của kính | `:root` ở đầu `src/glass.css` |
+| Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
-| Câu chuyện bằng số liệu ở trang chủ | `story` trong `content/site.json` |
-| Biểu đồ đám đông ở trang dự án | `crowd` trong file dự án |
+| Hiệu ứng theo chuột, cánh mai, số chạy | `src/play.js`, chỉnh số ở đầu file |
+| Logo của các bên | thả file vào `public/img/logos/` |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
@@ -27,13 +28,19 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
 
-**Biểu đồ đám đông:** `total` là tổng số người, `marked` là số người tô hồng, `winner` là `true` nếu muốn làm nổi một người. Chỉ dùng số bạn có nguồn chứng minh.
+**Thêm logo:** thả file vào `public/img/logos/` với đúng tên trong `logos` của dự án, ví dụ `savills.svg`. Nhận `svg`, `png`, `webp`, `jpg`. Logo tự hiện ở trang chủ, trang nhóm và trang dự án. Chưa có file thì ô logo không hiện trên web.
+
+**Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. 
+
+**Các mục của một dự án Academic:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Mục chưa có `text` thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
+
+**Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
 
 **Con số lớn trên thẻ:** sửa `figure` và `label` trong file dự án.
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 
-**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào một nhóm trong `work` của `content/site.json`. Dự án chưa có `sections` chỉ hiện thẻ và chưa bấm vào được. Điền `sections` thì trang riêng tự xuất hiện. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `slice`, bỏ trống thì hiện chữ Q. Màu có sẵn: `mai`, `tile`, `thanhlong`, `shutter`, `brick`.
+**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Dự án chưa có `sections` chỉ hiện thẻ và chưa bấm vào được. Điền `sections` thì trang riêng tự xuất hiện. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `slice`, bỏ trống thì hiện chữ Q.
 
 ## Đưa lên mạng
 

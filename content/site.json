@@ -4,93 +4,11 @@
   "description": "Portfolio of Nguyen Hung Quang, a Digital Marketing student at RMIT University Vietnam working on campaigns, content and research in Ho Chi Minh City.",
   "url": "",
   "hero": {
-    "english": "Marketing student in Ho Chi Minh City, working on campaigns, content and research.",
-    "vietnamese": "Sinh viên marketing ở Sài Gòn, làm chiến dịch, nội dung và nghiên cứu.",
+    "english": "I start with a question and follow the evidence.",
+    "vietnamese": "Tôi bắt đầu từ một câu hỏi và lần theo bằng chứng.",
     "hello": "Chào!",
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
-    "intro": "I study Digital Marketing at RMIT University Vietnam. I am a Performance Marketing Intern at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
-  },
-  "work": {
-    "heading": "My work",
-    "text": "",
-    "groups": [
-      {
-        "id": "professional-experience",
-        "name": "Professional experience",
-        "text": "Search and content inside two marketing teams.",
-        "projects": [
-          "savills",
-          "redbus"
-        ]
-      },
-      {
-        "id": "academic-marketing-competitions",
-        "name": "Academic marketing competitions",
-        "text": "Six competitions, six questions to answer.",
-        "projects": [
-          "dragon-capital",
-          "umc",
-          "pathfindr",
-          "canifa",
-          "hsbc",
-          "heading-for-the-future"
-        ]
-      },
-      {
-        "id": "leadership",
-        "name": "Leadership and extracurricular experience",
-        "text": "The other side of a competition: building one.",
-        "projects": [
-          "peaking-point",
-          "sife"
-        ]
-      }
-    ]
-  },
-  "story": {
-    "heading": "From entering contests to building one",
-    "text": "Four moments, drawn to the same scale. One small Q is one person.",
-    "steps": [
-      {
-        "when": "Jul to Sep 2024",
-        "figure": "500+",
-        "label": "participants in the UMC contest",
-        "text": "The ten pink Qs mark the ten finalist teams. Mine finished as first runner up.",
-        "total": 500,
-        "marked": 10,
-        "color": "shutter",
-        "project": "umc"
-      },
-      {
-        "when": "Mar to Oct 2024",
-        "figure": "400",
-        "label": "guests at the Peaking Point finale",
-        "text": "From the other side of the stage, as Assistant, I coordinated the visual, lighting and sound team.",
-        "total": 400,
-        "color": "tile",
-        "project": ""
-      },
-      {
-        "when": "Nov 2024 to Jan 2025",
-        "figure": "500+",
-        "label": "participants in the Dragon Capital contest",
-        "text": "Ten finalist teams again, marked in pink. This time we received the grand prize.",
-        "total": 500,
-        "marked": 10,
-        "winner": true,
-        "color": "mai",
-        "project": "dragon-capital"
-      },
-      {
-        "when": "Nov 2024 to Oct 2025",
-        "figure": "1,022",
-        "label": "registrations for Peaking Point 2025",
-        "text": "About 80 of us ran the season. I led the 15 in the Specialised Department, from the first theme idea to the brief and rubric of all four rounds.",
-        "total": 1022,
-        "color": "thanhlong",
-        "project": "peaking-point"
-      }
-    ]
+    "intro": "I am a marketing student at RMIT University Vietnam, based in Ho Chi Minh City. I work on performance marketing at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
   },
   "skills": [
     {
@@ -129,25 +47,29 @@
       "role": "Performance Marketing Intern",
       "place": "redBus Vietnam",
       "when": "Nov 2026 to present",
-      "text": "Search content for intercity route pages, in Vietnamese and English."
+      "text": "Search content for intercity route pages, in Vietnamese and English.",
+      "category": "professional"
     },
     {
       "role": "Marketing and Communications Intern",
       "place": "Savills Vietnam",
       "when": "Jun to Sep 2026",
-      "text": "SEO, content production and real estate marketing."
+      "text": "SEO, content production and real estate marketing.",
+      "category": "professional"
     },
     {
       "role": "Head of Specialised Department",
       "place": "Peaking Point 2025",
       "when": "Nov 2024 to Oct 2025",
-      "text": "Shaped the Season 5 theme with the core team and secured two sponsors."
+      "text": "Shaped the Season 5 theme with the core team and secured two sponsors.",
+      "category": "leadership"
     },
     {
       "role": "Assistant, Specialised Department",
       "place": "Peaking Point 2024",
       "when": "Mar 2024 to Oct 2024",
-      "text": "Prepared an opening workshop for 80 participants and coordinated the technical team for a finale with 400 guests."
+      "text": "Prepared an opening workshop for 80 participants and coordinated the technical team for a finale with 400 guests.",
+      "category": "leadership"
     }
   ],
   "contact": {
@@ -155,49 +77,138 @@
     "linkedin": "",
     "cv": ""
   },
-  "numbers": {
-    "heading": "My work, by the numbers",
-    "text": "In the small charts, one Q is one of whatever is being counted.",
-    "items": [
-      {
+  "glance": {
+    "heading": "My work at a glance",
+    "hint": "Press a number or a result to see what is behind it."
+  },
+  "categories": [
+    {
+      "slug": "professional",
+      "nav": "Professional",
+      "name": "Professional experience",
+      "line": "Two internships in digital marketing, from search content to performance marketing.",
+      "link": "See professional experience",
+      "projects": [
+        "savills",
+        "redbus"
+      ],
+      "lead": {
         "figure": "~30",
-        "label": "content pieces a month",
-        "project": "savills",
-        "total": 30
+        "label": "content pieces a month at Savills Vietnam",
+        "question": "What did they cover?",
+        "answer": "Search articles on property topics, researched, outlined and written in Vietnamese and English.",
+        "project": "savills"
       },
-      {
-        "figure": "2",
-        "label": "award winning client pitches",
-        "project": [
-          "dragon-capital",
-          "umc"
-        ],
-        "total": 2
-      },
-      {
-        "figure": "Top 5",
-        "label": "finalist among more than 450 entries",
-        "project": "pathfindr",
-        "total": 5
-      },
-      {
-        "figure": "Top 4",
-        "label": "finalist teams, final still to come",
-        "project": "heading-for-the-future",
-        "total": 4
-      },
-      {
+      "roles": [
+        {
+          "project": "savills",
+          "role": "Marketing and Communications Intern",
+          "when": "Jun to Sep 2026",
+          "evidence": "Search content, in Vietnamese and English"
+        },
+        {
+          "project": "redbus",
+          "role": "Performance Marketing Intern",
+          "when": "Nov 2026 to present",
+          "evidence": "Route pages, in Vietnamese and English"
+        }
+      ]
+    },
+    {
+      "slug": "academic",
+      "nav": "Academic",
+      "name": "Academic projects and competitions",
+      "line": "Research and strategy, tested in front of judges and clients.",
+      "link": "See projects and competitions",
+      "projects": [
+        "dragon-capital",
+        "umc",
+        "hsbc",
+        "heading-for-the-future",
+        "pathfindr",
+        "canifa"
+      ],
+      "note": "These come from separate competitions and course projects, so they are not ranked against each other."
+    },
+    {
+      "slug": "leadership",
+      "nav": "Leadership",
+      "name": "Leadership and extracurricular experience",
+      "line": "At SIFE RMIT Vietnam, I went from assistant to head of department on its competition, Peaking Point.",
+      "link": "See leadership experience",
+      "projects": [
+        "peaking-point",
+        "sife"
+      ],
+      "lead": {
         "figure": "15",
-        "label": "people led, inside a team of about 80",
-        "project": "peaking-point",
-        "total": 80,
-        "marked": 15
-      },
-      {
-        "figure": "1,022",
-        "label": "registrations, earned by the whole organising team",
+        "label": "people in the department I led, inside an organising team of about 80",
+        "question": "What did the department do?",
+        "answer": "We wrote the briefs and rubrics, and supported contestants through every round.",
         "project": "peaking-point"
-      }
-    ]
-  }
+      },
+      "groups": [
+        {
+          "name": "What I led",
+          "items": [
+            {
+              "figure": "4",
+              "label": "competition rounds developed",
+              "question": "What went into each round?",
+              "answer": "A brief, the round requirements and the judging criteria."
+            },
+            {
+              "figure": "2",
+              "label": "sponsors secured",
+              "question": "Who were they?",
+              "answer": "TOPI as social sponsor, and RMIT The Business School as specialised sponsor."
+            }
+          ]
+        },
+        {
+          "name": "What the whole team reached",
+          "items": [
+            {
+              "figure": "1,022",
+              "label": "registrations for Season 5",
+              "question": "Whose result is this?",
+              "answer": "The whole organising team of about 80, for a season themed Smart Spending."
+            },
+            {
+              "figure": "1M+",
+              "label": "social media impressions",
+              "question": "Over what period?",
+              "answer": "The full season, earned by the whole organising team."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "key": "challenge",
+      "name": "The challenge"
+    },
+    {
+      "key": "evidence",
+      "name": "What we looked at"
+    },
+    {
+      "key": "insight",
+      "name": "What we learned"
+    },
+    {
+      "key": "decision",
+      "name": "What we proposed"
+    },
+    {
+      "key": "part",
+      "name": "My part"
+    },
+    {
+      "key": "outcome",
+      "name": "The outcome"
+    }
+  ]
 }

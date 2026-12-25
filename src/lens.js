@@ -15,7 +15,27 @@ function startLens() {
     hero.style.setProperty("--x", `${clamp(x, hero.clientWidth)}px`);
     hero.style.setProperty("--y", `${clamp(y, hero.clientHeight)}px`);
   };
+  // The Q catches up with the hand instead of jumping to it
+  let goal = null;
+  let gliding = 0;
+  const glide = (x, y) => {
+    goal = [x, y];
+    if (gliding) return;
+    let before = performance.now();
+    const step = (now) => {
+      if (!goal) { gliding = 0; return; }
+      const pull = 1 - Math.exp(-Math.min(now - before, 50) / 45);
+      before = now;
+      const at = [lens.offsetLeft, lens.offsetTop];
+      const gap = [goal[0] - at[0], goal[1] - at[1]];
+      const near = Math.hypot(...gap) < 1.5;
+      moveTo(...(near ? goal : [at[0] + gap[0] * pull, at[1] + gap[1] * pull]));
+      gliding = near ? 0 : requestAnimationFrame(step);
+    };
+    gliding = requestAnimationFrame(step);
+  };
   const goHome = () => {
+    goal = null;
     stopIntro();
     hero.classList.remove("is-moving");
     hero.style.removeProperty("--x");
@@ -32,7 +52,7 @@ function startLens() {
     stopIntro();
     hero.classList.add("is-moving");
     const box = hero.getBoundingClientRect();
-    moveTo(event.clientX - box.left, event.clientY - box.top);
+    glide(event.clientX - box.left, event.clientY - box.top);
   };
 
   // Mouse: the Q follows the pointer. Touch and pen: drag the Q itself.

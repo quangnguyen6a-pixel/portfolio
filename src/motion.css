@@ -2,17 +2,17 @@
    Without JavaScript, or when a visitor asks for less motion, everything simply shows its final state. */
 
 /* ---------- Living background, drawn by field.js ---------- */
-.top, .wall-title, .block, .row, .case, .case-hero, .contact { position: relative; isolation: isolate; }
+.top, .page-head, .case-hero, .contact { position: relative; isolation: isolate; }
 .field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- Drawing style ---------- */
 .art { display: block; overflow: visible; stroke-width: 9; stroke-linejoin: miter; }
 .art * { transform-box: fill-box; transform-origin: center; }
-.art .paper { fill: var(--paper); stroke: var(--ink); }
-.art .accent { fill: var(--q); stroke: var(--ink); }
-.art .ink { fill: var(--ink); }
-.art .line { fill: none; stroke: var(--ink); stroke-dasharray: 1.01; }
-.art .white { stroke: var(--paper); }
+.art .paper { fill: var(--color-surface); stroke: var(--color-ink); }
+.art .accent { fill: var(--color-primary); stroke: var(--color-ink); }
+.art .ink { fill: var(--color-ink); }
+.art .line { fill: none; stroke: var(--color-ink); stroke-dasharray: 1.01; }
+.art .white { stroke: var(--color-surface); }
 
 /* ---------- Illustrations: wait on the first frame, then play ---------- */
 .motion .art[class] * { animation-play-state: paused; animation-fill-mode: both; }
@@ -89,11 +89,77 @@
 .motion .hero.is-closed .hero-vi { clip-path: circle(0px at var(--x) var(--y)); transition: none; }
 
 /* ---------- Contact: the Q rolls in ---------- */
-.contact-q { overflow: visible; fill: none; stroke: var(--q); stroke-width: 10; }
+.contact-q { overflow: visible; fill: none; stroke: var(--color-academic); stroke-width: 10; }
 .contact-q path { stroke-width: 15; }
-.motion .contact-q { animation: roll 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both paused; }
+.motion .contact-q { animation: roll 0.9s var(--ease) both paused; }
 .motion .contact.play .contact-q { animation-play-state: running; }
-@keyframes roll { from { transform: translateX(calc(100% + 30vw)) rotate(540deg); } }
+@keyframes roll { from { transform: translateX(45%) rotate(200deg); opacity: 0; } }
+
+/* ---------- Data: first the number, then what it means, then the proof ---------- */
+.motion .surface:not(.play) .figure, .motion .share:not(.play) .figure { clip-path: inset(0 0 100% 0); }
+.motion .play .figure { animation: uncover 0.42s var(--ease) both; }
+.motion .play .logos { animation: settle 0.36s 0.26s var(--ease) both; }
+.motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
+.motion .ask[open] .answer { animation: settle 0.32s var(--ease) both; }
+.motion .pick details[open] .pane { animation: settle 0.36s var(--ease) both; }
+.motion .results details[open] .pane .figure { animation: uncover 0.42s 0.06s var(--ease) both; }
+.motion .results details[open] .trail li { animation: settle 0.36s 0.24s var(--ease) both; }
+.motion .results details[open] .trail li:nth-child(2) { animation-delay: 0.32s; }
+.motion .results details[open] .trail li:nth-child(3) { animation-delay: 0.4s; }
+@keyframes uncover { from { clip-path: inset(-10% 0 100% 0); } to { clip-path: inset(-10% -5% -20% -5%); } }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Opening a project: its colour spreads over the page ---------- */
 .wipe { position: fixed; inset: 0; z-index: 10; }
+
+/* ---------- Answers to the pointer, driven by play.js ---------- */
+/* The sky takes on the colour of the part being read */
+@property --glow { syntax: "<color>"; inherits: false; initial-value: transparent; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; height: 100lvh; background: radial-gradient(75vmax 60vmax at 60% 50%, var(--glow), transparent 72%); opacity: 0.6; transition: --glow 0.9s ease-out; pointer-events: none; }
+body[data-mood="professional"]::after { --glow: #a9c9ff; }
+body[data-mood="academic"]::after { --glow: #fbd95f; }
+body[data-mood="leadership"]::after { --glow: #ffbd9c; }
+
+/* Shapes drift with the pointer, drawings drift against it */
+.glance-block::before, .page-head::before, .case-hero::before { transition: translate 0.6s var(--ease); }
+.glance-block::before { translate: calc(var(--mx, 0) * 2.25rem) calc(var(--my, 0) * 1.5rem); }
+.page-head::before { translate: calc(var(--mx, 0) * 2.25rem) calc(-34% + var(--my, 0) * 1.5rem); }
+.case-hero::before { translate: calc(var(--mx, 0) * 2.25rem) calc(-44% + var(--my, 0) * 1.5rem); }
+.case-hero .art, .wall a.block .art { translate: calc(var(--mx, 0) * -0.7rem) calc(var(--my, 0) * -0.5rem); transition: translate 0.45s var(--ease); }
+
+/* Cards lean towards the pointer */
+.wall a.block { transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: translate 0.3s var(--ease), transform 0.35s var(--ease), --shine 0.35s ease-out; }
+.button, .more, .copy { translate: var(--tx, 0) var(--ty, 0); transition: translate 0.3s var(--ease), background-color 0.18s ease-out; }
+
+/* One pill of light slides between the links of the menu */
+.site-header nav { position: relative; isolation: isolate; }
+.nav-pill { position: absolute; z-index: -1; border-radius: 99rem; background: linear-gradient(120deg, var(--category, #cdbfff), var(--partner, #a9c9ff)); opacity: 0; transition: left 0.35s var(--ease), top 0.35s var(--ease), width 0.35s var(--ease), opacity 0.2s ease-out; }
+.nav-pill.is-on { opacity: 0.75; }
+
+/* Petals and bubbles */
+.burst { position: fixed; inset: 0; z-index: 6; overflow: clip; pointer-events: none; }
+.burst i { position: absolute; background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.9), transparent 45%), linear-gradient(150deg, var(--category), var(--partner)); border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); }
+.burst.academic i { border-radius: 85% 15% 75% 25%; box-shadow: none; background: linear-gradient(150deg, #ffe27a, #f8c93a 55%, #ff9f58); }
+
+.contact-q { transition: rotate 0.35s var(--ease); }
+
+/* The parts of an article hop when its row is pointed at */
+@media (hover: hover) {
+  .motion .shelf li:hover i { animation: hop 0.42s var(--ease); }
+  .motion .shelf li:hover i:nth-child(4n + 2) { animation-delay: 0.05s; }
+  .motion .shelf li:hover i:nth-child(4n + 3) { animation-delay: 0.1s; }
+  .motion .shelf li:hover i:nth-child(4n) { animation-delay: 0.15s; }
+}
+@keyframes hop { 40% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* How far down the page you are, along the lower edge of the menu */
+    .site-header::before { content: ""; position: absolute; inset: auto var(--inside) 0; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--color-primary), #a07bff 55%, #ffab7d); transform-origin: left; animation: along linear both; animation-timeline: scroll(root); }
+    @keyframes along { from { transform: scaleX(0); } }
+    /* The journey draws itself while it is read */
+    .journey li::before { transform-origin: top; animation: lengthen linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+    @keyframes lengthen { from { transform: scaleY(0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .nav-pill, .burst { display: none; } }
