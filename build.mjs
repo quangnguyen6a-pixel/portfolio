@@ -124,12 +124,19 @@ const compositions = {
             <li><span class="figure">${esc(r.figure)}</span> <span class="label">${projectLink(r.project, esc(r.name))}${r.detail ? `<br>${esc(r.detail)}` : ""}</span></li>`).join("")}
           </ul>
           <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
-  leadership: (c) => `
-        <div class="surface">${lead(c.lead)}</div>
+  leadership: (c) => {
+    const share = (g) => `<div class="share"><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `
+              <li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul></div>`;
+    const [mine, everyone] = c.groups;
+    return `
+        <div class="surface"><h4>${esc(mine.name)}</h4>
+          <p class="lead"><span class="figure">${esc(c.lead.figure)}</span> <span class="label">${esc(c.lead.label)}</span></p>
+          <ul class="wins">${mine.items.map((i) => `
+            <li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul>
+          ${countQs(c.lead)}</div>
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
-          <div class="shares">${c.groups.map((g) => `
-            <div><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `<li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul></div>`).join("")}
-          </div>${seeMore(c)}</div>`,
+          ${share(everyone)}${seeMore(c)}</div>`;
+  },
 };
 
 const crumbs = (root, category, name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>

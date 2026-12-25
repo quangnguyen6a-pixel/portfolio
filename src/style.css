@@ -232,11 +232,15 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .surface-foot { display: grid; gap: 1.5rem 3rem; margin-top: 1.75rem; }
 .surface-foot p { max-width: 46ch; }
 
-.shares { display: grid; gap: 1.5rem 2.5rem; margin-top: 2rem; }
-.shares h4 { padding-top: 0.75rem; border-top: 2px solid var(--color-ink); font-weight: 500; }
-.shares ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 0.85rem; }
-.shares .figure { display: block; font-size: clamp(2.25rem, 3.7vw, 3.5rem); }
-.shares .label { display: block; margin-top: 0.4rem; line-height: 1.35; }
+.wins { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.wins li { padding-top: 1rem; border-top: 2px solid var(--color-ink); }
+.wins .figure { display: block; font-size: clamp(3.75rem, 7vw, 6.5rem); line-height: 0.9; }
+.wins .label { display: block; max-width: 24ch; margin-top: 0.75rem; line-height: 1.35; }
+.share { margin-top: 2rem; }
+.share h4 { padding-top: 0.85rem; border-top: 2px solid var(--color-ink); }
+.share ul { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.share .figure { display: block; font-size: clamp(3.75rem, 7vw, 6.5rem); line-height: 0.95; }
+.share .label { display: block; margin-top: 0.35rem; }
 
 /* A link that leads on: its Q turns until the tail points the way */
 .more { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 1.75rem; min-height: 2.75rem; color: var(--color-ink); font-weight: 700; text-decoration: none; }
@@ -260,7 +264,6 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .others { display: flex; flex-wrap: wrap; gap: 0.5rem 3rem; padding: clamp(2rem, 4vw, 3.5rem) var(--gutter); }
 .team { grid-column: 1 / -1; margin: 1rem var(--gutter) 0; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--category); }
 .team .count { margin: 0; }
-.team svg { max-width: 46rem; }
 .journey li { padding-left: 1.5rem; border-left: 0.5rem solid var(--category); }
 
 /* ---------- Project page ---------- */
@@ -282,6 +285,16 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .shots figcaption { margin-top: 0.5rem; color: var(--color-muted); font-size: 1rem; }
 
 
+/* On a phone the category name comes first, then what I led, then what the team reached */
+@media (max-width: 51.99rem) {
+  .is-leadership .glance-text { display: contents; }
+  .is-leadership .glance-text > * { order: 2; margin-inline: var(--gutter); }
+  .is-leadership .glance-text > h3, .is-leadership .glance-text > p { order: 0; }
+  .is-leadership .surface { order: 1; margin-top: 2rem; }
+  .is-leadership .lead { margin-top: 1.25rem; }
+  .is-leadership .more { justify-self: start; }
+}
+
 @media (min-width: 52rem) {
   .hero {
     --r: clamp(5rem, 9.5vw, 9.5rem);
@@ -294,7 +307,10 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
   .is-professional { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
   .is-leadership .glance-text { padding-top: 0; }
   .is-leadership { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .is-leadership .surface { display: flex; flex-direction: column; justify-content: space-between; }
+  .is-leadership .surface { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 clamp(2rem, 4vw, 3.5rem); align-content: space-between; }
+  .is-leadership .surface h4, .is-leadership .count { grid-column: 1 / -1; }
+  .is-leadership .lead { margin-top: 1.5rem; }
+  .is-leadership .wins { margin-top: 1.5rem; align-content: start; }
   .is-academic .surface { padding-block: clamp(2rem, 3.4vw, 3.25rem); }
   .is-professional .glance-text { padding-right: 2.5rem; }
   .is-leadership .glance-text { padding-left: clamp(2rem, 4vw, 4rem); padding-bottom: 0; }

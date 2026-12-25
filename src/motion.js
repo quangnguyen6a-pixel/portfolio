@@ -11,7 +11,7 @@ function startMotion() {
       watcher.unobserve(target);
     }
   }, { threshold: 0.3 });
-  document.querySelectorAll(".art, .contact, .surface, .shares").forEach((item) => watcher.observe(item));
+  document.querySelectorAll(".art, .contact, .surface, .share").forEach((item) => watcher.observe(item));
 
   // Pointing at a project plays its illustration again, once the last run is over
   document.querySelectorAll(".block").forEach((block) => {

@@ -178,10 +178,10 @@
       "lead": {
         "figure": "15",
         "label": "people in the department I led, inside an organising team of about 80",
-        "total": 80,
-        "marked": 15,
+        "total": 16,
+        "marked": 3,
         "columns": 16,
-        "legend": "One Q is one organiser. The blue Qs are my department."
+        "legend": "One Q is five organisers. The three blue Qs are my department."
       },
       "groups": [
         {
@@ -189,11 +189,11 @@
           "items": [
             {
               "figure": "4",
-              "label": "competition rounds developed"
+              "label": "competition rounds developed, from brief to rubric"
             },
             {
               "figure": "2",
-              "label": "sponsors secured"
+              "label": "sponsors secured, TOPI and RMIT The Business School"
             }
           ]
         },
@@ -202,7 +202,7 @@
           "items": [
             {
               "figure": "1,022",
-              "label": "registrations"
+              "label": "registrations for Season 5"
             },
             {
               "figure": "1M+",

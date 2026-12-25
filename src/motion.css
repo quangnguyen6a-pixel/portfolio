@@ -96,7 +96,7 @@
 @keyframes roll { from { transform: translateX(45%) rotate(200deg); opacity: 0; } }
 
 /* ---------- Data: first the number, then what it means, then the proof ---------- */
-.motion .surface:not(.play) .figure, .motion .shares:not(.play) .figure { clip-path: inset(0 0 100% 0); }
+.motion .surface:not(.play) .figure, .motion .share:not(.play) .figure { clip-path: inset(0 0 100% 0); }
 .motion .play .figure { animation: uncover 0.42s var(--ease) both; }
 .motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
 .motion .play .count { animation: settle 0.36s 0.26s var(--ease) both; }
