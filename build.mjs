@@ -99,16 +99,11 @@ const figures = (images = []) => images.length ? `
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
-// Small Qs that count something. The legend always says what one Q stands for
-const countQs = ({ total, marked = 0, columns = 16, legend }) => {
-  const step = 15, rows = Math.ceil(total / columns);
-  const mark = (i) => {
-    const x = (i % columns) * step + 7, y = Math.floor(i / columns) * step + 7;
-    return `<g${i < marked ? ` class="is-marked" style="--i:${i}"` : ""}><circle cx="${x}" cy="${y}" r="4"/><path d="M${x + 1.5} ${y + 1.5}l3.6 3.6"/></g>`;
-  };
-  return `<figure class="count"><svg viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>
-          <figcaption>${esc(legend)}</figcaption></figure>`;
-};
+// A place for one picture. Without a file it stays off the website, and a DRAFT=1 build shows what belongs there
+const visual = (item, root = "") => !item ? "" : item.file ? `
+          <figure class="visual"><img src="${root}img/${esc(item.file)}" alt="${esc(item.alt)}" loading="lazy">${
+            item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ""}</figure>` : draft ? `
+          <div class="visual is-empty" lang="vi"><p><strong>Chỗ cho hình của bạn</strong></p><p>${esc(item.need)}</p></div>` : "";
 
 const seeMore = ({ slug, link }) => `<a class="more ${slug}" data-wipe href="${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
 // A number that can be asked about: pressing it shows the question and the evidence behind it.
@@ -124,7 +119,7 @@ const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) },
 const compositions = {
   professional: (c) => `
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface">${askPlain(c.lead, c.slug, "lead")}${countQs(c.lead)}
+        <div class="surface">${askPlain(c.lead, c.slug, "lead")}${visual(c.visual)}
           <ul class="roles">${c.roles.map((r) => `
             <li><h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
           </ul></div>`,
@@ -154,7 +149,7 @@ const compositions = {
           ${askPlain(c.lead, c.slug, "lead")}
           <ul class="wins">${mine.items.map((i) => `
             <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
-          ${countQs(c.lead)}</div>
+          ${visual(c.visual)}</div>
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
           ${share(everyone)}${seeMore(c)}</div>`;
   },
@@ -281,9 +276,8 @@ const casePage = (project, next) => page({
     <dl class="facts">${Object.entries(project.chapters ? project.facts : { ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
     </dl>${numbersBand(project)}${chapters(project)}
-    <div class="case">${(project.sections ?? []).map(section).join("")}${project.team ? `
-      <div class="team ${categoryOf[project.slug].slug}">${countQs(project.team)}</div>` : ""}
-    </div>${articles(project.articles)}${figures(project.images)}
+    <div class="case">${(project.sections ?? []).map(section).join("")}
+    </div>${project.visual ? `<div class="case-visual ${categoryOf[project.slug].slug}">${visual(project.visual, "../")}</div>` : ""}${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>
     <div class="wall is-single">${block(next, "../", "h3")}
     </div>

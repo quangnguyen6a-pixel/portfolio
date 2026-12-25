@@ -32,10 +32,10 @@
   "images": [],
   "figure": "15",
   "label": "people in the department I led, inside a team of about 80",
-  "team": {
-    "total": 16,
-    "marked": 3,
-    "columns": 16,
-    "legend": "One Q is five organisers, in a team of about 80. The three blue Qs are the 15 people I led."
+  "visual": {
+    "file": "",
+    "alt": "",
+    "caption": "",
+    "need": "Một trang brief hoặc rubric bạn làm, hoặc ảnh thí sinh thi. Khổ ngang 16:9, rộng từ 1600 px."
   }
 }

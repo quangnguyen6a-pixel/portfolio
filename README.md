@@ -10,7 +10,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Màu | `:root` ở đầu `src/style.css` |
 | Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
-| Biểu đồ chữ Q | `lead` trong `categories`, và `team` trong file dự án |
+| Hình ở trang chủ | `visual` của từng nhóm trong `categories` |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
@@ -26,7 +26,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
 
-**Biểu đồ chữ Q:** `total` là tổng số, `marked` là số được tô xanh, `legend` ghi rõ một chữ Q là gì. Chỉ dùng số bạn có nguồn chứng minh.
+**Hình trong khối ở trang chủ, và hình lớn của dự án:** tải hình lên `public/img/`, rồi điền tên file vào `visual.file`, mô tả hình vào `alt`, chú thích vào `caption`. Chưa có file thì khung không hiện trên web.
 
 **Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. 
 

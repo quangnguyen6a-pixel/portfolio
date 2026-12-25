@@ -98,9 +98,8 @@
 /* ---------- Data: first the number, then what it means, then the proof ---------- */
 .motion .surface:not(.play) .figure, .motion .share:not(.play) .figure { clip-path: inset(0 0 100% 0); }
 .motion .play .figure { animation: uncover 0.42s var(--ease) both; }
+.motion .play .visual { animation: settle 0.36s 0.26s var(--ease) both; }
 .motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
-.motion .play .count { animation: settle 0.36s 0.26s var(--ease) both; }
-.motion .play .count .is-marked { animation: pick 0.3s calc(0.45s + var(--i) * 0.025s) ease-out both; }
 .motion .ask[open] .answer { animation: settle 0.32s var(--ease) both; }
 .motion .pick details[open] .pane { animation: settle 0.36s var(--ease) both; }
 .motion .results details[open] .pane .figure { animation: uncover 0.42s 0.06s var(--ease) both; }
@@ -109,7 +108,6 @@
 .motion .results details[open] .trail li:nth-child(3) { animation-delay: 0.4s; }
 @keyframes uncover { from { clip-path: inset(-10% 0 100% 0); } to { clip-path: inset(-10% -5% -20% -5%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
-@keyframes pick { from { stroke: var(--color-ink); stroke-width: 1.8; } }
 
 /* ---------- Opening a project: its colour spreads over the page ---------- */
 .wipe { position: fixed; inset: 0; z-index: 10; }
