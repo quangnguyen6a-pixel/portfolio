@@ -40,10 +40,11 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="${root}style.css">
   <link rel="stylesheet" href="${root}motion.css">
+  <link rel="stylesheet" href="${root}glass.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header glass">
     <a class="site-name" href="${root}index.html">${qMark()}<span>${esc(site.name)}</span></a>
     <nav aria-label="Main">
       ${site.categories.map(({ slug, nav }) =>
@@ -83,7 +84,7 @@ const block = (project, root, level = "h2") => {
   // The page heading already says these are competitions, so their cards carry no label
   const type = project.type === "Competition" ? "" : `<br><span class="block-type">${esc(project.type)}</span>`;
   return `
-      <${tag} class="block ${categoryOf[project.slug].slug}"${isReady(project) ? ` data-wipe href="${root}work/${esc(project.slug)}.html"` : ""}>
+      <${tag} class="block glass ${categoryOf[project.slug].slug}"${isReady(project) ? ` data-wipe href="${root}work/${esc(project.slug)}.html"` : ""}>
         <span class="block-top">${logos(project.logos, root)}<span class="block-client">${esc(project.client)}${type}</span></span>
         <${level} class="question">${esc(project.question)}</${level}>
         <span class="block-foot"><span>${project.figure ? `<strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}` : ""}</span>${art[project.art] ?? ""}</span>
@@ -124,12 +125,12 @@ const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) },
 const compositions = {
   professional: (c) => `
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface">${askPlain(c.lead, c.slug, "lead")}
+        <div class="surface glass">${askPlain(c.lead, c.slug, "lead")}
           <ul class="roles">${c.roles.map((r) => `
             <li>${logos(bySlug[r.project].logos)}<h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
           </ul></div>`,
   academic: (c) => `
-        <div class="surface"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
+        <div class="surface glass"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
           <div class="pick results">${c.projects.map((slug, i) => {
             const project = bySlug[slug];
             const main = project.numbers.find((n) => n.main);
@@ -150,7 +151,7 @@ const compositions = {
               <li>${askPlain(i, c.slug)}</li>`).join("")}</ul></div>`;
     const [mine, everyone] = c.groups;
     return `
-        <div class="surface"><h4>${esc(mine.name)}</h4>
+        <div class="surface glass"><h4>${esc(mine.name)}</h4>
           ${askPlain(c.lead, c.slug, "lead")}
           <ul class="wins">${mine.items.map((i) => `
             <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
@@ -165,7 +166,7 @@ const crumbs = (root, category, name) => `<nav class="crumbs" aria-label="Breadc
           name ? `<li><span aria-current="page">${esc(name)}</span></li>` : ""}</ol></nav>`;
 
 const articles = (shelf) => shelf ? `
-    <section class="shelf">
+    <section class="shelf glass">
       <h2>${esc(shelf.heading)}</h2>
       <p>${esc(shelf.text)}</p>
       <ul>${shelf.items.map((item) => `
@@ -207,7 +208,7 @@ const home = page({
       </article>`).join("")}
     </section>
 
-    <section class="row" id="skills">
+    <section class="row glass" id="skills">
       <h2>What I can help with</h2>
       <ul class="list">${site.skills.map((skill) => `
         <li><h3>${esc(skill.name)}</h3><p>${esc(skill.evidence)}</p>
@@ -216,7 +217,7 @@ const home = page({
       </ul>
     </section>
 
-    <section class="row" id="experience">
+    <section class="row glass" id="experience">
       <h2>Journey</h2>
       <ul class="list journey">${site.experience.map((job) => `
         <li class="${esc(job.category)}"><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
@@ -278,10 +279,10 @@ const casePage = (project, next) => page({
         <h1 class="question">${esc(project.question)}</h1></div>
       ${art[project.art] ?? ""}
     </div>
-    <dl class="facts">${Object.entries(project.chapters ? project.facts : { ...project.facts, Type: project.type }).map(([label, value]) => `
+    <dl class="facts glass">${Object.entries(project.chapters ? project.facts : { ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
     </dl>${numbersBand(project)}${chapters(project)}
-    <div class="case">${(project.sections ?? []).map(section).join("")}
+    <div class="case${project.sections?.length ? " glass" : ""}">${(project.sections ?? []).map(section).join("")}
     </div>${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>
     <div class="wall is-single">${block(next, "../", "h3")}

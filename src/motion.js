@@ -39,6 +39,22 @@ for (const type of ["pointermove", "pointerdown"]) document.addEventListener(typ
   figure.style.setProperty("--py", `${event.clientY - box.top}px`);
 }, { passive: true });
 
+// The rim of a glass pane lights up where the pointer is. A pane inside another one is lit on its own
+let lit = null;
+document.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse") return;
+  const pane = event.target.closest?.(".glass") ?? null;
+  if (pane !== lit) {
+    lit?.classList.remove("is-lit");
+    pane?.classList.add("is-lit");
+    lit = pane;
+  }
+  if (!pane) return;
+  const box = pane.getBoundingClientRect();
+  pane.style.setProperty("--gx", `${event.clientX - box.left}px`);
+  pane.style.setProperty("--gy", `${event.clientY - box.top}px`);
+}, { passive: true });
+
 // The category's colour spreads from the press, so the next page starts in the colour the visitor chose
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[data-wipe]");

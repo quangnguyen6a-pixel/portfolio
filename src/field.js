@@ -142,7 +142,7 @@ function startField() {
     section.prepend(canvas);
     const coloured = !section.matches(".top");
     const onBlue = section.matches(".contact");
-    return { section, canvas, marks: [], visible: false, rest: onBlue ? "rgb(255 255 255 / 0.28)" : coloured ? "rgb(31 27 58 / 0.18)" : "#dddbd8", bright: onBlue ? ["#ffffff"] : bright };
+    return { section, canvas, marks: [], visible: false, rest: onBlue ? "rgb(255 255 255 / 0.28)" : coloured ? "rgb(31 27 58 / 0.12)" : "rgb(31 27 58 / 0.09)", bright: onBlue ? ["#ffffff"] : bright };
   });
   const find = (element) => fields.find((field) => field.section === element);
 
