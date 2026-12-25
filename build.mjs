@@ -94,7 +94,7 @@ const block = (project, root, level = "h2") => {
 
 const contactLinks = ({ email, linkedin, cv }) =>
   [
-    email && `<li><a href="mailto:${esc(email)}">${esc(email)}</a><button class="copy" type="button" data-copy="${esc(email)}" aria-label="Copy the email address" aria-live="polite">Copy</button></li>`,
+    email && `<li><a href="mailto:${esc(email)}">${esc(email)}</a><button class="copy" type="button" data-copy="${esc(email)}" aria-live="polite">Copy</button></li>`,
     linkedin && `<li><a href="${esc(linkedin)}">LinkedIn</a></li>`,
     cv && `<li><a href="${esc(cv)}">Read my CV (PDF)</a></li>`,
   ].filter(Boolean).join("\n          ");

@@ -128,7 +128,7 @@ body[data-mood="leadership"]::after { --glow: #ffbd9c; }
 .case-hero .art, .wall a.block .art { translate: calc(var(--mx, 0) * -0.7rem) calc(var(--my, 0) * -0.5rem); transition: translate 0.45s var(--ease); }
 
 /* Cards lean towards the pointer */
-.wall a.block { transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: translate 0.3s var(--ease), transform 0.35s var(--ease); }
+.wall a.block { transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: translate 0.3s var(--ease), transform 0.35s var(--ease), --shine 0.35s ease-out; }
 .button, .more, .copy { translate: var(--tx, 0) var(--ty, 0); transition: translate 0.3s var(--ease), background-color 0.18s ease-out; }
 
 /* One pill of light slides between the links of the menu */
