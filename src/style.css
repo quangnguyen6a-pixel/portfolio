@@ -244,7 +244,7 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .results details[open] summary .figure { color: var(--color-primary); }
 .results .pane { padding: 0.5rem 0 1.5rem; }
 .pane-head { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
-.pane-head .figure { display: block; font-size: clamp(2.5rem, 4.7vw, 4.5rem); color: var(--color-primary); }
+.pane-head .figure { display: block; font-size: clamp(2.25rem, 3.5vw, 3.75rem); color: var(--color-primary); }
 .pane-head .label { display: block; max-width: 26ch; margin-top: 0.6rem; }
 @media (max-width: 51.99rem) { .results .pane-head .figure { display: none; } .results .pane-head .label { margin-top: 0; } }
 .pane-head .art { flex: none; width: clamp(6rem, 10vw, 9.5rem); }

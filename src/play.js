@@ -1,7 +1,7 @@
 // Everything that answers the visitor's hand: cards that lean, shapes that follow, petals, counting numbers.
 // All of it is extra. The pages read and work the same without this file, or when a visitor asks for less motion.
 const PLAY = {
-  lean: 5,        // how far a card leans, in degrees
+  lean: 3.5,       // how far a card leans, in degrees
   magnet: 0.22,   // how strongly buttons are drawn to the pointer
   pieces: 11,     // petals or bubbles in one press
   count: 900,     // how long a number counts, in milliseconds
@@ -218,7 +218,7 @@ function startPlay() {
       countUp(target);
     }
   }, { threshold: 0.4 });
-  document.querySelectorAll(".ask .figure, .band .figure, .results details[open] .trail strong").forEach((number) => numbers.observe(number));
+  document.querySelectorAll(".band .figure, .results details[open] .trail strong").forEach((number) => numbers.observe(number));
   watchers = [mood, numbers];
 }
 startPlay();

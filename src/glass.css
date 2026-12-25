@@ -200,9 +200,10 @@ main > *, .glance-block { position: relative; }
 }
 
 /* The email address can be copied with one press. Without JavaScript the button stays away */
+.contact li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
 .copy { display: none; }
-.js .copy { display: inline-block; min-width: 5.75rem; min-height: 2.75rem; margin-left: 0.75rem; padding: 0.4rem 1.1rem; border: 0; border-radius: 99rem; background: rgb(255 255 255 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); color: #fff; font: 500 1rem/1.4 var(--body); cursor: pointer; }
-.copy:hover { background: rgb(255 255 255 / 0.32); }
+.js .copy { display: inline-block; min-width: 5.75rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 0; border-radius: 99rem; background: rgb(24 18 90 / 0.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); color: #fff; font: 500 1rem/1.4 var(--body); cursor: pointer; }
+.copy:hover { background: rgb(24 18 90 / 0.5); }
 .contact .copy:focus-visible { outline-color: #fff; }
 
 /* ---------- Opening a page: the wipe carries the category's gradient ---------- */

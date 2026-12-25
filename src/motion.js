@@ -8,6 +8,7 @@ function startMotion() {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       target.classList.add("play");
+      if (target.matches(".surface, .share")) target.querySelectorAll(".ask .figure").forEach((number) => countUp(number)); // see play.js
       watcher.unobserve(target);
     }
   }, { threshold: 0.3 });
