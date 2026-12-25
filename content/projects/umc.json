@@ -17,7 +17,7 @@
   "facts": {
     "Client": "University Medical Centre HCMC",
     "Project type": "Competition",
-    "Course": "Integrated Marketing Communications, RMIT",
+    "Course": "Digital Marketing Communication, RMIT",
     "Duration": "Jul–Sep 2024"
   },
   "numbers": [
@@ -66,5 +66,11 @@
       "need": "Đội mấy người, và bạn phụ trách phần nào trong hai kế hoạch này?"
     }
   },
-  "images": []
+  "images": [],
+  "slides": [
+    "Campaign cover",
+    "Key message and tone of voice",
+    "Three-phase execution plan",
+    "First phase, messages inside the hospital"
+  ]
 }
