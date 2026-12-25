@@ -11,9 +11,9 @@
   "client": "University Medical Centre HCMC",
   "role": "Integrated Marketing Communications",
   "question": "How can communication encourage patients to continue their treatment?",
-  "summary": "An anniversary campaign and a social marketing plan on treatment discontinuation.",
-  "figure": "First Runner-up",
-  "label": "Best IMC Plan & Creative Strategy",
+  "summary": "One campaign that marks the hospital's 30th anniversary and encourages patients to continue their treatment.",
+  "figure": "Second Place",
+  "label": "Team with the Creative Idea, among 500+ participants",
   "facts": {
     "Client": "University Medical Centre HCMC",
     "Project type": "Competition",
@@ -22,8 +22,8 @@
   },
   "numbers": [
     {
-      "figure": "First Runner-up",
-      "label": "Best IMC Plan & Creative Strategy",
+      "figure": "Second Place",
+      "label": "Team with the Creative Idea",
       "chapter": "outcome",
       "main": true
     },
@@ -40,30 +40,29 @@
   ],
   "chapters": {
     "challenge": {
-      "text": "Our plan addressed two separate objectives.",
-      "points": [
-        "Supporting the hospital's 30th anniversary.",
-        "Addressing treatment discontinuation, where patients stop treatment before they should."
-      ]
+      "text": "University Medical Centre HCMC was marking its 30th anniversary. Our campaign had to celebrate that milestone and address a harder issue at the same time: patients who give up on treatment before they should."
     },
     "evidence": {
-      "text": "We examined the behavioural and communication barriers associated with treatment discontinuation."
+      "text": "We examined the behavioural and communication barriers associated with treatment discontinuation, supported by three sources.",
+      "points": [
+        "Online reviews, to understand how patients perceive public hospitals.",
+        "Search behaviour, to see what people look for before choosing care.",
+        "Social media and website presence, compared with other hospitals."
+      ]
     },
     "insight": {
-      "text": "We framed discontinuation as a behavioural and communication issue, which meant it needed a plan of its own rather than a place within the anniversary campaign."
+      "text": "Patients want to keep going but feel overwhelmed, and need emotional support from medical staff and caretakers. Medical staff need encouragement too, which made words of support the link between both groups."
     },
     "decision": {
-      "text": "We recommended two plans that ran side by side.",
+      "text": "We proposed one integrated campaign, Những cánh thư chở nắng vẽ cầu vồng, in three phases from October to December.",
       "points": [
-        "An integrated marketing communications plan for the anniversary.",
-        "A social marketing plan on treatment discontinuation, across traditional and digital channels."
+        "Nắng (sunshine): encouraging messages for patients inside the hospital and on digital channels.",
+        "Cánh thư (letters): thank-you messages from patients, caregivers and doctors, brought together in a public digital mosaic.",
+        "Cầu vồng (rainbow): a branded video and a two-day health conference that marks the anniversary."
       ]
     },
     "outcome": {
-      "text": "We reached the final client pitch as one of ten finalist teams and were named First Runner-up."
-    },
-    "part": {
-      "need": "Đội mấy người, và bạn phụ trách phần nào trong hai kế hoạch này?"
+      "text": "As one of ten finalist teams from more than 500 participants, we reached the final client pitch and were recognised as the Second Place Team with the Creative Idea."
     }
   },
   "images": [],
