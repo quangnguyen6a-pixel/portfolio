@@ -78,7 +78,8 @@
     "cv": ""
   },
   "glance": {
-    "heading": "My work at a glance"
+    "heading": "My work at a glance",
+    "hint": "Press a number to ask what is behind it."
   },
   "categories": [
     {
@@ -96,7 +97,10 @@
         "label": "content pieces a month at Savills Vietnam",
         "total": 30,
         "columns": 15,
-        "legend": "One Q is one content piece."
+        "legend": "One Q is one content piece.",
+        "question": "What did they cover?",
+        "answer": "Search articles on property topics, researched, outlined and written in Vietnamese and English.",
+        "project": "savills"
       },
       "roles": [
         {
@@ -143,7 +147,9 @@
           "project": "hsbc",
           "figure": "Top 3",
           "name": "HSBC Business Case Competition",
-          "detail": "best performing teams"
+          "detail": "best performing teams",
+          "question": "Where was this?",
+          "answer": "At the RMIT SGS screening for the 2027 competition."
         },
         {
           "project": "heading-for-the-future",
@@ -181,7 +187,10 @@
         "total": 16,
         "marked": 3,
         "columns": 16,
-        "legend": "One Q is five organisers. The three blue Qs are my department."
+        "legend": "One Q is five organisers. The three blue Qs are my department.",
+        "question": "What did the department do?",
+        "answer": "We wrote the briefs and rubrics, and supported contestants through every round.",
+        "project": "peaking-point"
       },
       "groups": [
         {
@@ -189,11 +198,15 @@
           "items": [
             {
               "figure": "4",
-              "label": "competition rounds developed, from brief to rubric"
+              "label": "competition rounds developed",
+              "question": "What went into each round?",
+              "answer": "A brief, the round requirements and the judging criteria."
             },
             {
               "figure": "2",
-              "label": "sponsors secured, TOPI and RMIT The Business School"
+              "label": "sponsors secured",
+              "question": "Who were they?",
+              "answer": "TOPI as social sponsor, and RMIT The Business School as specialised sponsor."
             }
           ]
         },
@@ -202,11 +215,15 @@
           "items": [
             {
               "figure": "1,022",
-              "label": "registrations for Season 5"
+              "label": "registrations for Season 5",
+              "question": "Whose result is this?",
+              "answer": "The whole organising team of about 80, for a season themed Smart Spending."
             },
             {
               "figure": "1M+",
-              "label": "social media impressions"
+              "label": "social media impressions",
+              "question": "Over what period?",
+              "answer": "The full season, earned by the whole organising team."
             }
           ]
         }

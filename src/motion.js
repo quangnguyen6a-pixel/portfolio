@@ -30,6 +30,15 @@ function startMotion() {
   });
 }
 
+// The pointer colours the part of a number it is over, and a press fills it from that spot
+for (const type of ["pointermove", "pointerdown"]) document.addEventListener(type, (event) => {
+  const figure = event.target.closest?.(".ask summary")?.querySelector(".figure");
+  if (!figure) return;
+  const box = figure.getBoundingClientRect();
+  figure.style.setProperty("--px", `${event.clientX - box.left}px`);
+  figure.style.setProperty("--py", `${event.clientY - box.top}px`);
+}, { passive: true });
+
 // The category's colour spreads from the press, so the next page starts in the colour the visitor chose
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[data-wipe]");

@@ -106,33 +106,38 @@ const countQs = ({ total, marked = 0, columns = 16, legend }) => {
 };
 
 const seeMore = ({ slug, link }) => `<a class="more ${slug}" data-wipe href="${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
-const lead = (item) => `
-          <p class="lead"><span class="figure">${esc(item.figure)}</span> <span class="label">${esc(item.label)}</span></p>
-          ${countQs(item)}`;
+// A number that can be asked about: pressing it shows the question and the evidence behind it.
+// It is a native details element, so it works with a keyboard and without JavaScript
+const ask = ({ figure, label, question, answer, project }, group, kind = "") => `<details class="ask ${kind}" name="${group}">
+            <summary><span class="figure">${esc(figure)}</span> <span class="label">${label}</span><span class="ask-mark" aria-hidden="true">?</span></summary>
+            <div class="answer"><p class="asked">${esc(question)}</p>${answer ? `<p>${esc(answer)}</p>` : ""}${
+              project && isReady(bySlug[project]) ? `<p>${projectLink(project, "Read the case study")}</p>` : ""}</div>
+          </details>`;
+const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) }, group, kind);
 
 // Each category has a composition of its own, because each has a different story to tell
 const compositions = {
   professional: (c) => `
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface">${lead(c.lead)}
+        <div class="surface">${askPlain(c.lead, c.slug, "lead")}${countQs(c.lead)}
           <ul class="roles">${c.roles.map((r) => `
             <li><h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
           </ul></div>`,
   academic: (c) => `
         <div class="surface"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
           <ul class="results">${c.results.map((r) => `
-            <li><span class="figure">${esc(r.figure)}</span> <span class="label">${projectLink(r.project, esc(r.name))}${r.detail ? `<br>${esc(r.detail)}` : ""}</span></li>`).join("")}
+            <li>${ask({ question: bySlug[r.project].question, ...r, label: `<strong>${esc(r.name)}</strong>${r.detail ? `<br>${esc(r.detail)}` : ""}` }, c.slug)}</li>`).join("")}
           </ul>
           <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
   leadership: (c) => {
     const share = (g) => `<div class="share"><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `
-              <li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul></div>`;
+              <li>${askPlain(i, c.slug)}</li>`).join("")}</ul></div>`;
     const [mine, everyone] = c.groups;
     return `
         <div class="surface"><h4>${esc(mine.name)}</h4>
-          <p class="lead"><span class="figure">${esc(c.lead.figure)}</span> <span class="label">${esc(c.lead.label)}</span></p>
+          ${askPlain(c.lead, c.slug, "lead")}
           <ul class="wins">${mine.items.map((i) => `
-            <li><span class="figure">${esc(i.figure)}</span> <span class="label">${esc(i.label)}</span></li>`).join("")}</ul>
+            <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
           ${countQs(c.lead)}</div>
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
           ${share(everyone)}${seeMore(c)}</div>`;
@@ -180,7 +185,8 @@ const home = page({
     </div>
 
     <section class="glance" id="work">
-      <h2>${esc(site.glance.heading)}</h2>${site.categories.map((c) => `
+      <h2>${esc(site.glance.heading)}</h2>
+      <p class="glance-hint">${esc(site.glance.hint)}</p>${site.categories.map((c) => `
       <article class="glance-block is-${c.slug} ${c.slug}">${compositions[c.slug](c)}
       </article>`).join("")}
     </section>

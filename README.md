@@ -28,6 +28,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Biểu đồ chữ Q:** `total` là tổng số, `marked` là số được tô xanh, `legend` ghi rõ một chữ Q là gì. Chỉ dùng số bạn có nguồn chứng minh.
 
+**Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. Riêng các giải thưởng, câu hỏi lấy từ file dự án.
+
 **Con số lớn trên thẻ:** sửa `figure` và `label` trong file dự án.
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
