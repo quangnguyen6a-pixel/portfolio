@@ -79,7 +79,7 @@
   },
   "glance": {
     "heading": "My work at a glance",
-    "hint": "Press a number to ask what is behind it."
+    "hint": "Press a number or a result to see what is behind it."
   },
   "categories": [
     {
@@ -131,45 +131,7 @@
         "pathfindr",
         "canifa"
       ],
-      "note": "These come from separate competitions and course projects, so they are not ranked against each other.",
-      "results": [
-        {
-          "project": "dragon-capital",
-          "figure": "Grand prize",
-          "name": "Dragon Capital"
-        },
-        {
-          "project": "umc",
-          "figure": "First runner up",
-          "name": "University Medical Centre HCMC"
-        },
-        {
-          "project": "hsbc",
-          "figure": "Top 3",
-          "name": "HSBC Business Case Competition",
-          "detail": "best performing teams",
-          "question": "Where was this?",
-          "answer": "At the RMIT SGS screening for the 2027 competition."
-        },
-        {
-          "project": "heading-for-the-future",
-          "figure": "Top 4",
-          "name": "Heading for the Future",
-          "detail": "Pizza 4P's case, final still to come"
-        },
-        {
-          "project": "pathfindr",
-          "figure": "Top 5",
-          "name": "Pathfindr",
-          "detail": "among 450+ entries"
-        },
-        {
-          "project": "canifa",
-          "figure": "Top 12",
-          "name": "CANIFA",
-          "detail": "finalist"
-        }
-      ]
+      "note": "These come from separate competitions and course projects, so they are not ranked against each other."
     },
     {
       "slug": "leadership",
@@ -228,6 +190,32 @@
           ]
         }
       ]
+    }
+  ],
+  "chapters": [
+    {
+      "key": "challenge",
+      "name": "The challenge"
+    },
+    {
+      "key": "evidence",
+      "name": "What we looked at"
+    },
+    {
+      "key": "insight",
+      "name": "What we learned"
+    },
+    {
+      "key": "decision",
+      "name": "What we proposed"
+    },
+    {
+      "key": "part",
+      "name": "My part"
+    },
+    {
+      "key": "outcome",
+      "name": "The outcome"
     }
   ]
 }

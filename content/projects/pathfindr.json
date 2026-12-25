@@ -8,7 +8,57 @@
   "answer": "Top 5 finalist among more than 450 entries",
   "figure": "Top 5",
   "label": "finalist among more than 450 entries",
-  "facts": {},
-  "sections": [],
-  "images": []
+  "facts": {
+    "Client": "Pathfindr, Australia",
+    "Set by": "RMIT, Market Research"
+  },
+  "images": [],
+  "numbers": [
+    {
+      "figure": "450+",
+      "label": "entries",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "2",
+      "label": "gaps found in how young people use AI",
+      "chapter": "insight"
+    },
+    {
+      "figure": "3",
+      "label": "ways of using AI, as Thinker, Creator and Assistant",
+      "chapter": "decision"
+    },
+    {
+      "figure": "Top 5",
+      "label": "finalist among more than 450 entries",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "Pathfindr, an Australian AI education and training company, wanted to understand how young adults use AI, and what would help them use it with confidence."
+    },
+    "evidence": {
+      "text": "We ran qualitative research on how young adults use, trust and check AI in their studies and work.",
+      "need": "Báo cáo cuối có đúng 12 cuộc phỏng vấn không, độ tuổi 18 đến 25 hay 18 đến 27?"
+    },
+    "insight": {
+      "text": "Two gaps stood out. Young people learn to prompt by trial and error, and although they know AI should be checked, checking has not become a habit."
+    },
+    "decision": {
+      "text": "Two recommendations, one for each gap.",
+      "points": [
+        "A role based pathway that teaches prompting for three uses of AI: Thinker, Creator and Assistant.",
+        "A campaign that makes checking AI feel normal."
+      ]
+    },
+    "part": {
+      "need": "Bạn phỏng vấn, phân tích hay viết phần đề xuất?"
+    },
+    "outcome": {
+      "text": "Our work was a top 5 finalist among more than 450 entries."
+    }
+  }
 }

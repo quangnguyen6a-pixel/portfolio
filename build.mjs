@@ -7,6 +7,8 @@ const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const esc = (value) =>
   String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+// DRAFT=1 also shows the chapters that still need content, with the question to answer
+const draft = process.env.DRAFT === "1";
 const site = read("content/site.json");
 const projects = readdirSync("content/projects")
   .filter((file) => file.endsWith(".json"))
@@ -52,13 +54,16 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <main id="main">${body}</main>
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
   <script src="${root}field.js"></script>
+  <script src="${root}pick.js"></script>
   <script src="${root}motion.js"></script>${script}
 </body>
 </html>
 `;
 
-// A project with no sections yet is shown without a link or a page of its own
-const isReady = (project) => project.sections.length > 0;
+// A project with fewer than three written chapters is shown without a link or a page of its own
+const chaptersOf = (project) => project.chapters
+  ? site.chapters.map((chapter) => ({ ...chapter, ...project.chapters[chapter.key] })).filter((c) => c.text || draft) : [];
+const isReady = (project) => project.sections?.length > 0 || chaptersOf(project).length >= 3;
 const projectLink = (slug, text, root = "") => isReady(bySlug[slug])
   ? `<a class="${categoryOf[slug].slug}" data-wipe href="${root}work/${slug}.html">${text}</a>` : `<span>${text}</span>`;
 
@@ -125,9 +130,20 @@ const compositions = {
           </ul></div>`,
   academic: (c) => `
         <div class="surface"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
-          <ul class="results">${c.results.map((r) => `
-            <li>${ask({ question: bySlug[r.project].question, ...r, label: `<strong>${esc(r.name)}</strong>${r.detail ? `<br>${esc(r.detail)}` : ""}` }, c.slug)}</li>`).join("")}
-          </ul>
+          <div class="pick results">${c.projects.map((slug, i) => {
+            const project = bySlug[slug];
+            const main = project.numbers.find((n) => n.main);
+            return `
+            <details name="results"${i ? "" : " open"}>
+              <summary><span class="figure">${esc(main.figure)}</span> <span class="label">${esc(project.client)}</span></summary>
+              <div class="pane">
+                <div class="pane-head"><p><strong class="figure">${esc(main.figure)}</strong> <span class="label">${esc(main.label)}</span></p>${art[project.art] ?? ""}</div>
+                <h4>${esc(project.question)}</h4>
+                <ul class="trail">${project.numbers.filter((n) => !n.main).map((n) => `<li><strong>${esc(n.figure)}</strong> ${esc(n.label)}</li>`).join("")}</ul>
+                ${isReady(project) ? `<a class="button academic" data-wipe href="work/${slug}.html">Open the project</a>` : ""}
+              </div>
+            </details>`;}).join("")}
+          </div>
           <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
   leadership: (c) => {
     const share = (g) => `<div class="share"><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `
@@ -219,6 +235,23 @@ const home = page({
   `,
 });
 
+// Every number leads to the chapter that explains it
+const numbersBand = (project) => project.numbers ? `
+    <ul class="band ${categoryOf[project.slug].slug}">${project.numbers.map((n) => {
+      const inside = `<span class="figure">${esc(n.figure)}</span> <span class="label">${esc(n.label)}</span>`;
+      return `
+      <li${n.main ? ' class="is-main"' : ""}>${chaptersOf(project).some((c) => c.key === n.chapter) ? `<a href="#${n.chapter}">${inside}</a>` : inside}</li>`;}).join("")}
+    </ul>` : "";
+
+const chapters = (project) => project.chapters ? `
+    <div class="pick chapters ${categoryOf[project.slug].slug}">${chaptersOf(project).map((c, i) => `
+      <details name="chapters"${i ? "" : " open"}${c.need ? ' class="is-waiting"' : ""}>
+        <summary><h2>${esc(c.name)}</h2></summary>
+        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${
+          c.need && draft ? `<p class="need" lang="vi"><strong>Chờ nội dung của bạn.</strong> ${esc(c.need)}</p>` : ""}</div>
+      </details>`).join("")}
+    </div>` : "";
+
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,
   description: category.line,
@@ -245,10 +278,10 @@ const casePage = (project, next) => page({
         <h1 class="question">${esc(project.question)}</h1></div>
       ${art[project.art] ?? ""}
     </div>
-    <dl class="facts">${Object.entries({ ...project.facts, Type: project.type }).map(([label, value]) => `
+    <dl class="facts">${Object.entries(project.chapters ? project.facts : { ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>
-    <div class="case">${project.sections.map(section).join("")}${project.team ? `
+    </dl>${numbersBand(project)}${chapters(project)}
+    <div class="case">${(project.sections ?? []).map(section).join("")}${project.team ? `
       <div class="team ${categoryOf[project.slug].slug}">${countQs(project.team)}</div>` : ""}
     </div>${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>

@@ -28,7 +28,11 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Biểu đồ chữ Q:** `total` là tổng số, `marked` là số được tô xanh, `legend` ghi rõ một chữ Q là gì. Chỉ dùng số bạn có nguồn chứng minh.
 
-**Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. Riêng các giải thưởng, câu hỏi lấy từ file dự án.
+**Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. 
+
+**Các mục của một dự án Academic:** sửa `chapters` trong file dự án. `text` là đoạn văn, `points` là gạch đầu dòng. Mục chưa có `text` thì không hiện, và dự án cần ít nhất ba mục mới có trang riêng. `need` là câu hỏi còn chờ trả lời, chỉ hiện khi dựng web bằng `DRAFT=1 node build.mjs`.
+
+**Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
 
 **Con số lớn trên thẻ:** sửa `figure` và `label` trong file dự án.
 

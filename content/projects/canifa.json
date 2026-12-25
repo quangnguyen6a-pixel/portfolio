@@ -7,32 +7,59 @@
   "question": "Where should a Vietnamese fashion brand expand next?",
   "answer": "Malaysia, top 12 finalist",
   "facts": {
-    "Role": "Research and strategy, RMIT Global Business course",
-    "Result": "Top 12 finalist"
+    "Client": "CANIFA",
+    "Set by": "RMIT, Global Business"
   },
-  "sections": [
+  "images": [],
+  "figure": "Top 12",
+  "label": "finalist, with Malaysia as our recommended market",
+  "numbers": [
     {
-      "heading": "The brief",
-      "text": "CANIFA is a Vietnamese casual fashion brand that wanted to test an international move. The question was which market suited it, and how to introduce a brand nobody there had heard of."
+      "figure": "2",
+      "label": "frameworks, PESTLE and CAGE",
+      "chapter": "evidence"
     },
     {
-      "heading": "What we found",
-      "text": "We compared markets with PESTLE and CAGE, and recommended Malaysia. The audience was young parents who wanted reliable basics that fit family life, more than fashion in the trend sense."
+      "figure": "1",
+      "label": "market recommended, Malaysia",
+      "chapter": "insight"
     },
     {
-      "heading": "The plan",
+      "figure": "3",
+      "label": "steps in the entry plan",
+      "chapter": "decision"
+    },
+    {
+      "figure": "Top 12",
+      "label": "finalist, with Malaysia as our recommended market",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "CANIFA, a Vietnamese casual fashion brand, wanted to test an international move. Which market suited it, and how should it introduce a brand nobody there had heard of?"
+    },
+    "evidence": {
+      "text": "We compared markets with PESTLE and CAGE, looking at how attractive each one was and how different it was from Vietnam.",
+      "need": "So sánh bao nhiêu thị trường, là những nước nào, và chấm theo tiêu chí gì?"
+    },
+    "insight": {
+      "text": "Malaysia was our choice. The audience was young parents who wanted reliable basics that fit family life, more than fashion in the trend sense."
+    },
+    "decision": {
+      "text": "Enter as a trusted family brand, and learn before spending more.",
       "points": [
         "Position CANIFA as a trusted family basics brand.",
         "Build visibility through mall partnerships first.",
         "Use social and ecommerce to test messages before spending more."
       ]
     },
-    {
-      "heading": "The result",
+    "part": {
+      "text": "I worked mainly on the research and the strategy."
+    },
+    "outcome": {
       "text": "The proposal was shortlisted as a top 12 finalist in the client pitching session."
     }
-  ],
-  "images": [],
-  "figure": "Top 12",
-  "label": "finalist, with Malaysia as our recommended market"
+  }
 }

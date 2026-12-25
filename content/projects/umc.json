@@ -7,28 +7,58 @@
   "question": "How can communication encourage patients to continue their treatment?",
   "answer": "First runner up, IMC plan",
   "facts": {
-    "Role": "Client pitch team, RMIT IMC course",
-    "When": "Jul 2024 to Sep 2024",
-    "Result": "First runner up"
+    "Client": "University Medical Centre HCMC",
+    "Set by": "RMIT, Integrated Marketing Communications",
+    "When": "Jul to Sep 2024"
   },
-  "sections": [
-    {
-      "heading": "The brief",
-      "text": "University Medical Centre HCMC was celebrating 30 years of medical excellence. Alongside the anniversary, our plan took on a quieter problem: patients who stop treatment before they should."
-    },
-    {
-      "heading": "What we made",
-      "points": [
-        "An integrated marketing communications plan for the anniversary.",
-        "A parallel social marketing plan on treatment discontinuation, across traditional and digital channels."
-      ]
-    },
-    {
-      "heading": "The result",
-      "text": "We reached the final client pitch as one of ten finalist teams from a field of more than 500 participants, and were named first runner up for best IMC plan and creative strategy."
-    }
-  ],
   "images": [],
   "figure": "First runner up",
-  "label": "best IMC plan and creative strategy"
+  "label": "best IMC plan and creative strategy",
+  "numbers": [
+    {
+      "figure": "500+",
+      "label": "participants",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "10",
+      "label": "finalist teams",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "2",
+      "label": "plans, one for the anniversary and one for patients",
+      "chapter": "decision"
+    },
+    {
+      "figure": "First runner up",
+      "label": "best IMC plan and creative strategy",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "University Medical Centre HCMC was celebrating 30 years. Alongside the anniversary, our plan took on a quieter problem: patients who stop treatment before they should."
+    },
+    "evidence": {
+      "text": "We looked into patient behaviour and the barriers that make people stop."
+    },
+    "insight": {
+      "text": "We treated stopping early as a question of behaviour and communication, and gave it a plan of its own."
+    },
+    "decision": {
+      "text": "Two plans that ran side by side.",
+      "points": [
+        "An integrated marketing communications plan for the anniversary.",
+        "A social marketing plan on treatment discontinuation, across traditional and digital channels."
+      ]
+    },
+    "part": {
+      "need": "Đội mấy người, và bạn phụ trách phần nào trong hai kế hoạch này?"
+    },
+    "outcome": {
+      "text": "We reached the final client pitch as one of ten finalist teams, and were named first runner up for best IMC plan and creative strategy."
+    }
+  }
 }

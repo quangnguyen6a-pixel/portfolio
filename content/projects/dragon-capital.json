@@ -7,29 +7,59 @@
   "question": "How do you get mothers to see investing differently?",
   "answer": "Grand prize, digital video and content strategy",
   "facts": {
-    "Role": "Client pitch team, RMIT Digital Content Creation course",
-    "When": "Nov 2024 to Jan 2025",
-    "Result": "Grand prize"
+    "Client": "Dragon Capital",
+    "Set by": "RMIT, Digital Content Creation",
+    "When": "Nov 2024 to Jan 2025"
   },
-  "sections": [
+  "images": [],
+  "figure": "Grand prize",
+  "label": "best digital video creation and content strategy",
+  "numbers": [
     {
-      "heading": "The brief",
-      "text": "Dragon Capital was marking its 30th anniversary in Vietnam. Our team was asked for a digital video concept and a content strategy. We chose to speak to mothers, an audience that often held an older view of what investing means."
+      "figure": "500+",
+      "label": "participants",
+      "chapter": "outcome"
     },
     {
-      "heading": "What we made",
+      "figure": "10",
+      "label": "finalist teams",
+      "chapter": "outcome"
+    },
+    {
+      "figure": "3",
+      "label": "months of content planned",
+      "chapter": "decision"
+    },
+    {
+      "figure": "Grand prize",
+      "label": "best digital video creation and content strategy",
+      "chapter": "outcome",
+      "main": true
+    }
+  ],
+  "chapters": {
+    "challenge": {
+      "text": "Dragon Capital was marking its 30th anniversary in Vietnam, and asked for a digital video concept and a content strategy."
+    },
+    "evidence": {
+      "text": "We chose mothers as the audience, and explored how they see investing and what holds them back."
+    },
+    "insight": {
+      "text": "Many mothers still held an older view of what investing means. That was the picture we set out to change."
+    },
+    "decision": {
+      "text": "A video concept, backed by a content plan.",
       "points": [
-        "A digital video concept and content strategy for the anniversary campaign.",
+        "A digital video concept for the anniversary.",
         "Content pillars with a 3 month IMC and social media calendar.",
         "Facebook copy and long blog articles, optimised for search."
       ]
     },
-    {
-      "heading": "The result",
-      "text": "We were one of ten finalist teams from a field of more than 500 participants, pitched to Dragon Capital representatives, and received the grand prize for best digital video creation and content strategy."
+    "part": {
+      "need": "Đội mấy người, và bạn tự tay làm phần nào: video, content pillar, lịch nội dung hay bài viết?"
+    },
+    "outcome": {
+      "text": "We were one of ten finalist teams from a field of more than 500 participants, pitched to Dragon Capital representatives, and received the grand prize."
     }
-  ],
-  "images": [],
-  "figure": "Grand prize",
-  "label": "best digital video creation and content strategy"
+  }
 }
