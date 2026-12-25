@@ -246,7 +246,7 @@ const numbersBand = (project) => project.numbers.length ? `
 const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
           <li><h3>${esc(step.name)}</h3><p class="when">${esc(step.when)}</p><p>${esc(step.text)}</p><p class="step-result">${esc(step.result)}</p></li>`).join("")}</ol>` : "";
 // Facts that come from someone else always name their source
-const sources = (list) => list ? `<p class="sources">Sources: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
+const sources = (list) => list ? `<p class="sources">${list.length > 1 ? "Sources" : "Source"}: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
 
 const chapters = (project) => `
     <div class="pick chapters ${categoryOf[project.slug].slug}">${chaptersOf(project).map((c, i) => `

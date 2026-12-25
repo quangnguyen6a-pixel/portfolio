@@ -256,7 +256,7 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 2.5rem); padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 0; }
 .band li { padding-top: 1rem; border-top: 2px solid var(--color-ink); }
 .band a { display: block; text-decoration: none; }
-.band .figure { display: block; font-size: clamp(2.125rem, 5vw, 4.75rem); transition: color 0.18s ease-out; }
+.band .figure { display: block; font-size: clamp(2rem, 4.1vw, 4.25rem); transition: color 0.18s ease-out; }
 .band .label { display: block; max-width: 24ch; margin-top: 0.6rem; line-height: 1.35; }
 .band a:hover .figure, .band a:focus-visible .figure, .band .is-main .figure { color: var(--color-primary); }
 .band a .label { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color 0.18s ease-out; }
