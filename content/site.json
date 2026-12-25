@@ -4,11 +4,11 @@
   "description": "Portfolio of Nguyen Hung Quang, a Digital Marketing student at RMIT University Vietnam working on campaigns, content and research in Ho Chi Minh City.",
   "url": "",
   "hero": {
-    "english": "Marketing student in Ho Chi Minh City, working on campaigns, content and research.",
-    "vietnamese": "Sinh viên marketing ở Sài Gòn, làm chiến dịch, nội dung và nghiên cứu.",
+    "english": "I start with a question and follow the evidence.",
+    "vietnamese": "Tôi bắt đầu từ một câu hỏi và lần theo bằng chứng.",
     "hello": "Chào!",
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
-    "intro": "I study Digital Marketing at RMIT University Vietnam. I am a Performance Marketing Intern at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
+    "intro": "I am a marketing student at RMIT University Vietnam, based in Ho Chi Minh City. I work on performance marketing at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
   },
   "skills": [
     {
@@ -181,7 +181,7 @@
         "total": 80,
         "marked": 15,
         "columns": 16,
-        "legend": "One Q is one organiser. The blue Qs are my department."
+        "legend": "One Q is one organiser. The coloured Qs are my department."
       },
       "groups": [
         {
