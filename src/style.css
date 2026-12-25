@@ -182,6 +182,38 @@ strong { font-weight: 500; }
 .contact li + li { margin-top: 0.5rem; }
 .contact a { overflow-wrap: anywhere; }
 
+/* ---------- My work in numbers ---------- */
+.numbers { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.numbers .wall-title { padding-bottom: 0.25rem; }
+.numbers-key { padding: 0 var(--gutter) 1.5rem; color: var(--soft-ink); }
+.numbers ul { display: grid; }
+.numbers a { display: grid; grid-template-rows: auto auto 1fr; height: 100%; padding: 1.75rem var(--gutter) 2rem; text-decoration: none; }
+.numbers a:hover span:nth-child(2) { text-decoration: underline; }
+.numbers a:focus-visible { outline-offset: -8px; }
+.numbers .figure { font-size: clamp(2.75rem, 5vw, 5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
+.numbers a > span:nth-child(2) { max-width: 26ch; margin: 0.5rem 0 1.5rem; }
+.count { align-self: end; width: 100%; max-width: 20rem; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.9; }
+.count .is-marked { stroke: var(--q); stroke-width: 2.6; }
+.thanhlong .count g:not(.is-marked) { opacity: 0.45; }
+.thanhlong .count .is-marked { stroke: var(--ink); }
+
+/* ---------- Article shelf: each article shown by what it is made of ---------- */
+.shelf { padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
+.shelf > h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
+.shelf > p { max-width: 62ch; margin: 0.5rem 0 2rem; }
+.shelf > ul { display: grid; border-top: 2px solid var(--ink); }
+.shelf li { padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+.shelf h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+.shelf li > p { margin-top: 0.5rem; max-width: 44ch; }
+.shelf dl { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.shelf dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; }
+.shelf dt { font-size: 1rem; }
+.shelf dd { display: flex; flex-wrap: wrap; gap: 4px; }
+.shelf i { width: 0.9rem; height: 0.9rem; background: var(--ink); }
+.shelf .part-tables { background: var(--tile); outline: 2px solid var(--ink); outline-offset: -2px; }
+.shelf .part-pictures { background: var(--q); }
+.shelf .part-questions { border-radius: 50%; background: none; border: 3px solid var(--ink); }
+
 /* ---------- Story: the crowd stays in view while the steps scroll ---------- */
 .story-head { padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
 .story-head h2 {
@@ -244,6 +276,11 @@ strong { font-weight: 500; }
   .block:nth-child(even) { padding-right: 3rem; }
   .block:nth-child(odd):not(:first-child) { padding-left: 3rem; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .numbers ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .numbers a { padding-inline: 1.75rem; }
+  .numbers li:first-child a { padding-left: var(--gutter); }
+  .shelf li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; grid-template-rows: auto 1fr; }
+  .shelf dl { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
   .story-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-stage { height: 100vh; padding-block: clamp(2rem, 4vw, 3.5rem); }
   .story-steps { padding-left: clamp(2.5rem, 5vw, 5rem); }

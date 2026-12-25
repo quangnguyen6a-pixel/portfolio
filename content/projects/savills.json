@@ -6,11 +6,12 @@
   "type": "Internship",
   "client": "Savills Vietnam",
   "question": "How do you make property advice worth finding?",
-  "answer": "SEO and content in Vietnamese",
+  "answer": "About 30 content pieces a month",
   "facts": {
     "Role": "Marketing and Communications Intern",
     "When": "2026",
-    "Focus": "SEO and content"
+    "Output": "About 30 pieces a month",
+    "Tools used": "Semrush, Google Search Console, Google Analytics 4"
   },
   "sections": [
     {
@@ -26,5 +27,55 @@
       ]
     }
   ],
-  "images": []
+  "images": [],
+  "articles": {
+    "heading": "Selected articles",
+    "text": "I contributed to these as an intern. They are published under the names of Savills experts. One block is one section, table, picture or question.",
+    "items": [
+      {
+        "title": "Factory maintenance guide",
+        "note": "Written for factory owners, with a process diagram and a cost infographic.",
+        "url": "https://vn.savills.com.vn/blog/article/236661/vietnam-viet/bao-tri-nha-may.aspx",
+        "parts": {
+          "Sections": 17,
+          "Tables": 2,
+          "Pictures": 2,
+          "Questions": 2
+        }
+      },
+      {
+        "title": "15 urban areas in Ho Chi Minh City",
+        "note": "An older guide, audited and rewritten after the 2025 boundary changes.",
+        "url": "https://vn.savills.com.vn/blog/article/208173/vietnam-viet/cac-khu-do-thi-tai-tp-ho-chi-minh.aspx",
+        "parts": {
+          "Sections": 19,
+          "Tables": 2,
+          "Pictures": 16,
+          "Questions": 3
+        }
+      },
+      {
+        "title": "Factory management services",
+        "note": "Explains what a factory needs to keep production running.",
+        "url": "https://vn.savills.com.vn/blog/article/239211/vietnam-viet/quan-ly-nha-may.aspx",
+        "parts": {
+          "Sections": 11,
+          "Tables": 3,
+          "Pictures": 4,
+          "Questions": 8
+        }
+      },
+      {
+        "title": "Property projects in Thu Thiem",
+        "note": "Seven projects compared by location, price and progress.",
+        "url": "https://vn.savills.com.vn/blog/article/239117/vietnam-viet/cac-du-an-thu-thiem.aspx",
+        "parts": {
+          "Sections": 11,
+          "Tables": 0,
+          "Pictures": 7,
+          "Questions": 5
+        }
+      }
+    ]
+  }
 }

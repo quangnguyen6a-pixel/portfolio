@@ -110,6 +110,42 @@ const story = ({ heading, text, steps }) => `
       </div>
     </section>`;
 
+// Small counts drawn as Qs, always at the same size so they can be compared
+const countQs = ({ total, marked = 0 }) => {
+  const columns = 16, step = 15;
+  const rows = Math.ceil(total / columns);
+  const mark = (i) => {
+    const x = (i % columns) * step + 7, y = Math.floor(i / columns) * step + 7;
+    return `<g${i < marked ? ' class="is-marked"' : ""}><circle cx="${x}" cy="${y}" r="4"/><path d="M${x + 1.5} ${y + 1.5}l3.6 3.6"/></g>`;
+  };
+  return `<svg class="count" viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>`;
+};
+
+const numbers = ({ heading, text, items }) => `
+    <section class="numbers" id="numbers">
+      <h2 class="wall-title">${esc(heading)}</h2>
+      <p class="numbers-key">${esc(text)}</p>
+      <ul>${items.map((item) => `
+        <li class="${esc(item.color)}"><a href="work/${esc(item.project)}.html">
+          <span class="figure">${esc(item.figure)}</span><span>${esc(item.label)}</span>${countQs(item)}</a></li>`).join("")}
+      </ul>
+    </section>`;
+
+const articles = (shelf) => shelf ? `
+    <section class="shelf">
+      <h2>${esc(shelf.heading)}</h2>
+      <p>${esc(shelf.text)}</p>
+      <ul>${shelf.items.map((item) => `
+        <li>
+          <h3><a href="${esc(item.url)}">${esc(item.title)}</a></h3>
+          <p>${esc(item.note)}</p>
+          <dl>${Object.entries(item.parts).filter(([, n]) => n).map(([name, n]) => `
+            <div><dt>${n} ${esc(n === 1 ? name.replace(/s$/, "") : name).toLowerCase()}</dt><dd aria-hidden="true">${`<i class="part-${name.toLowerCase()}"></i>`.repeat(n)}</dd></div>`).join("")}
+          </dl>
+        </li>`).join("")}
+      </ul>
+    </section>` : "";
+
 /* ---------- Pages ---------- */
 
 const { hero } = site;
@@ -130,6 +166,8 @@ const home = page({
       <p class="hint">${esc(hero.hint)}</p>
     </div>
     </div>
+
+${numbers(site.numbers)}
 
     <section id="work">
       <h2 class="wall-title">Questions I have worked on</h2>
@@ -181,7 +219,7 @@ const casePage = (project, next) => page({
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
     </dl>${crowdFigure(project)}
     <div class="case">${project.sections.map(section).join("")}
-    </div>${figures(project.images)}
+    </div>${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>
     <div class="wall">${block(next, "../")}
     </div>

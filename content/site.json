@@ -10,6 +10,41 @@
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
     "intro": "I study Digital Marketing at RMIT University Vietnam and have interned at Savills. I have also pitched student work to Dragon Capital, University Medical Centre HCMC and CANIFA."
   },
+  "numbers": {
+    "heading": "My work in numbers",
+    "text": "One small Q is one piece, one person, one round or one final.",
+    "items": [
+      {
+        "figure": "~30",
+        "label": "content pieces a month at Savills, in Vietnamese and English",
+        "total": 30,
+        "color": "tile",
+        "project": "savills"
+      },
+      {
+        "figure": "15",
+        "label": "people in the department I led, inside a Peaking Point team of about 80",
+        "total": 80,
+        "marked": 15,
+        "color": "thanhlong",
+        "project": "peaking-point"
+      },
+      {
+        "figure": "4",
+        "label": "contest rounds my department built, from brief to rubric",
+        "total": 4,
+        "color": "shutter",
+        "project": "peaking-point"
+      },
+      {
+        "figure": "2",
+        "label": "client finals, with one grand prize and one first runner up",
+        "total": 2,
+        "color": "mai",
+        "project": "dragon-capital"
+      }
+    ]
+  },
   "story": {
     "heading": "From entering contests to building one",
     "text": "Four moments, drawn to the same scale. One small Q is one person.",
@@ -48,7 +83,7 @@
         "when": "Nov 2024 to Oct 2025",
         "figure": "1,022",
         "label": "registrations for Peaking Point 2025",
-        "text": "As Head of Specialised Department, I helped shape the theme, the briefs and how entries were judged.",
+        "text": "About 80 of us ran the season. I led the 15 in the Specialised Department, from the first theme idea to the brief and rubric of all four rounds.",
         "total": 1022,
         "color": "thanhlong",
         "project": "peaking-point"
