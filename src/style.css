@@ -147,7 +147,6 @@ strong { font-weight: 500; }
   flex-direction: column;
   gap: 1.5rem;
   padding: clamp(1.75rem, 3.5vw, 3.25rem) var(--gutter);
-  background: var(--category);
   text-decoration: none;
 }
 .block:focus-visible { outline-offset: -8px; }
@@ -214,7 +213,7 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .is-leadership { display: grid; }
 .is-leadership .glance-text { padding-top: 2rem; }
 .glance-text > p { max-width: 38ch; margin-top: 1rem; }
-.surface { background: var(--category); padding: clamp(2rem, 4vw, 3.75rem) var(--gutter); }
+.surface { padding: clamp(2rem, 4vw, 3.75rem) var(--gutter); }
 .surface .glance-text { padding: 0 0 2rem; }
 
 .lead .figure { display: block; font-size: clamp(6rem, 13.5vw, 13rem); line-height: 0.86; letter-spacing: -0.06em; }
@@ -331,9 +330,8 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .crumbs li + li::before { content: "/"; margin: 0 0.6rem; }
 .crumbs [aria-current] { font-weight: 500; }
 .wall { background: var(--color-background); }
-.wall .block { background: none; border-bottom: 1px solid var(--color-line); transition: background-color 0.22s ease-out; }
-.wall a.block:hover, .wall a.block:focus-visible { background: var(--category); }
-.wall.is-single .block { background: var(--category); border: 0; }
+.wall .block { border-bottom: 1px solid var(--color-line); transition: background-color 0.22s ease-out; }
+.wall.is-single .block { border: 0; }
 .others { display: flex; flex-wrap: wrap; gap: 0.5rem 3rem; padding: clamp(2rem, 4vw, 3.5rem) var(--gutter); }
 .journey li { padding-left: 1.5rem; border-left: 0.5rem solid var(--category); }
 

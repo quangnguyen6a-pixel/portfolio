@@ -111,3 +111,55 @@
 
 /* ---------- Opening a project: its colour spreads over the page ---------- */
 .wipe { position: fixed; inset: 0; z-index: 10; }
+
+/* ---------- Answers to the pointer, driven by play.js ---------- */
+/* The sky takes on the colour of the part being read */
+@property --glow { syntax: "<color>"; inherits: false; initial-value: transparent; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; height: 100lvh; background: radial-gradient(75vmax 60vmax at 60% 50%, var(--glow), transparent 72%); opacity: 0.6; transition: --glow 0.9s ease-out; pointer-events: none; }
+body[data-mood="professional"]::after { --glow: #a9c9ff; }
+body[data-mood="academic"]::after { --glow: #fbd95f; }
+body[data-mood="leadership"]::after { --glow: #ffbd9c; }
+
+/* Shapes drift with the pointer, drawings drift against it */
+.glance-block::before, .page-head::before, .case-hero::before { transition: translate 0.6s var(--ease); }
+.glance-block::before { translate: calc(var(--mx, 0) * 2.25rem) calc(var(--my, 0) * 1.5rem); }
+.page-head::before { translate: calc(var(--mx, 0) * 2.25rem) calc(-34% + var(--my, 0) * 1.5rem); }
+.case-hero::before { translate: calc(var(--mx, 0) * 2.25rem) calc(-44% + var(--my, 0) * 1.5rem); }
+.case-hero .art, .wall a.block .art { translate: calc(var(--mx, 0) * -0.7rem) calc(var(--my, 0) * -0.5rem); transition: translate 0.45s var(--ease); }
+
+/* Cards lean towards the pointer */
+.wall a.block { transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: translate 0.3s var(--ease), transform 0.35s var(--ease); }
+.button, .more, .copy { translate: var(--tx, 0) var(--ty, 0); transition: translate 0.3s var(--ease), background-color 0.18s ease-out; }
+
+/* One pill of light slides between the links of the menu */
+.site-header nav { position: relative; isolation: isolate; }
+.nav-pill { position: absolute; z-index: -1; border-radius: 99rem; background: linear-gradient(120deg, var(--category, #cdbfff), var(--partner, #a9c9ff)); opacity: 0; transition: left 0.35s var(--ease), top 0.35s var(--ease), width 0.35s var(--ease), opacity 0.2s ease-out; }
+.nav-pill.is-on { opacity: 0.75; }
+
+/* Petals and bubbles */
+.burst { position: fixed; inset: 0; z-index: 6; overflow: clip; pointer-events: none; }
+.burst i { position: absolute; background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.9), transparent 45%), linear-gradient(150deg, var(--category), var(--partner)); border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); }
+.burst.academic i { border-radius: 85% 15% 75% 25%; box-shadow: none; background: linear-gradient(150deg, #ffe27a, #f8c93a 55%, #ff9f58); }
+
+.contact-q { transition: rotate 0.35s var(--ease); }
+
+/* The parts of an article hop when its row is pointed at */
+@media (hover: hover) {
+  .motion .shelf li:hover i { animation: hop 0.42s var(--ease); }
+  .motion .shelf li:hover i:nth-child(4n + 2) { animation-delay: 0.05s; }
+  .motion .shelf li:hover i:nth-child(4n + 3) { animation-delay: 0.1s; }
+  .motion .shelf li:hover i:nth-child(4n) { animation-delay: 0.15s; }
+}
+@keyframes hop { 40% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* How far down the page you are, along the lower edge of the menu */
+    .site-header::before { content: ""; position: absolute; inset: auto var(--inside) 0; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--color-primary), #a07bff 55%, #ffab7d); transform-origin: left; animation: along linear both; animation-timeline: scroll(root); }
+    @keyframes along { from { transform: scaleX(0); } }
+    /* The journey draws itself while it is read */
+    .journey li::before { transform-origin: top; animation: lengthen linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+    @keyframes lengthen { from { transform: scaleY(0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .nav-pill, .burst { display: none; } }

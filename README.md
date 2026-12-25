@@ -11,6 +11,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Nền chuyển sắc, độ mờ và viền của kính | `:root` ở đầu `src/glass.css` |
 | Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
+| Hiệu ứng theo chuột, cánh mai, số chạy | `src/play.js`, chỉnh số ở đầu file |
 | Logo của các bên | thả file vào `public/img/logos/` |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |

@@ -56,7 +56,8 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
   <script src="${root}field.js"></script>
   <script src="${root}pick.js"></script>
-  <script src="${root}motion.js"></script>${script}
+  <script src="${root}motion.js"></script>
+  <script src="${root}play.js"></script>${script}
 </body>
 </html>
 `;
@@ -93,7 +94,7 @@ const block = (project, root, level = "h2") => {
 
 const contactLinks = ({ email, linkedin, cv }) =>
   [
-    email && `<li><a href="mailto:${esc(email)}">${esc(email)}</a></li>`,
+    email && `<li><a href="mailto:${esc(email)}">${esc(email)}</a><button class="copy" type="button" data-copy="${esc(email)}" aria-label="Copy the email address" aria-live="polite">Copy</button></li>`,
     linkedin && `<li><a href="${esc(linkedin)}">LinkedIn</a></li>`,
     cv && `<li><a href="${esc(cv)}">Read my CV (PDF)</a></li>`,
   ].filter(Boolean).join("\n          ");
