@@ -10,38 +10,91 @@
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
     "intro": "I study Digital Marketing at RMIT University Vietnam and have interned at Savills. I have also pitched student work to Dragon Capital, University Medical Centre HCMC and CANIFA."
   },
-  "numbers": {
-    "heading": "My work in numbers",
-    "text": "One small Q is one piece, one person, one round or one final.",
-    "items": [
+  "work": {
+    "heading": "My work",
+    "text": "Three kinds of work. In the small charts, one Q is one of whatever is being counted.",
+    "groups": [
       {
-        "figure": "~30",
-        "label": "content pieces a month at Savills, in Vietnamese and English",
-        "total": 30,
-        "color": "tile",
-        "project": "savills"
+        "id": "working-experience",
+        "name": "Working experience",
+        "text": "Content and SEO inside a marketing team.",
+        "projects": [
+          "savills"
+        ],
+        "numbers": [
+          {
+            "figure": "~30",
+            "label": "content pieces a month at Savills",
+            "total": 30
+          },
+          {
+            "figure": "2",
+            "label": "languages, Vietnamese and English",
+            "total": 2
+          }
+        ]
       },
       {
-        "figure": "15",
-        "label": "people in the department I led, inside a Peaking Point team of about 80",
-        "total": 80,
-        "marked": 15,
-        "color": "thanhlong",
-        "project": "peaking-point"
+        "id": "academic-project",
+        "name": "Academic project",
+        "text": "Research and strategy for a real brand, as part of a course.",
+        "projects": [
+          "canifa"
+        ],
+        "numbers": [
+          {
+            "figure": "Top 12",
+            "label": "finalist in the CANIFA client pitch",
+            "total": 12
+          },
+          {
+            "figure": "2",
+            "label": "frameworks used to compare markets, PESTLE and CAGE",
+            "total": 2
+          },
+          {
+            "figure": "?",
+            "label": "markets compared before choosing Malaysia",
+            "pending": true
+          }
+        ]
       },
       {
-        "figure": "4",
-        "label": "contest rounds my department built, from brief to rubric",
-        "total": 4,
-        "color": "shutter",
-        "project": "peaking-point"
-      },
-      {
-        "figure": "2",
-        "label": "client finals, with one grand prize and one first runner up",
-        "total": 2,
-        "color": "mai",
-        "project": "dragon-capital"
+        "id": "academic-competition",
+        "name": "Academic competition",
+        "text": "Two that I entered, and one that I helped build.",
+        "projects": [
+          "dragon-capital",
+          "umc",
+          "peaking-point"
+        ],
+        "numbers": [
+          {
+            "side": "As a contestant",
+            "figure": "2",
+            "label": "client finals, each from a field of more than 500 participants",
+            "total": 2
+          },
+          {
+            "side": "As a contestant",
+            "figure": "2",
+            "label": "awards, one grand prize and one first runner up",
+            "total": 2
+          },
+          {
+            "side": "As an organiser",
+            "figure": "15",
+            "label": "people in the department I led, inside a team of about 80",
+            "total": 80,
+            "marked": 15
+          },
+          {
+            "side": "As an organiser",
+            "figure": "4",
+            "label": "rounds my department built, from brief to rubric",
+            "total": 4
+          }
+        ]
       }
     ]
   },

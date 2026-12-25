@@ -44,7 +44,7 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
     <nav aria-label="Main">
       <a href="${root}index.html#work">Work</a>
       <a href="${root}index.html#story">Story</a>
-      <a href="${root}index.html#experience">Experience</a>
+      <a href="${root}index.html#experience">Roles</a>
       <a href="${root}index.html#contact">Contact</a>
     </nav>
   </header>
@@ -57,10 +57,10 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
 </html>
 `;
 
-const block = (project, root) => `
+const block = (project, root, level = "h3") => `
       <a class="block ${esc(project.color)}" href="${root}work/${esc(project.slug)}.html">
         <span class="block-client">${esc(project.client)}</span>
-        <h3 class="question">${esc(project.question)}</h3>
+        <${level} class="question">${esc(project.question)}</${level}>
         <span class="block-foot"><span><strong>${esc(project.answer)}</strong><br>${esc(project.type)}</span>${art[project.art] ?? qMark()}</span>
       </a>`;
 
@@ -121,15 +121,18 @@ const countQs = ({ total, marked = 0 }) => {
   return `<svg class="count" viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>`;
 };
 
-const numbers = ({ heading, text, items }) => `
-    <section class="numbers" id="numbers">
-      <h2 class="wall-title">${esc(heading)}</h2>
-      <p class="numbers-key">${esc(text)}</p>
-      <ul>${items.map((item) => `
-        <li class="${esc(item.color)}"><a href="work/${esc(item.project)}.html">
-          <span class="figure">${esc(item.figure)}</span><span>${esc(item.label)}</span>${countQs(item)}</a></li>`).join("")}
-      </ul>
-    </section>`;
+const number = (item) => `
+          <li${item.pending ? ' class="is-pending"' : ""}>${item.side ? `<span class="side">${esc(item.side)}</span>` : ""}
+            <span class="figure">${esc(item.figure)}</span><span class="label">${esc(item.label)}</span>${item.total ? countQs(item) : ""}</li>`;
+
+const workGroup = ({ id, name, text, numbers, projects: slugs }) => `
+      <section class="group" id="${esc(id)}">
+        <div class="group-head"><h3>${esc(name)}</h3><p>${esc(text)}</p></div>
+        <ul class="numbers">${numbers.map(number).join("")}
+        </ul>
+        <div class="wall">${slugs.map((slug) => block(bySlug[slug], "", "h4")).join("")}
+        </div>
+      </section>`;
 
 const articles = (shelf) => shelf ? `
     <section class="shelf">
@@ -167,12 +170,13 @@ const home = page({
     </div>
     </div>
 
-${numbers(site.numbers)}
-
-    <section id="work">
-      <h2 class="wall-title">Questions I have worked on</h2>
-      <div class="wall">${projects.map((project) => block(project, "")).join("")}
-      </div>
+<section id="work">
+      <div class="work-head">
+        <h2>${esc(site.work.heading)}</h2>
+        <p>${esc(site.work.text)}</p>
+        <ul class="jump">${site.work.groups.map(({ id, name, projects: slugs }) =>
+          `<li><a href="#${esc(id)}">${esc(name)} <span>${slugs.length} ${slugs.length === 1 ? "project" : "projects"}</span></a></li>`).join("")}</ul>
+      </div>${site.work.groups.map(workGroup).join("")}
     </section>
 
 ${story(site.story)}
@@ -187,7 +191,7 @@ ${story(site.story)}
     </section>
 
     <section class="row" id="experience">
-      <h2>Experience</h2>
+      <h2>Roles and dates</h2>
       <ul class="list">${site.experience.map((job) => `
         <li><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
       </ul>
