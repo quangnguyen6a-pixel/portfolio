@@ -62,9 +62,11 @@ const isReady = (project) => project.sections.length > 0;
 const block = (project, root, level = "h3") => {
   const tag = isReady(project) ? "a" : "div";
   const small = project.size === "small";
+  // The group heading already says these are competitions, so their cards carry no label
+  const type = project.type === "Competition" ? "" : `<br><span class="block-type">${esc(project.type)}</span>`;
   return `
       <${tag} class="block ${esc(project.color)}${small ? " is-small" : ""}"${isReady(project) ? ` href="${root}work/${esc(project.slug)}.html"` : ""}>
-        <span class="block-client">${esc(project.client)}<br><span class="block-type">${esc(project.type)}</span></span>
+        <span class="block-client">${esc(project.client)}${type}</span>
         <${level} class="question">${esc(project.question)}</${level}>${small ? "" : `
         <span class="block-foot"><span><strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}</span>${art[project.art] ?? qMark()}</span>`}
       </${tag}>`;

@@ -3,13 +3,16 @@
   "order": 8,
   "color": "mai",
   "art": "slice",
-  "type": "Competition outside class, organised by AIESEC Vietnam",
+  "type": "Competition",
   "client": "Heading for the Future, a Pizza 4P's case",
   "question": "How can Pizza 4P's create a more connected omnichannel customer experience?",
   "answer": "Top 4 finalist teams, final still to come",
   "figure": "Top 4",
   "label": "finalist teams, final still to come",
-  "facts": {},
+  "facts": {
+    "Organiser": "AIESEC Vietnam",
+    "Case client": "Pizza 4P's"
+  },
   "sections": [],
   "images": []
 }
