@@ -8,6 +8,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Ba nhóm, con số và thứ tự dự án | `categories` trong `content/site.json` |
 | Một dự án | `content/projects/<tên>.json` |
 | Màu | `:root` ở đầu `src/style.css` |
+| Nền chuyển sắc, độ mờ và viền của kính | `:root` ở đầu `src/glass.css` |
 | Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
 | Logo của các bên | thả file vào `public/img/logos/` |
