@@ -1,6 +1,16 @@
 {
   "slug": "heading-for-the-future",
   "order": 8,
+  "logos": [
+    {
+      "file": "hftf",
+      "name": "Heading for the Future"
+    },
+    {
+      "file": "pizza-4ps",
+      "name": "Pizza 4P's"
+    }
+  ],
   "art": "slice",
   "type": "Competition",
   "client": "Heading for the Future",

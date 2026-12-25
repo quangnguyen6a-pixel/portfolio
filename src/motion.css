@@ -98,7 +98,7 @@
 /* ---------- Data: first the number, then what it means, then the proof ---------- */
 .motion .surface:not(.play) .figure, .motion .share:not(.play) .figure { clip-path: inset(0 0 100% 0); }
 .motion .play .figure { animation: uncover 0.42s var(--ease) both; }
-.motion .play .visual { animation: settle 0.36s 0.26s var(--ease) both; }
+.motion .play .logos { animation: settle 0.36s 0.26s var(--ease) both; }
 .motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
 .motion .ask[open] .answer { animation: settle 0.32s var(--ease) both; }
 .motion .pick details[open] .pane { animation: settle 0.36s var(--ease) both; }

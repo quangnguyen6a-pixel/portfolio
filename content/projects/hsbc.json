@@ -1,6 +1,12 @@
 {
   "slug": "hsbc",
   "order": 7,
+  "logos": [
+    {
+      "file": "hsbc",
+      "name": "HSBC"
+    }
+  ],
   "art": "podium",
   "type": "Competition",
   "client": "HSBC Business Case Competition",

@@ -1,6 +1,12 @@
 {
   "slug": "canifa",
   "order": 6,
+  "logos": [
+    {
+      "file": "canifa",
+      "name": "CANIFA"
+    }
+  ],
   "art": "travel",
   "type": "Competition",
   "client": "CANIFA",

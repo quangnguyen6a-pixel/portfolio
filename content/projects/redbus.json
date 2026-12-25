@@ -1,6 +1,12 @@
 {
   "slug": "redbus",
   "order": 2,
+  "logos": [
+    {
+      "file": "redbus",
+      "name": "redBus"
+    }
+  ],
   "art": "route",
   "type": "Internship, Nov 2026 to present",
   "client": "redBus Vietnam",

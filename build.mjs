@@ -1,6 +1,6 @@
 // Turns the files in content/ into a finished website in dist/.
 // Run with: node build.mjs (Node 18 or newer, nothing to install)
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { art } from "./art.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -60,6 +60,17 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
 </html>
 `;
 
+// Logos live in public/img/logos. A file with the right name appears by itself, and a missing one is left out.
+// A DRAFT=1 build shows an empty tile with the file name it is waiting for
+const logos = (list = [], root = "") => {
+  const tiles = list.map(({ file, name }) => {
+    const found = ["svg", "png", "webp", "jpg"].map((type) => `${file}.${type}`).find((path) => existsSync(`public/img/logos/${path}`));
+    if (found) return `<span class="logo"><img src="${root}img/logos/${found}" alt="${esc(name)}"></span>`;
+    return draft ? `<span class="logo is-empty" lang="vi"><strong>Logo ${esc(name)}</strong> ${file}.svg</span>` : "";
+  }).join("");
+  return tiles && `<span class="logos">${tiles}</span>`;
+};
+
 // A project with fewer than three written chapters is shown without a link or a page of its own
 const chaptersOf = (project) => project.chapters
   ? site.chapters.map((chapter) => ({ ...chapter, ...project.chapters[chapter.key] })).filter((c) => c.text || draft) : [];
@@ -73,7 +84,7 @@ const block = (project, root, level = "h2") => {
   const type = project.type === "Competition" ? "" : `<br><span class="block-type">${esc(project.type)}</span>`;
   return `
       <${tag} class="block ${categoryOf[project.slug].slug}"${isReady(project) ? ` data-wipe href="${root}work/${esc(project.slug)}.html"` : ""}>
-        <span class="block-client">${esc(project.client)}${type}</span>
+        <span class="block-top">${logos(project.logos, root)}<span class="block-client">${esc(project.client)}${type}</span></span>
         <${level} class="question">${esc(project.question)}</${level}>
         <span class="block-foot"><span>${project.figure ? `<strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}` : ""}</span>${art[project.art] ?? ""}</span>
       </${tag}>`;
@@ -99,12 +110,6 @@ const figures = (images = []) => images.length ? `
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
-// A place for one picture. Without a file it stays off the website, and a DRAFT=1 build shows what belongs there
-const visual = (item, root = "") => !item ? "" : item.file ? `
-          <figure class="visual"><img src="${root}img/${esc(item.file)}" alt="${esc(item.alt)}" loading="lazy">${
-            item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ""}</figure>` : draft ? `
-          <div class="visual is-empty" lang="vi"><p><strong>Chỗ cho hình của bạn</strong></p><p>${esc(item.need)}</p></div>` : "";
-
 const seeMore = ({ slug, link }) => `<a class="more ${slug}" data-wipe href="${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
 // A number that can be asked about: pressing it shows the question and the evidence behind it.
 // It is a native details element, so it works with a keyboard and without JavaScript
@@ -119,9 +124,9 @@ const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) },
 const compositions = {
   professional: (c) => `
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface">${askPlain(c.lead, c.slug, "lead")}${visual(c.visual)}
+        <div class="surface">${askPlain(c.lead, c.slug, "lead")}
           <ul class="roles">${c.roles.map((r) => `
-            <li><h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
+            <li>${logos(bySlug[r.project].logos)}<h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
           </ul></div>`,
   academic: (c) => `
         <div class="surface"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
@@ -132,7 +137,7 @@ const compositions = {
             <details name="results"${i ? "" : " open"}>
               <summary><span class="figure">${esc(main.figure)}</span> <span class="label">${esc(project.client)}</span></summary>
               <div class="pane">
-                <div class="pane-head"><p><strong class="figure">${esc(main.figure)}</strong> <span class="label">${esc(main.label)}</span></p>${art[project.art] ?? ""}</div>
+                <div class="pane-head"><p><strong class="figure">${esc(main.figure)}</strong> <span class="label">${esc(main.label)}</span></p>${logos(project.logos) || (art[project.art] ?? "")}</div>
                 <h4>${esc(project.question)}</h4>
                 <ul class="trail">${project.numbers.filter((n) => !n.main).map((n) => `<li><strong>${esc(n.figure)}</strong> ${esc(n.label)}</li>`).join("")}</ul>
                 ${isReady(project) ? `<a class="button academic" data-wipe href="work/${slug}.html">Open the project</a>` : ""}
@@ -149,7 +154,7 @@ const compositions = {
           ${askPlain(c.lead, c.slug, "lead")}
           <ul class="wins">${mine.items.map((i) => `
             <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
-          ${visual(c.visual)}</div>
+          ${logos([...bySlug.sife.logos, ...bySlug["peaking-point"].logos])}</div>
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
           ${share(everyone)}${seeMore(c)}</div>`;
   },
@@ -269,7 +274,7 @@ const casePage = (project, next) => page({
   current: categoryOf[project.slug].slug,
   body: `
     <div class="case-hero ${categoryOf[project.slug].slug}">
-      <div>${crumbs("../", categoryOf[project.slug], project.client)}
+      <div>${crumbs("../", categoryOf[project.slug], project.client)}${logos(project.logos, "../")}
         <h1 class="question">${esc(project.question)}</h1></div>
       ${art[project.art] ?? ""}
     </div>
@@ -277,7 +282,7 @@ const casePage = (project, next) => page({
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
     </dl>${numbersBand(project)}${chapters(project)}
     <div class="case">${(project.sections ?? []).map(section).join("")}
-    </div>${project.visual ? `<div class="case-visual ${categoryOf[project.slug].slug}">${visual(project.visual, "../")}</div>` : ""}${articles(project.articles)}${figures(project.images)}
+    </div>${articles(project.articles)}${figures(project.images)}
     <h2 class="wall-title">Next question</h2>
     <div class="wall is-single">${block(next, "../", "h3")}
     </div>

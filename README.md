@@ -10,7 +10,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Màu | `:root` ở đầu `src/style.css` |
 | Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
-| Hình ở trang chủ | `visual` của từng nhóm trong `categories` |
+| Logo của các bên | thả file vào `public/img/logos/` |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
@@ -26,7 +26,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
 
-**Hình trong khối ở trang chủ, và hình lớn của dự án:** tải hình lên `public/img/`, rồi điền tên file vào `visual.file`, mô tả hình vào `alt`, chú thích vào `caption`. Chưa có file thì khung không hiện trên web.
+**Thêm logo:** thả file vào `public/img/logos/` với đúng tên trong `logos` của dự án, ví dụ `savills.svg`. Nhận `svg`, `png`, `webp`, `jpg`. Logo tự hiện ở trang chủ, trang nhóm và trang dự án. Chưa có file thì ô logo không hiện trên web.
 
 **Câu hỏi sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`. 
 

@@ -1,6 +1,12 @@
 {
   "slug": "dragon-capital",
   "order": 3,
+  "logos": [
+    {
+      "file": "dragon-capital",
+      "name": "Dragon Capital"
+    }
+  ],
   "art": "eye",
   "type": "Competition",
   "client": "Dragon Capital",

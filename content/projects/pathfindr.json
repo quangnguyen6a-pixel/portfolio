@@ -1,6 +1,12 @@
 {
   "slug": "pathfindr",
   "order": 5,
+  "logos": [
+    {
+      "file": "pathfindr",
+      "name": "Pathfindr"
+    }
+  ],
   "art": "ask",
   "type": "Competition",
   "client": "Pathfindr",

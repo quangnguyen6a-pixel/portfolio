@@ -1,6 +1,12 @@
 {
   "slug": "umc",
   "order": 4,
+  "logos": [
+    {
+      "file": "umc",
+      "name": "University Medical Centre HCMC"
+    }
+  ],
   "art": "pulse",
   "type": "Competition",
   "client": "University Medical Centre HCMC",
