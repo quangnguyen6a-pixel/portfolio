@@ -34,7 +34,7 @@ function takenPlaces(section, box) {
       const range = document.createRange();
       range.selectNodeContents(node);
       rects.push(...range.getClientRects());
-    } else if (node.matches(".art, .contact-q, img")) rects.push(node.getBoundingClientRect());
+    } else if (node.matches(".art, .contact-q, .copy, img")) rects.push(node.getBoundingClientRect());
   }
   return rects.map((r) => [r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top]);
 }
