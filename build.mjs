@@ -260,7 +260,7 @@ const chapters = (project) => `
 // The work a team handed in. Files in public/work appear by themselves:
 // <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
 const workFiles = readdirSync("public/work");
-const submission = ({ slug, client }) => {
+const submission = ({ slug, client, slides: titles = [] }) => {
   const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
   const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
   const deck = workFiles.includes(`${slug}.pdf`);
@@ -272,9 +272,9 @@ const submission = ({ slug, client }) => {
   return `
     <section class="submission glass">
       <h2>Our submission</h2>
-      <p>The work our team handed in.</p>${slides.length ? `
+      <p>${slides.length ? "Selected slides from the work our team handed in. Open one to read it in full size." : "The work our team handed in."}</p>${slides.length ? `
       <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
-        <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(client)} submission, slide ${i + 1} of ${slides.length}" loading="lazy"></a></li>`).join("")}
+        <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(titles[i] ?? `${client} submission, slide ${i + 1} of ${slides.length}`)}" loading="lazy"></a></li>`).join("")}
       </ul>` : ""}${deck ? `
       <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
     </section>`;

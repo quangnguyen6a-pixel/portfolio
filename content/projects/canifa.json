@@ -18,7 +18,8 @@
   "facts": {
     "Client": "CANIFA",
     "Project type": "Competition",
-    "Course": "Global Business, RMIT"
+    "Course": "Global Business, RMIT",
+    "Duration": "Semester A, 2024"
   },
   "numbers": [
     {
@@ -41,20 +42,25 @@
       "text": "Malaysia was our recommended market. The audience was young parents looking for reliable basics that suit family life, rather than trend-led fashion."
     },
     "decision": {
-      "text": "We recommended entering as a trusted family brand and testing before scaling investment.",
+      "text": "We recommended a non-equity joint venture with a local fashion retailer, which keeps commitment and financial risk low while CANIFA builds recognition.",
       "points": [
-        "Position CANIFA as a trusted family basics brand.",
-        "Build visibility through mall partnerships first.",
-        "Use social media and e-commerce to test messages before increasing spend."
+        "Enter with Padini, a Malaysian family fashion retailer with established stores and online channels.",
+        "Keep production in Vietnam, and add a modest fashion collection for local preferences.",
+        "Use an AI sizing tool to make choosing the right fit easier online."
       ]
     },
     "part": {
-      "text": "I contributed mainly to the research and the strategy.",
-      "need": "Bạn trực tiếp nghiên cứu phần nào và quyết định phần nào của chiến lược?"
+      "text": "I contributed mainly to the research and the strategy."
     },
     "outcome": {
       "text": "Our proposal was shortlisted as a Top 12 Finalist in the client pitching session."
     }
   },
-  "images": []
+  "images": [],
+  "slides": [
+    "Why Malaysia, trade and labour",
+    "Global integration and local responsiveness",
+    "Entry through a non-equity joint venture",
+    "Digital sizing solution"
+  ]
 }
