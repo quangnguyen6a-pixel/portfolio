@@ -8,63 +8,56 @@
     }
   ],
   "art": "ask",
-  "type": "Competition",
   "client": "Pathfindr",
+  "role": "Market Research & AI Adoption Strategy",
   "question": "How can young people become more confident and critical AI users?",
-  "answer": "Top 5 finalist among more than 450 entries",
+  "summary": "Qualitative research on how young adults use, trust and verify AI.",
   "figure": "Top 5",
-  "label": "finalist among more than 450 entries",
+  "title": "Finalist",
+  "label": "Among 450+ entries",
   "facts": {
     "Client": "Pathfindr, Australia",
-    "Set by": "RMIT, Market Research"
+    "Project type": "Competition",
+    "Course": "Market Research, RMIT"
   },
-  "images": [],
   "numbers": [
+    {
+      "figure": "Top 5",
+      "label": "Among 450+ entries",
+      "chapter": "outcome",
+      "title": "Finalist",
+      "main": true
+    },
     {
       "figure": "450+",
       "label": "entries",
       "chapter": "outcome"
-    },
-    {
-      "figure": "2",
-      "label": "gaps found in how young people use AI",
-      "chapter": "insight"
-    },
-    {
-      "figure": "3",
-      "label": "ways of using AI, as Thinker, Creator and Assistant",
-      "chapter": "decision"
-    },
-    {
-      "figure": "Top 5",
-      "label": "finalist among more than 450 entries",
-      "chapter": "outcome",
-      "main": true
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "Pathfindr, an Australian AI education and training company, wanted to understand how young adults use AI, and what would help them use it with confidence."
+      "text": "Pathfindr, an Australian AI education and training company, wanted to understand how young adults use AI and what would help them use it with confidence."
     },
     "evidence": {
-      "text": "We ran qualitative research on how young adults use, trust and check AI in their studies and work.",
+      "text": "We conducted qualitative research on how young adults use, trust and verify AI in their studies and work.",
       "need": "Báo cáo cuối có đúng 12 cuộc phỏng vấn không, độ tuổi 18 đến 25 hay 18 đến 27?"
     },
     "insight": {
-      "text": "Two gaps stood out. Young people learn to prompt by trial and error, and although they know AI should be checked, checking has not become a habit."
+      "text": "Young adults learn prompting by trial and error. They know AI output should be verified, yet verification has not become a habit."
     },
     "decision": {
-      "text": "Two recommendations, one for each gap.",
+      "text": "We proposed one recommendation for each insight.",
       "points": [
-        "A role based pathway that teaches prompting for three uses of AI: Thinker, Creator and Assistant.",
-        "A campaign that makes checking AI feel normal."
+        "A role-based learning pathway that teaches prompting through three uses of AI: Thinker, Creator and Assistant.",
+        "A communication campaign that makes verifying AI output feel normal."
       ]
+    },
+    "outcome": {
+      "text": "Our project was a Top 5 Finalist among 450+ entries."
     },
     "part": {
       "need": "Bạn phỏng vấn, phân tích hay viết phần đề xuất?"
-    },
-    "outcome": {
-      "text": "Our work was a top 5 finalist among more than 450 entries."
     }
-  }
+  },
+  "images": []
 }

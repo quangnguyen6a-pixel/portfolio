@@ -8,19 +8,25 @@
     }
   ],
   "art": "pulse",
-  "type": "Competition",
   "client": "University Medical Centre HCMC",
+  "role": "Integrated Marketing Communications",
   "question": "How can communication encourage patients to continue their treatment?",
-  "answer": "First runner up, IMC plan",
+  "summary": "An anniversary campaign and a social marketing plan on treatment discontinuation.",
+  "figure": "First Runner-up",
+  "label": "Best IMC Plan & Creative Strategy",
   "facts": {
     "Client": "University Medical Centre HCMC",
-    "Set by": "RMIT, Integrated Marketing Communications",
-    "When": "Jul to Sep 2024"
+    "Project type": "Competition",
+    "Course": "Integrated Marketing Communications, RMIT",
+    "Duration": "Jul–Sep 2024"
   },
-  "images": [],
-  "figure": "First runner up",
-  "label": "best IMC plan and creative strategy",
   "numbers": [
+    {
+      "figure": "First Runner-up",
+      "label": "Best IMC Plan & Creative Strategy",
+      "chapter": "outcome",
+      "main": true
+    },
     {
       "figure": "500+",
       "label": "participants",
@@ -30,41 +36,35 @@
       "figure": "10",
       "label": "finalist teams",
       "chapter": "outcome"
-    },
-    {
-      "figure": "2",
-      "label": "plans, one for the anniversary and one for patients",
-      "chapter": "decision"
-    },
-    {
-      "figure": "First runner up",
-      "label": "best IMC plan and creative strategy",
-      "chapter": "outcome",
-      "main": true
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "University Medical Centre HCMC was celebrating 30 years. Alongside the anniversary, our plan took on a quieter problem: patients who stop treatment before they should."
+      "text": "Our plan addressed two separate objectives.",
+      "points": [
+        "Supporting the hospital's 30th anniversary.",
+        "Addressing treatment discontinuation, where patients stop treatment before they should."
+      ]
     },
     "evidence": {
-      "text": "We looked into patient behaviour and the barriers that make people stop."
+      "text": "We examined the behavioural and communication barriers associated with treatment discontinuation."
     },
     "insight": {
-      "text": "We treated stopping early as a question of behaviour and communication, and gave it a plan of its own."
+      "text": "We framed discontinuation as a behavioural and communication issue, which meant it needed a plan of its own rather than a place within the anniversary campaign."
     },
     "decision": {
-      "text": "Two plans that ran side by side.",
+      "text": "We recommended two plans that ran side by side.",
       "points": [
         "An integrated marketing communications plan for the anniversary.",
         "A social marketing plan on treatment discontinuation, across traditional and digital channels."
       ]
     },
+    "outcome": {
+      "text": "We reached the final client pitch as one of ten finalist teams and were named First Runner-up."
+    },
     "part": {
       "need": "Đội mấy người, và bạn phụ trách phần nào trong hai kế hoạch này?"
-    },
-    "outcome": {
-      "text": "We reached the final client pitch as one of ten finalist teams, and were named first runner up for best IMC plan and creative strategy."
     }
-  }
+  },
+  "images": []
 }

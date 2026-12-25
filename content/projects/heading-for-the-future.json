@@ -12,20 +12,29 @@
     }
   ],
   "art": "slice",
-  "type": "Competition",
   "client": "Heading for the Future",
+  "role": "Digital Marketing Track, Pizza 4P's case",
   "question": "How can Pizza 4P's create a more connected omnichannel customer experience?",
-  "answer": "Top 4 finalist teams, final still to come",
+  "summary": "An omnichannel marketing case for Pizza 4P's, solved by a team of three in 72 hours.",
   "figure": "Top 4",
-  "label": "finalist teams, final still to come",
+  "title": "Finalist Teams",
+  "label": "Digital Marketing Track, Pizza 4P's case",
+  "status": "Competition in progress",
   "facts": {
-    "Client": "Pizza 4P's",
-    "Organiser": "AIESEC Vietnam",
-    "Track": "Digital Marketing, Season 4",
-    "When": "Ongoing, December 2026"
+    "Client": "Pizza 4P's",
+    "Project type": "Competition, Season 4",
+    "Organiser": "AIESEC Vietnam, Ho Chi Minh South",
+    "Track": "Digital Marketing",
+    "Theme": "Into the Omniverse"
   },
-  "images": [],
   "numbers": [
+    {
+      "figure": "Top 4",
+      "label": "Digital Marketing Track, Pizza 4P's case",
+      "chapter": "outcome",
+      "title": "Finalist Teams",
+      "main": true
+    },
     {
       "figure": "Top 70",
       "label": "after the Initial Test",
@@ -33,28 +42,25 @@
     },
     {
       "figure": "72",
-      "label": "hours to solve the case",
+      "label": "hours to complete the business case",
       "chapter": "evidence"
     },
     {
       "figure": "3",
-      "label": "people in our team",
+      "label": "team members",
       "chapter": "outcome"
-    },
-    {
-      "figure": "Top 4",
-      "label": "finalist teams, final still to come",
-      "chapter": "outcome",
-      "main": true
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "A case from Pizza 4P's on omnichannel marketing and the customer journey.",
+      "text": "Pizza 4P's set a case on omnichannel marketing and the customer journey.",
       "need": "Đề bài gốc yêu cầu gì? Ghi một hoặc hai câu là đủ."
     },
     "evidence": {
-      "text": "We had 72 hours. We mapped the customer journey, reviewed each touchpoint and read the marketing data in the case."
+      "text": "Within 72 hours, we mapped the customer journey, reviewed each touchpoint and interpreted the marketing data provided in the case."
+    },
+    "outcome": {
+      "text": "Our team of three passed the Initial Test and the Assessment Center, and is among the Top 4 Finalist Teams."
     },
     "insight": {
       "need": "Dữ liệu cho thấy khách bị vướng ở điểm nào trong hành trình?"
@@ -64,9 +70,7 @@
     },
     "part": {
       "need": "Trong đội ba người, bạn làm phần nào?"
-    },
-    "outcome": {
-      "text": "Our team of three passed the Initial Test and the Assessment Center, and is now one of the top 4 finalist teams. The final is still to come."
     }
-  }
+  },
+  "images": []
 }

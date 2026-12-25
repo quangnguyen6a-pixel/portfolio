@@ -143,15 +143,6 @@ body[data-mood="leadership"]::after { --glow: #ffbd9c; }
 
 .contact-q { transition: rotate 0.35s var(--ease); }
 
-/* The parts of an article hop when its row is pointed at */
-@media (hover: hover) {
-  .motion .shelf li:hover i { animation: hop 0.42s var(--ease); }
-  .motion .shelf li:hover i:nth-child(4n + 2) { animation-delay: 0.05s; }
-  .motion .shelf li:hover i:nth-child(4n + 3) { animation-delay: 0.1s; }
-  .motion .shelf li:hover i:nth-child(4n) { animation-delay: 0.15s; }
-}
-@keyframes hop { 40% { transform: translateY(-6px); } }
-
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     /* How far down the page you are, along the lower edge of the menu */

@@ -8,14 +8,28 @@
     }
   ],
   "art": "",
-  "type": "Student organisation, Hanoi Campus",
   "client": "SIFE RMIT Vietnam",
+  "role": "Hanoi Campus",
   "question": "Research and Development Executive",
-  "answer": "",
-  "figure": "",
-  "label": "",
-  "facts": {},
-  "sections": [],
-  "images": [],
-  "size": "small"
+  "summary": "Research and Development Executive at SIFE RMIT Vietnam, Hanoi Campus.",
+  "facts": {
+    "Organisation": "SIFE RMIT Vietnam",
+    "Role": "Research and Development Executive"
+  },
+  "numbers": [],
+  "chapters": {
+    "challenge": {
+      "need": "Bạn tham gia SIFE từ tháng nào đến tháng nào? Ban R&D phụ trách việc gì?"
+    },
+    "part": {
+      "need": "Ở vai trò R&D Executive, bạn đã trực tiếp làm những việc nào?"
+    },
+    "deliverables": {
+      "need": "Bạn tham gia dự án hoặc sự kiện nào ngoài Peaking Point?"
+    },
+    "outcome": {
+      "need": "Có kết quả nào đo được không?"
+    }
+  },
+  "images": []
 }

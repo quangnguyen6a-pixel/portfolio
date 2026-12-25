@@ -8,31 +8,36 @@
     }
   ],
   "art": "podium",
-  "type": "Competition",
   "client": "HSBC Business Case Competition",
+  "role": "Business Case Strategy",
   "question": "How do you turn a business case into a clear recommendation?",
-  "answer": "Top 3 best performing teams",
+  "summary": "A team business case, presented in the RMIT SGS Screening for the 2027 season.",
   "figure": "Top 3",
-  "label": "best performing teams",
+  "title": "Best Performing Teams",
+  "label": "RMIT SGS Screening",
   "facts": {
     "Organiser": "HSBC",
-    "Round": "RMIT SGS screening for 2027"
+    "Project type": "Competition",
+    "Stage": "RMIT SGS Screening, 2027 season"
   },
-  "images": [],
   "numbers": [
     {
-      "figure": "1 of 4",
-      "label": "people invited to a Second Chance Team for Round 3",
-      "chapter": "outcome"
+      "figure": "Top 3",
+      "label": "RMIT SGS Screening",
+      "chapter": "outcome",
+      "title": "Best Performing Teams",
+      "main": true
     },
     {
-      "figure": "Top 3",
-      "label": "best performing teams",
-      "chapter": "outcome",
-      "main": true
+      "figure": "1 of 4",
+      "label": "people invited to a Second Chance Team for Round 3, an individual recognition",
+      "chapter": "outcome"
     }
   ],
   "chapters": {
+    "outcome": {
+      "text": "Our team was named among the Top 3 Best Performing Teams. Separately, I was one of four people invited to join a Second Chance Team for Round 3."
+    },
     "challenge": {
       "need": "Đề bài là gì? Case AI cloud của Tencent có đúng là bài thi này không?"
     },
@@ -47,9 +52,7 @@
     },
     "part": {
       "need": "Bạn làm phần nào trong bài?"
-    },
-    "outcome": {
-      "text": "Our team was one of the top 3 best performing teams. Separately, I was one of four people invited to join a Second Chance Team for Round 3."
     }
-  }
+  },
+  "images": []
 }

@@ -176,8 +176,7 @@ main > *, .glance-block { position: relative; }
 .chapters summary { border-radius: 1rem; }
 .chapters summary:hover, .chapters details[open] > summary { background: linear-gradient(120deg, var(--category), color-mix(in srgb, var(--partner) 55%, transparent)); }
 .need { border-radius: 1rem; }
-.case:not(:empty), .shelf { margin: clamp(1.25rem, 3vw, 2.5rem) var(--outside); padding: var(--inside); }
-.case .row { padding-inline: 0; }
+.shelf { margin: clamp(1.25rem, 3vw, 2.5rem) var(--outside); padding: var(--inside); }
 .shelf > ul { border-top: 1px solid var(--hairline); }
 .shelf li { border-bottom-color: var(--hairline); }
 .shelf li:last-child { border-bottom: 0; padding-bottom: 0; }

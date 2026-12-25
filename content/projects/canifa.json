@@ -8,64 +8,53 @@
     }
   ],
   "art": "travel",
-  "type": "Competition",
   "client": "CANIFA",
+  "role": "International Market Entry Strategy",
   "question": "Where should a Vietnamese fashion brand expand next?",
-  "answer": "Malaysia, top 12 finalist",
+  "summary": "A market screening and entry strategy for a Vietnamese fashion brand.",
+  "figure": "Top 12",
+  "title": "Finalist",
+  "label": "Malaysia recommended as the entry market",
   "facts": {
     "Client": "CANIFA",
-    "Set by": "RMIT, Global Business"
+    "Project type": "Competition",
+    "Course": "Global Business, RMIT"
   },
-  "images": [],
-  "figure": "Top 12",
-  "label": "finalist, with Malaysia as our recommended market",
   "numbers": [
     {
-      "figure": "2",
-      "label": "frameworks, PESTLE and CAGE",
-      "chapter": "evidence"
-    },
-    {
-      "figure": "1",
-      "label": "market recommended, Malaysia",
-      "chapter": "insight"
-    },
-    {
-      "figure": "3",
-      "label": "steps in the entry plan",
-      "chapter": "decision"
-    },
-    {
       "figure": "Top 12",
-      "label": "finalist, with Malaysia as our recommended market",
+      "label": "Malaysia recommended as the entry market",
       "chapter": "outcome",
+      "title": "Finalist",
       "main": true
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "CANIFA, a Vietnamese casual fashion brand, wanted to test an international move. Which market suited it, and how should it introduce a brand nobody there had heard of?"
+      "text": "CANIFA, a Vietnamese casual fashion brand, was considering an international move. The task was to identify a suitable market and a way to introduce a brand with no awareness there."
     },
     "evidence": {
-      "text": "We compared markets with PESTLE and CAGE, looking at how attractive each one was and how different it was from Vietnam.",
+      "text": "We screened markets with PESTLE and CAGE, weighing how attractive each one was against how different it was from Vietnam.",
       "need": "So sánh bao nhiêu thị trường, là những nước nào, và chấm theo tiêu chí gì?"
     },
     "insight": {
-      "text": "Malaysia was our choice. The audience was young parents who wanted reliable basics that fit family life, more than fashion in the trend sense."
+      "text": "Malaysia was our recommended market. The audience was young parents looking for reliable basics that suit family life, rather than trend-led fashion."
     },
     "decision": {
-      "text": "Enter as a trusted family brand, and learn before spending more.",
+      "text": "We recommended entering as a trusted family brand and testing before scaling investment.",
       "points": [
         "Position CANIFA as a trusted family basics brand.",
         "Build visibility through mall partnerships first.",
-        "Use social and ecommerce to test messages before spending more."
+        "Use social media and e-commerce to test messages before increasing spend."
       ]
     },
     "part": {
-      "text": "I worked mainly on the research and the strategy."
+      "text": "I contributed mainly to the research and the strategy.",
+      "need": "Bạn trực tiếp nghiên cứu phần nào và quyết định phần nào của chiến lược?"
     },
     "outcome": {
-      "text": "The proposal was shortlisted as a top 12 finalist in the client pitching session."
+      "text": "Our proposal was shortlisted as a Top 12 Finalist in the client pitching session."
     }
-  }
+  },
+  "images": []
 }

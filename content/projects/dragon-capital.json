@@ -8,19 +8,25 @@
     }
   ],
   "art": "eye",
-  "type": "Competition",
   "client": "Dragon Capital",
+  "role": "Content Strategy & Digital Video",
   "question": "How do you get mothers to see investing differently?",
-  "answer": "Grand prize, digital video and content strategy",
+  "summary": "A digital video concept and content strategy that reframes investing for mothers.",
+  "figure": "Grand Prize",
+  "label": "Best Content Strategy & Digital Video",
   "facts": {
     "Client": "Dragon Capital",
-    "Set by": "RMIT, Digital Content Creation",
-    "When": "Nov 2024 to Jan 2025"
+    "Project type": "Competition",
+    "Course": "Digital Content Creation, RMIT",
+    "Duration": "Nov 2024–Jan 2025"
   },
-  "images": [],
-  "figure": "Grand prize",
-  "label": "best digital video creation and content strategy",
   "numbers": [
+    {
+      "figure": "Grand Prize",
+      "label": "Best Content Strategy & Digital Video",
+      "chapter": "outcome",
+      "main": true
+    },
     {
       "figure": "500+",
       "label": "participants",
@@ -30,42 +36,32 @@
       "figure": "10",
       "label": "finalist teams",
       "chapter": "outcome"
-    },
-    {
-      "figure": "3",
-      "label": "months of content planned",
-      "chapter": "decision"
-    },
-    {
-      "figure": "Grand prize",
-      "label": "best digital video creation and content strategy",
-      "chapter": "outcome",
-      "main": true
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "Dragon Capital was marking its 30th anniversary in Vietnam, and asked for a digital video concept and a content strategy."
+      "text": "To mark its 30th anniversary in Vietnam, Dragon Capital asked for a digital video concept and a content strategy."
     },
     "evidence": {
-      "text": "We chose mothers as the audience, and explored how they see investing and what holds them back."
+      "text": "We selected mothers as the audience, then examined how they perceive investing and what holds them back."
     },
     "insight": {
-      "text": "Many mothers still held an older view of what investing means. That was the picture we set out to change."
+      "text": "Mothers' perceptions of investing remained tied to a dated idea of what it involves. Changing that perception became the campaign's objective."
     },
     "decision": {
-      "text": "A video concept, backed by a content plan.",
+      "text": "We proposed a video concept supported by a three-month content plan.",
       "points": [
         "A digital video concept for the anniversary.",
-        "Content pillars with a 3 month IMC and social media calendar.",
-        "Facebook copy and long blog articles, optimised for search."
+        "Content pillars with a three-month IMC and social media calendar.",
+        "Facebook copy and long-form blog articles optimised for search."
       ]
+    },
+    "outcome": {
+      "text": "As one of ten finalist teams from more than 500 participants, we pitched to Dragon Capital representatives and received the Grand Prize."
     },
     "part": {
       "need": "Đội mấy người, và bạn tự tay làm phần nào: video, content pillar, lịch nội dung hay bài viết?"
-    },
-    "outcome": {
-      "text": "We were one of ten finalist teams from a field of more than 500 participants, pitched to Dragon Capital representatives, and received the grand prize."
     }
-  }
+  },
+  "images": []
 }
