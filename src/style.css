@@ -1,9 +1,9 @@
 /* ---------- Colours and sizes: change the look of the whole site here ---------- */
 :root {
   color-scheme: light;
-  --color-primary: #c4186c;       /* Dragon Fruit: the Q, links, buttons, highlighted data */
+  --color-primary: #3659e3;       /* Intelligence Blue: the Q, links, buttons, highlighted data */
   --color-professional: #a8c9ff;  /* Curiosity Sky */
-  --color-academic: #d5e86b;      /* Insight Lime */
+  --color-academic: #f6b3cf;      /* Lotus Pink */
   --color-leadership: #f8c89c;    /* Human Peach */
   --color-background: #f8f7f2;    /* Warm Canvas */
   --color-surface: #ffffff;
