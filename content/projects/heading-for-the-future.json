@@ -13,63 +13,110 @@
   ],
   "art": "slice",
   "client": "Heading for the Future",
-  "role": "Digital Marketing Track, Pizza 4P's case",
+  "role": "Strategic Planner, Digital Marketing Track",
   "question": "How can Pizza 4P's create a more connected omnichannel customer experience?",
-  "summary": "An omnichannel marketing case for Pizza 4P's, solved by a team of three in 72 hours.",
+  "summary": "An omnichannel marketing case for Pizza 4P's, in a competition that has drawn nearly 3,000 participants.",
   "figure": "Top 4",
   "title": "Finalist Teams",
-  "label": "Digital Marketing Track, Pizza 4P's case",
+  "label": "Pizza 4P's case, Season 4",
   "status": "Competition in progress",
   "facts": {
     "Client": "Pizza 4P's",
-    "Project type": "Competition, Season 4",
-    "Organiser": "AIESEC Vietnam, Ho Chi Minh South",
-    "Track": "Digital Marketing",
-    "Theme": "Into the Omniverse"
+    "Project type": "Competition",
+    "Organiser": "AIESEC in Vietnam, Ho Chi Minh South",
+    "Track": "Digital Marketing, Season 4",
+    "Role": "Strategic Planner"
   },
   "numbers": [
     {
       "figure": "Top 4",
-      "label": "Digital Marketing Track, Pizza 4P's case",
-      "chapter": "outcome",
       "title": "Finalist Teams",
+      "label": "Pizza 4P's case, Season 4",
+      "chapter": "outcome",
       "main": true
     },
     {
       "figure": "Top 70",
       "label": "after the Initial Test",
-      "chapter": "outcome"
+      "chapter": "format"
+    },
+    {
+      "figure": "~3,000",
+      "label": "participants across the first three seasons",
+      "chapter": "scale"
     },
     {
       "figure": "72",
       "label": "hours to complete the business case",
-      "chapter": "evidence"
-    },
-    {
-      "figure": "3",
-      "label": "team members",
-      "chapter": "outcome"
+      "chapter": "format"
     }
   ],
+  "plan": [
+    "scale",
+    "format",
+    "part",
+    "outcome"
+  ],
   "chapters": {
-    "challenge": {
-      "text": "Pizza 4P's set a case on omnichannel marketing and the customer journey.",
-      "need": "Đề bài gốc yêu cầu gì? Ghi một hoặc hai câu là đủ."
+    "scale": {
+      "name": "Why this competition matters",
+      "text": "Heading for the Future is a series of case competitions by AIESEC in Vietnam, part of a youth-led organisation present in more than 100 countries and territories.",
+      "points": [
+        "Across its first three seasons, the Digital Marketing track drew nearly 3,000 participants, more than 60 experts and more than 100 business and media partners.",
+        "The wider programme covers six professional fields and recorded 8,155 registrations in summer 2026.",
+        "Season 4, Into the Omniverse, focused on omnichannel marketing, with Pizza 4P's as the case client."
+      ],
+      "sources": [
+        {
+          "name": "Thị trường Tài chính Tiền tệ, November 2026",
+          "url": "https://thitruongtaichinhtiente.vn/heading-for-the-future-digital-marketing-mua-4-mo-co-hoi-trai-nghiem-thuc-tien-cho-sinh-vien-86901.html"
+        },
+        {
+          "name": "AIESEC in Vietnam",
+          "url": "https://www.aiesec.vn/heading-for-the-future/h4tf-homepage"
+        },
+        {
+          "name": "AIESEC",
+          "url": "https://aiesec.org/about-us"
+        }
+      ]
     },
-    "evidence": {
-      "text": "Within 72 hours, we mapped the customer journey, reviewed each touchpoint and interpreted the marketing data provided in the case."
-    },
-    "outcome": {
-      "text": "Our team of three passed the Initial Test and the Assessment Center, and is among the Top 4 Finalist Teams."
-    },
-    "insight": {
-      "need": "Dữ liệu cho thấy khách bị vướng ở điểm nào trong hành trình?"
-    },
-    "decision": {
-      "need": "Đội bạn đề xuất gì? Chung kết chưa xong, bạn có muốn để sau chung kết mới công khai không?"
+    "format": {
+      "name": "Competition format",
+      "text": "Each stage moved closer to how a brand works with real customers and real data.",
+      "steps": [
+        {
+          "name": "Initial Test",
+          "text": "The first filter before the case rounds.",
+          "result": "Top 70 moved on"
+        },
+        {
+          "name": "Business case",
+          "text": "72 hours to solve a Pizza 4P's case, mapping the customer journey, reviewing each touchpoint and interpreting marketing data."
+        },
+        {
+          "name": "Assessment Center",
+          "text": "An assessment stage with mentoring from industry experts.",
+          "result": "4 finalist teams selected"
+        },
+        {
+          "name": "Final",
+          "when": "Expected 3 Jan 2027",
+          "text": "The four finalist teams compete for the title."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Thị trường Tài chính Tiền tệ, November 2026",
+          "url": "https://thitruongtaichinhtiente.vn/heading-for-the-future-digital-marketing-mua-4-mo-co-hoi-trai-nghiem-thuc-tien-cho-sinh-vien-86901.html"
+        }
+      ]
     },
     "part": {
-      "need": "Trong đội ba người, bạn làm phần nào?"
+      "text": "I was the Strategic Planner in a team of three, responsible for the strategy sections of our submission."
+    },
+    "outcome": {
+      "text": "Our team is among the Top 4 Finalist Teams. The final is expected on 3 January 2027."
     }
   },
   "images": []

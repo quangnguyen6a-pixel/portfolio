@@ -16,6 +16,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
+| Bài làm của từng cuộc thi | thả file vào `public/work/` |
 | CV | `public/docs/` |
 
 ## Việc hay làm
@@ -39,6 +40,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 **Thông tin đầu trang dự án:** sửa `facts`. **Con số của dự án:** sửa `numbers`, trong đó `chapter` là mục mà con số dẫn tới, `main` là kết quả chính.
 
 **Năng lực và dòng thời gian:** sửa `capabilities` và `timeline` trong `content/site.json`.
+
+**Bài làm của từng cuộc thi:** thả file vào `public/work/`. `<slug>.pdf` là bài đầy đủ, ví dụ `dragon-capital.pdf`. `<slug>-1.jpg`, `<slug>-2.jpg` là các slide muốn trưng bày. Mục "Our submission" tự hiện khi có file. Trước khi thả, xóa mã số sinh viên, số điện thoại và email của cả đội.
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 

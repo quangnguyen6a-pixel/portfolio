@@ -182,6 +182,15 @@ main > *, .glance-block { position: relative; }
 .shelf li:last-child { border-bottom: 0; padding-bottom: 0; }
 .shots img { border-radius: var(--round-inner); }
 
+/* The work a team handed in: slides in a row that is swiped or scrolled */
+.submission { margin: clamp(2rem, 4vw, 3.5rem) var(--outside) 0; padding: var(--inside); }
+.submission h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
+.submission p { margin-top: 0.5rem; }
+.slides { display: grid; grid-auto-flow: column; grid-auto-columns: min(100%, 34rem); gap: 1rem; margin: 1.5rem 0 0; padding-bottom: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--color-primary) transparent; }
+.slides li { scroll-snap-align: start; }
+.slides img { aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--round-inner); background: #fff; box-shadow: inset 0 0 0 1px var(--hairline); }
+.submission .button { margin-top: 1.5rem; }
+
 /* ---------- Skills, journey and contact ---------- */
 .row + .row { border-top-color: var(--hairline); }
 #skills, #experience { margin: 0 var(--outside) clamp(0.75rem, 1.6vw, 1.5rem); padding: clamp(1.75rem, 4vw, 3.75rem) var(--inside); border: 0; }

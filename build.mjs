@@ -244,7 +244,7 @@ const numbersBand = (project) => project.numbers.length ? `
 
 // Rounds of a competition in order, with who moved on after each one
 const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
-          <li><h3>${esc(step.name)}</h3><p class="when">${esc(step.when)}</p><p>${esc(step.text)}</p><p class="step-result">${esc(step.result)}</p></li>`).join("")}</ol>` : "";
+          <li><h3>${esc(step.name)}</h3>${step.when ? `<p class="when">${esc(step.when)}</p>` : ""}<p>${esc(step.text)}</p>${step.result ? `<p class="step-result">${esc(step.result)}</p>` : ""}</li>`).join("")}</ol>` : "";
 // Facts that come from someone else always name their source
 const sources = (list) => list ? `<p class="sources">${list.length > 1 ? "Sources" : "Source"}: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
 
@@ -256,6 +256,29 @@ const chapters = (project) => `
           c.need && draft ? `<p class="need" lang="vi"><strong>Chờ nội dung của bạn.</strong> ${esc(c.need)}</p>` : ""}</div>
       </details>`).join("")}
     </div>`;
+
+// The work a team handed in. Files in public/work appear by themselves:
+// <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
+const workFiles = readdirSync("public/work");
+const submission = ({ slug, client }) => {
+  const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
+  const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
+  const deck = workFiles.includes(`${slug}.pdf`);
+  if (!slides.length && !deck) return draft && categoryOf[slug].slug === "academic" ? `
+    <section class="submission glass">
+      <h2>Our submission</h2>
+      <p class="need" lang="vi"><strong>Chờ bài làm của bạn.</strong> ${slug}.pdf</p>
+    </section>` : "";
+  return `
+    <section class="submission glass">
+      <h2>Our submission</h2>
+      <p>The work our team handed in.</p>${slides.length ? `
+      <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
+        <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(client)} submission, slide ${i + 1} of ${slides.length}" loading="lazy"></a></li>`).join("")}
+      </ul>` : ""}${deck ? `
+      <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
+    </section>`;
+};
 
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,
@@ -285,7 +308,7 @@ const casePage = (project, next) => page({
     </div>
     <dl class="facts glass">${Object.entries({ ...project.facts, ...(project.status && { Status: project.status }) }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>${numbersBand(project)}${chapters(project)}${articles(project.articles)}${figures(project.images)}
+    </dl>${numbersBand(project)}${chapters(project)}${submission(project)}${articles(project.articles)}${figures(project.images)}
 ${next ? `
     <h2 class="wall-title">Explore next</h2>
     <div class="wall is-single">${block(next, "../", "h3")}
