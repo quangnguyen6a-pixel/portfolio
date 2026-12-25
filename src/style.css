@@ -191,7 +191,7 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .jump { display: grid; margin-top: 1.75rem; border-top: 2px solid var(--ink); }
 .jump a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-weight: 500; text-decoration: none; }
 .jump a:hover { text-decoration: underline; }
-.jump span { white-space: nowrap; color: var(--soft-ink); font-weight: 400; }
+.jump span { flex: none; white-space: nowrap; color: var(--soft-ink); font-weight: 400; }
 .group { padding-top: clamp(3rem, 7vw, 6rem); }
 .group-head { padding: 0 var(--gutter); }
 .group-head h3 { font-size: clamp(1.75rem, 3.7vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
