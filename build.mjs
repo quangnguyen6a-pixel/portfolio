@@ -43,6 +43,7 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
     <a class="site-name" href="${root}index.html">${qMark()}<span>${esc(site.name)}</span></a>
     <nav aria-label="Main">
       <a href="${root}index.html#work">Work</a>
+      <a href="${root}index.html#story">Story</a>
       <a href="${root}index.html#experience">Experience</a>
       <a href="${root}index.html#contact">Contact</a>
     </nav>
@@ -50,7 +51,8 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
   <main id="main">${body}</main>
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
   <script src="${root}field.js"></script>
-  <script src="${root}motion.js"></script>${script}
+  <script src="${root}motion.js"></script>
+  <script src="${root}crowd.js"></script>${script}
 </body>
 </html>
 `;
@@ -82,6 +84,32 @@ const figures = (images = []) => images.length ? `
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
+// A chart where one small Q is one person. Drawn by src/crowd.js
+const crowdData = ({ total, marked, winner }) =>
+  `data-total="${Number(total)}"${marked ? ` data-marked="${Number(marked)}"` : ""}${winner ? " data-winner" : ""}`;
+
+const crowdFigure = ({ crowd, color }) => crowd ? `
+    <figure class="crowd ${esc(color)}" ${crowdData(crowd)}>
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>${esc(crowd.caption)}</figcaption>
+    </figure>` : "";
+
+const story = ({ heading, text, steps }) => `
+    <section class="story" id="story">
+      <div class="story-head"><h2>${esc(heading)}</h2><p>${esc(text)}</p></div>
+      <div class="story-body">
+        <div class="story-stage ${esc(steps[0].color)}"><canvas aria-hidden="true"></canvas></div>
+        <ol class="story-steps">${steps.map((step) => `
+          <li class="story-step" data-color="${esc(step.color)}" ${crowdData(step)}>
+            <p class="when">${esc(step.when)}</p>
+            <h3><span class="figure">${esc(step.figure)}</span> ${esc(step.label)}</h3>
+            <p>${esc(step.text)}</p>${step.project ? `
+            <p class="see"><a href="work/${esc(step.project)}.html">See the project</a></p>` : ""}
+          </li>`).join("")}
+        </ol>
+      </div>
+    </section>`;
+
 /* ---------- Pages ---------- */
 
 const { hero } = site;
@@ -108,6 +136,8 @@ const home = page({
       <div class="wall">${projects.map((project) => block(project, "")).join("")}
       </div>
     </section>
+
+${story(site.story)}
 
     <section class="row" id="skills">
       <h2>What I can help with</h2>
@@ -149,7 +179,7 @@ const casePage = (project, next) => page({
     </div>
     <dl class="facts">${Object.entries({ ...project.facts, Type: project.type }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>
+    </dl>${crowdFigure(project)}
     <div class="case">${project.sections.map(section).join("")}
     </div>${figures(project.images)}
     <h2 class="wall-title">Next question</h2>

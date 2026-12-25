@@ -182,6 +182,31 @@ strong { font-weight: 500; }
 .contact li + li { margin-top: 0.5rem; }
 .contact a { overflow-wrap: anywhere; }
 
+/* ---------- Story: the crowd stays in view while the steps scroll ---------- */
+.story-head { padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
+.story-head h2 {
+  max-width: 20ch;
+  font-size: clamp(2.125rem, 5.6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.story-head p { max-width: 46ch; margin-top: 1.25rem; }
+.story-stage { position: sticky; top: 0; z-index: 2; height: 46vh; height: 46svh; padding: 1.25rem var(--gutter); transition: background-color 0.5s; }
+.story-stage canvas, .crowd canvas { display: block; width: 100%; height: 100%; }
+.story-steps { margin: 0; padding: 0 var(--gutter); list-style: none; }
+.story-step { display: flex; flex-direction: column; justify-content: center; min-height: 54vh; min-height: 54svh; padding: 2rem 0; }
+.story-step h3 { margin: 0.25rem 0 0.75rem; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
+.story-step .figure { display: block; font-size: clamp(3.5rem, 9vw, 8rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.story-step p { max-width: 44ch; }
+.story-step .see { margin-top: 0.75rem; }
+
+/* ---------- The same chart on a project page ---------- */
+.crowd { padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter); }
+.crowd canvas { height: clamp(15rem, 34vw, 27rem); }
+.crowd figcaption { max-width: 60ch; margin-top: 1.25rem; font-weight: 500; }
+
 /* ---------- Project page ---------- */
 .case-hero { display: grid; gap: 2rem 3rem; align-items: center; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
 .case-hero .art { width: 9.5rem; }
@@ -219,6 +244,10 @@ strong { font-weight: 500; }
   .block:nth-child(even) { padding-right: 3rem; }
   .block:nth-child(odd):not(:first-child) { padding-left: 3rem; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .story-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-stage { height: 100vh; padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .story-steps { padding-left: clamp(2.5rem, 5vw, 5rem); }
+  .story-step { min-height: 88vh; }
   #skills .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -229,5 +258,5 @@ strong { font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .block-foot .q-mark { transition: none; }
+  .block-foot .q-mark, .story-stage { transition: none; }
 }

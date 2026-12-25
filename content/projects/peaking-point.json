@@ -30,5 +30,9 @@
       "text": "The season drew 1,022 registrations and more than 1 million social media impressions."
     }
   ],
+  "crowd": {
+    "total": 1022,
+    "caption": "1,022 registrations for Season 5. One small Q is one registration."
+  },
   "images": []
 }

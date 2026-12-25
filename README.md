@@ -8,6 +8,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Một dự án | `content/projects/<tên>.json` |
 | Màu, font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
+| Câu chuyện bằng số liệu ở trang chủ | `story` trong `content/site.json` |
+| Biểu đồ đám đông ở trang dự án | `crowd` trong file dự án |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
 | Hình ảnh | `public/img/` |
@@ -22,6 +24,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 ```json
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
+
+**Biểu đồ đám đông:** `total` là tổng số người, `marked` là số người tô hồng, `winner` là `true` nếu muốn làm nổi một người. Chỉ dùng số bạn có nguồn chứng minh.
 
 **Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, bỏ trống thì hiện chữ Q. Màu có sẵn: `mai`, `tile`, `thanhlong`, `shutter`, `brick`.
 

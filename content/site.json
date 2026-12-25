@@ -10,6 +10,51 @@
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
     "intro": "I study Digital Marketing at RMIT University Vietnam and have interned at Savills and Vietsol. I have also pitched student work to Dragon Capital, University Medical Centre HCMC and CANIFA."
   },
+  "story": {
+    "heading": "From entering contests to building one",
+    "text": "Four moments, drawn to the same scale. One small Q is one person.",
+    "steps": [
+      {
+        "when": "Jul to Sep 2024",
+        "figure": "500+",
+        "label": "students in the UMC contest",
+        "text": "My team was one of ten finalists, shown in pink, and finished as first runner up.",
+        "total": 500,
+        "marked": 10,
+        "color": "shutter",
+        "project": "umc"
+      },
+      {
+        "when": "Mar to Oct 2024",
+        "figure": "400",
+        "label": "guests at the Peaking Point finale",
+        "text": "From the other side of the stage, as Assistant, I coordinated the visual, lighting and sound team.",
+        "total": 400,
+        "color": "tile",
+        "project": ""
+      },
+      {
+        "when": "Nov 2024 to Jan 2025",
+        "figure": "500+",
+        "label": "students in the Dragon Capital contest",
+        "text": "Ten finalists again. This time we received the grand prize.",
+        "total": 500,
+        "marked": 10,
+        "winner": true,
+        "color": "mai",
+        "project": "dragon-capital"
+      },
+      {
+        "when": "Nov 2024 to Oct 2025",
+        "figure": "1,022",
+        "label": "registrations for Peaking Point 2025",
+        "text": "As Head of Specialised Department, I helped shape the theme, the briefs and how entries were judged.",
+        "total": 1022,
+        "color": "thanhlong",
+        "project": "peaking-point"
+      }
+    ]
+  },
   "skills": [
     {
       "name": "Content and SEO",
