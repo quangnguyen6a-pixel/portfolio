@@ -1,11 +1,11 @@
 {
   "slug": "peaking-point",
-  "order": 3,
+  "order": 9,
   "color": "thanhlong",
   "art": "brief",
-  "type": "Academic competition, as an organiser",
+  "type": "Leadership, Nov 2024 to Oct 2025",
   "client": "Peaking Point 2025",
-  "question": "What does it take to write the brief instead of answering it?",
+  "question": "What does it take to design the brief instead of answering it?",
   "answer": "1,022 registrations for Season 5",
   "facts": {
     "Role": "Head of Specialised Department",
@@ -34,5 +34,7 @@
     "total": 1022,
     "caption": "1,022 registrations for Season 5. One small Q is one registration."
   },
-  "images": []
+  "images": [],
+  "figure": "15",
+  "label": "people in the department I led, inside a team of about 80"
 }

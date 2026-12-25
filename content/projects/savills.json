@@ -1,15 +1,15 @@
 {
   "slug": "savills",
-  "order": 2,
+  "order": 1,
   "color": "tile",
   "art": "search",
-  "type": "Working experience, internship",
+  "type": "Internship, Jun to Sep 2026",
   "client": "Savills Vietnam",
-  "question": "How do you make property advice worth finding?",
+  "question": "How do you turn search demand into discoverable property content?",
   "answer": "About 30 content pieces a month",
   "facts": {
     "Role": "Marketing and Communications Intern",
-    "When": "2026",
+    "When": "Jun to Sep 2026",
     "Output": "About 30 pieces a month",
     "Tools used": "Semrush, Google Search Console, Google Analytics 4"
   },
@@ -77,5 +77,7 @@
         }
       }
     ]
-  }
+  },
+  "figure": "~30",
+  "label": "content pieces a month, in Vietnamese and English"
 }

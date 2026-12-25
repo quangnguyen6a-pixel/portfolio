@@ -41,4 +41,32 @@ export const art = {
     <circle class="ink dot d4" cx="130" cy="44" r="5"/>
     <circle class="accent land" cx="132" cy="132" r="58"/>
     <path class="paper shirt" d="M112 98 92 110 102 132 112 127V166H152V127L162 132 172 110 152 98Q132 114 112 98Z"/>`),
+
+  // redBus: a bus on the road between two stops
+  route: draw("route", `
+    <path class="line" pathLength="1" d="M14 168H186"/>
+    <circle class="ink" cx="14" cy="168" r="9"/><circle class="accent" cx="186" cy="168" r="12"/>
+    <path class="paper" d="M26 44H152L174 88V140H26Z"/>
+    <path class="line" pathLength="1" d="M26 92H174M68 44V92M110 44V92"/>
+    <circle class="accent" cx="62" cy="142" r="17"/><circle class="accent" cx="138" cy="142" r="17"/>`),
+
+  // Pathfindr: an answer from AI, and the person who checks it
+  ask: draw("ask", `
+    <path class="paper" d="M10 16H172V122H74L42 154V122H10Z"/>
+    <path class="line" pathLength="1" d="M34 48H146M34 76H112"/>
+    <circle class="accent" cx="146" cy="138" r="46"/>
+    <path class="line white" pathLength="1" d="M124 138 141 155 169 122"/>`),
+
+  // HSBC case: one cloud, three local markets
+  cloud: draw("cloud", `
+    <path class="line" pathLength="1" d="M56 100V160M100 100V160M144 100V160"/>
+    <path class="paper" d="M50 112A38 38 0 0 1 46 38A50 50 0 0 1 134 30A42 42 0 0 1 152 112Z"/>
+    <circle class="accent" cx="42" cy="168" r="20"/><circle class="ink" cx="100" cy="168" r="20"/><circle class="accent" cx="158" cy="168" r="20"/>`),
+
+  // Heading for the Future: one meal, many slices of the same journey
+  slice: draw("slice", `
+    <circle class="paper" cx="94" cy="106" r="84"/>
+    <path class="line" pathLength="1" d="M94 106V190M94 106H10M94 106 35 47M94 106 35 165M94 106 153 165"/>
+    <path class="accent" d="M112 88V4A84 84 0 0 1 196 88Z"/>
+    <circle class="ink" cx="66" cy="152" r="7"/><circle class="ink" cx="42" cy="86" r="7"/><circle class="ink" cx="122" cy="152" r="7"/>`),
 };

@@ -1,9 +1,9 @@
 {
   "slug": "dragon-capital",
-  "order": 1,
+  "order": 3,
   "color": "mai",
   "art": "eye",
-  "type": "Academic competition, pitched to the client",
+  "type": "Course project, pitched to the client",
   "client": "Dragon Capital",
   "question": "How do you get mothers to see investing differently?",
   "answer": "Grand prize, digital video and content strategy",
@@ -36,5 +36,7 @@
     "winner": true,
     "caption": "One small Q is one of more than 500 participants. The ten pink Qs mark the ten finalist teams, and the largest is the grand prize."
   },
-  "images": []
+  "images": [],
+  "figure": "Grand prize",
+  "label": "best digital video creation and content strategy"
 }

@@ -1,11 +1,11 @@
 {
   "slug": "canifa",
-  "order": 5,
+  "order": 6,
   "color": "brick",
   "art": "travel",
-  "type": "Academic project, pitched to the client",
+  "type": "Course project, pitched to the client",
   "client": "CANIFA",
-  "question": "Where should a Vietnamese family brand go next?",
+  "question": "Where should a Vietnamese fashion brand expand next?",
   "answer": "Malaysia, top 12 finalist",
   "facts": {
     "Role": "Research and strategy, RMIT Global Business course",
@@ -33,5 +33,7 @@
       "text": "The proposal was shortlisted as a top 12 finalist in the client pitching session."
     }
   ],
-  "images": []
+  "images": [],
+  "figure": "Top 12",
+  "label": "finalist, with Malaysia as our recommended market"
 }

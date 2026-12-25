@@ -3,9 +3,9 @@
   "order": 4,
   "color": "shutter",
   "art": "pulse",
-  "type": "Academic competition, pitched to the client",
+  "type": "Course project, pitched to the client",
   "client": "University Medical Centre HCMC",
-  "question": "How does a hospital mark 30 years and keep patients in treatment?",
+  "question": "How can communication encourage patients to continue their treatment?",
   "answer": "First runner up, IMC plan",
   "facts": {
     "Role": "Client pitch team, RMIT IMC course",
@@ -34,5 +34,7 @@
     "marked": 10,
     "caption": "One small Q is one of more than 500 participants. The ten pink Qs mark the ten finalist teams, and ours finished as first runner up."
   },
-  "images": []
+  "images": [],
+  "figure": "First runner up",
+  "label": "best IMC plan and creative strategy"
 }

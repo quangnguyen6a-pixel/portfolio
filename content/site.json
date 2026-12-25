@@ -8,92 +8,41 @@
     "vietnamese": "Sinh viên marketing ở Sài Gòn, làm chiến dịch, nội dung và nghiên cứu.",
     "hello": "Chào!",
     "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
-    "intro": "I study Digital Marketing at RMIT University Vietnam and have interned at Savills. I have also pitched student work to Dragon Capital, University Medical Centre HCMC and CANIFA."
+    "intro": "I study Digital Marketing at RMIT University Vietnam. I am a Performance Marketing Intern at redBus Vietnam, after an internship at Savills Vietnam. I also enter marketing competitions, and I have helped run one."
   },
   "work": {
     "heading": "My work",
-    "text": "Three kinds of work. In the small charts, one Q is one of whatever is being counted.",
+    "text": "",
     "groups": [
       {
-        "id": "working-experience",
-        "name": "Working experience",
-        "text": "Content and SEO inside a marketing team.",
+        "id": "professional-experience",
+        "name": "Professional experience",
+        "text": "Search and content inside two marketing teams.",
         "projects": [
-          "savills"
-        ],
-        "numbers": [
-          {
-            "figure": "~30",
-            "label": "content pieces a month at Savills",
-            "total": 30
-          },
-          {
-            "figure": "2",
-            "label": "languages, Vietnamese and English",
-            "total": 2
-          }
+          "savills",
+          "redbus"
         ]
       },
       {
-        "id": "academic-project",
-        "name": "Academic project",
-        "text": "Research and strategy for a real brand, as part of a course.",
-        "projects": [
-          "canifa"
-        ],
-        "numbers": [
-          {
-            "figure": "Top 12",
-            "label": "finalist in the CANIFA client pitch",
-            "total": 12
-          },
-          {
-            "figure": "2",
-            "label": "frameworks used to compare markets, PESTLE and CAGE",
-            "total": 2
-          },
-          {
-            "figure": "?",
-            "label": "markets compared before choosing Malaysia",
-            "pending": true
-          }
-        ]
-      },
-      {
-        "id": "academic-competition",
-        "name": "Academic competition",
-        "text": "Two that I entered, and one that I helped build.",
+        "id": "academic-marketing-competitions",
+        "name": "Academic marketing competitions",
+        "text": "Six briefs, from course projects pitched to clients to competitions outside class.",
         "projects": [
           "dragon-capital",
           "umc",
-          "peaking-point"
-        ],
-        "numbers": [
-          {
-            "side": "As a contestant",
-            "figure": "2",
-            "label": "client finals, each from a field of more than 500 participants",
-            "total": 2
-          },
-          {
-            "side": "As a contestant",
-            "figure": "2",
-            "label": "awards, one grand prize and one first runner up",
-            "total": 2
-          },
-          {
-            "side": "As an organiser",
-            "figure": "15",
-            "label": "people in the department I led, inside a team of about 80",
-            "total": 80,
-            "marked": 15
-          },
-          {
-            "side": "As an organiser",
-            "figure": "4",
-            "label": "rounds my department built, from brief to rubric",
-            "total": 4
-          }
+          "pathfindr",
+          "canifa",
+          "hsbc",
+          "heading-for-the-future"
+        ]
+      },
+      {
+        "id": "leadership",
+        "name": "Leadership and extracurricular experience",
+        "text": "The other side of a competition: building one.",
+        "projects": [
+          "peaking-point",
+          "sife"
         ]
       }
     ]
@@ -177,9 +126,15 @@
   ],
   "experience": [
     {
+      "role": "Performance Marketing Intern",
+      "place": "redBus Vietnam",
+      "when": "Nov 2026 to present",
+      "text": "Search content for intercity route pages, in Vietnamese and English."
+    },
+    {
       "role": "Marketing and Communications Intern",
       "place": "Savills Vietnam",
-      "when": "2026",
+      "when": "Jun to Sep 2026",
       "text": "SEO, content production and real estate marketing."
     },
     {
@@ -199,5 +154,50 @@
     "email": "quangnguyen6a@gmail.com",
     "linkedin": "",
     "cv": ""
+  },
+  "numbers": {
+    "heading": "My work, by the numbers",
+    "text": "In the small charts, one Q is one of whatever is being counted.",
+    "items": [
+      {
+        "figure": "~30",
+        "label": "content pieces a month",
+        "project": "savills",
+        "total": 30
+      },
+      {
+        "figure": "2",
+        "label": "award winning client pitches",
+        "project": [
+          "dragon-capital",
+          "umc"
+        ],
+        "total": 2
+      },
+      {
+        "figure": "Top 5",
+        "label": "finalist among more than 450 entries",
+        "project": "pathfindr",
+        "total": 5
+      },
+      {
+        "figure": "Top 4",
+        "label": "finalist teams, final still to come",
+        "project": "heading-for-the-future",
+        "total": 4
+      },
+      {
+        "figure": "15",
+        "label": "people led, inside a team of about 80",
+        "project": "peaking-point",
+        "total": 80,
+        "marked": 15
+      },
+      {
+        "figure": "1,022",
+        "label": "registrations, earned by the whole organising team",
+        "project": "peaking-point"
+      }
+    ]
   }
 }

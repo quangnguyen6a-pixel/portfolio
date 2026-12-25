@@ -158,8 +158,10 @@ strong { font-weight: 500; }
   text-wrap: balance;
 }
 .block:first-child .question { font-size: clamp(2.125rem, 5.6vw, 5.25rem); }
-.block:hover .question { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+a.block:hover .question { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .block-foot { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: auto; }
+.block-type { opacity: 0.8; }
+.block-foot .figure { font-weight: 700; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -0.03em; }
 .block-foot .art { flex: none; width: clamp(7rem, 13vw, 11.5rem); }
 .block-foot .q-mark { flex: none; width: 2.5rem; margin: 0 0.5rem 0.5rem 0; transition: rotate 0.25s; }
 .block:hover .q-mark, .block:focus-visible .q-mark { rotate: -45deg; }
@@ -182,26 +184,26 @@ strong { font-weight: 500; }
 .contact li + li { margin-top: 0.5rem; }
 .contact a { overflow-wrap: anywhere; }
 
-/* ---------- My work: three groups, each with its own numbers and projects ---------- */
+/* ---------- My work: the numbers first, then three groups of projects ---------- */
 .work-head { padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 0; }
 .work-head h2 { font-size: clamp(2.125rem, 5.6vw, 5.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
 .work-head p { max-width: 56ch; margin-top: 0.75rem; }
 .jump { display: grid; margin-top: 1.75rem; border-top: 2px solid var(--ink); }
 .jump a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-weight: 500; text-decoration: none; }
 .jump a:hover { text-decoration: underline; }
-.jump span { color: var(--soft-ink); font-weight: 400; }
+.jump span { white-space: nowrap; color: var(--soft-ink); font-weight: 400; }
 .group { padding-top: clamp(3rem, 7vw, 6rem); }
 .group-head { padding: 0 var(--gutter); }
 .group-head h3 { font-size: clamp(1.75rem, 3.7vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
-.group-head p { margin-top: 0.5rem; }
+.group-head p { margin: 0.5rem 0 1.75rem; }
 .numbers { display: grid; gap: 2rem 2.5rem; padding: 2rem var(--gutter) 2.5rem; }
 .numbers li { display: flex; flex-direction: column; }
-.numbers .side { margin-bottom: 0.5rem; color: var(--soft-ink); }
 .numbers .figure { font-size: clamp(2.75rem, 5vw, 4.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
-.numbers .label { max-width: 28ch; margin: 0.35rem 0 1rem; }
-.count { width: 100%; max-width: 17rem; margin-top: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.9; }
+.numbers .label { max-width: 28ch; margin-top: 0.35rem; }
+.numbers .source { margin-bottom: 1rem; color: var(--soft-ink); }
+.numbers .source a { color: var(--ink); }
+.count { width: 100%; max-width: 17rem; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.9; }
 .count .is-marked { stroke: var(--q); stroke-width: 2.8; }
-.is-pending { padding: 1rem; border: 2px dashed var(--ink); }
 
 /* ---------- Article shelf: each article shown by what it is made of ---------- */
 .shelf { padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
@@ -263,6 +265,9 @@ strong { font-weight: 500; }
 .shots { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
 .shots figcaption { margin-top: 0.5rem; color: var(--soft-ink); font-size: 1rem; }
 
+.group .question, .group .block:first-child .question { font-size: clamp(1.875rem, 3.3vw, 3.25rem); }
+.group .is-small .question { max-width: none; font-size: clamp(1.375rem, 2.2vw, 2rem); }
+
 @media (min-width: 52rem) {
   .hero {
     --r: clamp(5rem, 9.5vw, 9.5rem);
@@ -275,6 +280,15 @@ strong { font-weight: 500; }
   .block:first-child { position: relative; grid-column: 1 / -1; min-height: clamp(20rem, 32vw, 30rem); }
   .block:first-child .question { max-width: 14ch; }
   .block:first-child .art { position: absolute; top: 50%; right: var(--gutter); width: clamp(13rem, 24vw, 23rem); translate: 0 -50%; }
+  .group .block { min-height: clamp(26rem, 44vw, 42rem); }
+  .group .block:first-child { grid-column: auto; }
+  .group .block:first-child .question { max-width: 19ch; }
+  .group .block:first-child .art { position: static; width: clamp(9rem, 17vw, 16rem); translate: none; }
+  .group .block-foot .art { width: clamp(9rem, 17vw, 16rem); }
+  .group .block:nth-child(odd):nth-child(n) { padding-left: var(--gutter); padding-right: 3rem; }
+  .group .block:nth-child(even) { padding-left: 3rem; padding-right: var(--gutter); }
+  .group .block:has(+ .is-small) { grid-column: 1 / -1; min-height: clamp(20rem, 32vw, 30rem); }
+  .group .block.is-small { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; min-height: 0; padding-inline: var(--gutter); }
   .case-hero { grid-template-columns: minmax(0, 1fr) auto; }
   .case-hero .art { width: clamp(12rem, 22vw, 21rem); }
   .contact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
@@ -283,7 +297,7 @@ strong { font-weight: 500; }
   .block:nth-child(odd):not(:first-child) { padding-left: 3rem; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .jump { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; }
-  .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 3rem; }
   .shelf li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; grid-template-rows: auto 1fr; }
   .shelf dl { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
   .story-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

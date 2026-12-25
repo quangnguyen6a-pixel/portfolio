@@ -57,12 +57,18 @@ const page = ({ title, description, root, body, script = "" }) => `<!DOCTYPE htm
 </html>
 `;
 
-const block = (project, root, level = "h3") => `
-      <a class="block ${esc(project.color)}" href="${root}work/${esc(project.slug)}.html">
-        <span class="block-client">${esc(project.client)}</span>
-        <${level} class="question">${esc(project.question)}</${level}>
-        <span class="block-foot"><span><strong>${esc(project.answer)}</strong><br>${esc(project.type)}</span>${art[project.art] ?? qMark()}</span>
-      </a>`;
+// A project with no sections yet is shown as a card without a link or a page of its own
+const isReady = (project) => project.sections.length > 0;
+const block = (project, root, level = "h3") => {
+  const tag = isReady(project) ? "a" : "div";
+  const small = project.size === "small";
+  return `
+      <${tag} class="block ${esc(project.color)}${small ? " is-small" : ""}"${isReady(project) ? ` href="${root}work/${esc(project.slug)}.html"` : ""}>
+        <span class="block-client">${esc(project.client)}<br><span class="block-type">${esc(project.type)}</span></span>
+        <${level} class="question">${esc(project.question)}</${level}>${small ? "" : `
+        <span class="block-foot"><span><strong class="figure">${esc(project.figure)}</strong><br>${esc(project.label)}</span>${art[project.art] ?? qMark()}</span>`}
+      </${tag}>`;
+};
 
 const contactLinks = ({ email, linkedin, cv }) =>
   [
@@ -121,15 +127,17 @@ const countQs = ({ total, marked = 0 }) => {
   return `<svg class="count" viewBox="0 0 ${columns * step} ${rows * step}" aria-hidden="true">${Array.from({ length: total }, (_, i) => mark(i)).join("")}</svg>`;
 };
 
-const number = (item) => `
-          <li${item.pending ? ' class="is-pending"' : ""}>${item.side ? `<span class="side">${esc(item.side)}</span>` : ""}
-            <span class="figure">${esc(item.figure)}</span><span class="label">${esc(item.label)}</span>${item.total ? countQs(item) : ""}</li>`;
+const clientLink = (slug) => isReady(bySlug[slug])
+  ? `<a href="work/${esc(slug)}.html">${esc(bySlug[slug].client)}</a>`
+  : esc(bySlug[slug].client.split(",")[0]);
 
-const workGroup = ({ id, name, text, numbers, projects: slugs }) => `
+const number = (item) => `
+          <li><span class="figure">${esc(item.figure)}</span><span class="label">${esc(item.label)}</span>
+            <span class="source">${[item.project].flat().map(clientLink).join(" and ")}</span>${item.total ? countQs(item) : ""}</li>`;
+
+const workGroup = ({ id, name, text, projects: slugs }) => `
       <section class="group" id="${esc(id)}">
         <div class="group-head"><h3>${esc(name)}</h3><p>${esc(text)}</p></div>
-        <ul class="numbers">${numbers.map(number).join("")}
-        </ul>
         <div class="wall">${slugs.map((slug) => block(bySlug[slug], "", "h4")).join("")}
         </div>
       </section>`;
@@ -170,10 +178,15 @@ const home = page({
     </div>
     </div>
 
-<section id="work">
+    <section class="overview" id="numbers">
+      <div class="work-head"><h2>${esc(site.numbers.heading)}</h2><p>${esc(site.numbers.text)}</p></div>
+      <ul class="numbers">${site.numbers.items.map(number).join("")}
+      </ul>
+    </section>
+
+    <section id="work">
       <div class="work-head">
         <h2>${esc(site.work.heading)}</h2>
-        <p>${esc(site.work.text)}</p>
         <ul class="jump">${site.work.groups.map(({ id, name, projects: slugs }) =>
           `<li><a href="#${esc(id)}">${esc(name)} <span>${slugs.length} ${slugs.length === 1 ? "project" : "projects"}</span></a></li>`).join("")}</ul>
       </div>${site.work.groups.map(workGroup).join("")}
@@ -237,6 +250,7 @@ mkdirSync("dist/work", { recursive: true });
 cpSync("public", "dist", { recursive: true });
 cpSync("src", "dist", { recursive: true });
 writeFileSync("dist/index.html", home);
-projects.forEach((project, i) =>
-  writeFileSync(`dist/work/${project.slug}.html`, casePage(project, projects[(i + 1) % projects.length])));
-console.log(`Built ${projects.length + 1} pages in dist/`);
+const ready = projects.filter(isReady);
+ready.forEach((project, i) =>
+  writeFileSync(`dist/work/${project.slug}.html`, casePage(project, ready[(i + 1) % ready.length])));
+console.log(`Built ${ready.length + 1} pages in dist/`);
