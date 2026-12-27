@@ -1,4 +1,4 @@
-// Lists where one entry is open at a time: the results on the home page and the chapters of a project.
+// The chapters of a project: a list where one entry is open at a time.
 // On a wide screen the open entry stands beside the list. Without JavaScript they are simple fold out lists.
 document.documentElement.classList.add("js");
 const wide = matchMedia("(min-width: 52rem)");
@@ -23,12 +23,6 @@ document.addEventListener("toggle", (event) => {
   const pick = event.target.closest?.(".pick");
   if (!pick) return;
   fitPick(pick);
-  // Play the illustration of the entry that was just opened
-  const picture = event.target.open && event.target.querySelector(".art");
-  if (picture) {
-    picture.classList.remove("play");
-    requestAnimationFrame(() => requestAnimationFrame(() => picture.classList.add("play")));
-  }
 }, true);
 
 document.addEventListener("click", (event) => {

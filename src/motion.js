@@ -2,17 +2,26 @@
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 if (!calm.matches) document.documentElement.classList.add("motion");
 
+// Figures are visible from the start. This only plays once over them: first the number, then its label, then the context.
+// Nothing is left behind when it ends, so a figure can never stay hidden, whatever happens to this script
+function reveal(item) {
+  const parts = [".figure", ".label", ".dots, .context", ".from"].map((name) => item.querySelectorAll(name));
+  parts.forEach((group, i) => group.forEach((part) => part.animate(
+    [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+    { duration: 320, delay: i * 80, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" })));
+}
+
 function startMotion() {
   if (calm.matches) return;
   const watcher = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
-      target.classList.add("play");
-      if (target.matches(".surface, .share")) target.querySelectorAll(".ask .figure").forEach((number) => countUp(number)); // see play.js
       watcher.unobserve(target);
+      if (target.matches(".art, .contact")) target.classList.add("play");
+      else reveal(target);
     }
-  }, { threshold: 0.3 });
-  document.querySelectorAll(".art, .contact, .surface, .share").forEach((item) => watcher.observe(item));
+  });
+  document.querySelectorAll(".art, .contact, .stat, .awards li, .band li").forEach((item) => watcher.observe(item));
 
   // Pointing at a project plays its illustration again, once the last run is over
   document.querySelectorAll(".block").forEach((block) => {
@@ -31,9 +40,9 @@ function startMotion() {
   });
 }
 
-// The pointer colours the part of a number it is over, and a press fills it from that spot
-for (const type of ["pointermove", "pointerdown"]) document.addEventListener(type, (event) => {
-  const figure = event.target.closest?.(".ask summary")?.querySelector(".figure");
+// The pointer colours the part of a number it is over, like the Q on the headline
+document.addEventListener("pointermove", (event) => {
+  const figure = event.target.closest?.(".stat, .awards li, .band li")?.querySelector(".figure");
   if (!figure) return;
   const box = figure.getBoundingClientRect();
   figure.style.setProperty("--px", `${event.clientX - box.left}px`);

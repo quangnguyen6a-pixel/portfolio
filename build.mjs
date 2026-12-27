@@ -10,6 +10,8 @@ const esc = (value) =>
 // DRAFT=1 also shows the chapters that still need content, with the question to answer
 const draft = process.env.DRAFT === "1";
 const site = read("content/site.json");
+// Height of each logo in pixels, chosen so that all of them carry the same visual weight
+const logoHeight = read("content/logos.json");
 const projects = readdirSync("content/projects")
   .filter((file) => file.endsWith(".json"))
   .map((file) => read(`content/projects/${file}`))
@@ -63,14 +65,11 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
 `;
 
 // Logos live in public/img/logos. A file with the right name appears by itself, and a missing one is left out.
-// A DRAFT=1 build shows an empty tile with the file name it is waiting for
+const logoFile = (file) => ["svg", "png", "webp", "jpg"].map((type) => `${file}.${type}`).find((path) => existsSync(`public/img/logos/${path}`));
+const logoImage = (file, alt, root = "") => `<span class="logo" style="--h:${logoHeight[file] ?? 40}"><img src="${root}img/logos/${logoFile(file)}" alt="${esc(alt)}"></span>`;
 const logos = (list = [], root = "") => {
-  const tiles = list.map(({ file, name }) => {
-    const found = ["svg", "png", "webp", "jpg"].map((type) => `${file}.${type}`).find((path) => existsSync(`public/img/logos/${path}`));
-    if (found) return `<span class="logo"><img src="${root}img/logos/${found}" alt="${esc(name)}"></span>`;
-    return draft ? `<span class="logo is-empty" lang="vi"><strong>Logo ${esc(name)}</strong> ${file}.svg</span>` : "";
-  }).join("");
-  return tiles && `<span class="logos">${tiles}</span>`;
+  const found = list.filter(({ file }) => logoFile(file));
+  return found.length ? `<span class="logos">${found.map(({ file, name }) => logoImage(file, name, root)).join("")}</span>` : "";
 };
 
 // Chapters follow one order for every project. A project can set its own with "plan", and name its own chapters.
@@ -112,53 +111,50 @@ const figures = (images = []) => images.length ? `
     </div>` : "";
 
 const seeMore = ({ slug, link }, root = "") => `<a class="more ${slug}" data-wipe href="${root}${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
-// A number that can be asked about: pressing it shows the question and the evidence behind it.
-// It is a native details element, so it works with a keyboard and without JavaScript
-const ask = ({ figure, label, question, answer, project }, group, kind = "") => `<details class="ask ${kind}" name="${group}">
-            <summary><span class="figure">${esc(figure)}</span> <span class="label">${label}</span><span class="ask-mark" aria-hidden="true"></span></summary>
-            <div class="answer"><p class="asked">${esc(question)}</p>${answer ? `<p>${esc(answer)}</p>` : ""}${
-              project && isReady(bySlug[project]) ? `<p>${projectLink(project, "Explore case study")}</p>` : ""}</div>
-          </details>`;
-const askPlain = (item, group, kind) => ask({ ...item, label: esc(item.label) }, group, kind);
+// A figure always stands with its label, its context and the project it comes from. Nothing has to be pressed to read it
+const stat = ({ figure, label, context, project, share }, kind = "") => `<div class="stat ${kind}">
+            <p class="figure">${esc(figure)}</p>
+            <p class="label">${esc(label)}</p>${share ? dots(share) : ""}
+            <p class="context">${esc(context)}</p>${project ? `
+            <p class="from">${projectLink(project, esc(bySlug[project].client))}</p>` : ""}
+          </div>`;
+// One dot for each member of the team
+const dots = ({ part, whole, label }) => {
+  const columns = 20;
+  const rows = Math.ceil(whole / columns);
+  return `<svg class="dots" viewBox="0 0 ${columns * 10} ${rows * 10}" role="img" aria-label="${esc(label)}">${Array.from({ length: whole }, (_, i) =>
+    `<circle${i < part ? ' class="is-part"' : ""} cx="${(i % columns) * 10 + 5}" cy="${Math.floor(i / columns) * 10 + 5}" r="3.6"/>`).join("")}</svg><p class="dots-label">${esc(label)}</p>`;
+};
 
 // Each category has a composition of its own, because each has a different story to tell
 const compositions = {
   professional: (c) => `
         <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface glass">${askPlain(c.lead, c.slug, "lead")}
+        <div class="surface glass">${stat(c.lead, "lead")}
           <ul class="roles">${c.roles.map((r) => `
             <li>${logos(bySlug[r.project].logos)}<h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
           </ul></div>`,
   academic: (c) => `
         <div class="surface glass"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
-          <div class="pick results">${c.projects.map((slug, i) => {
+          <ul class="awards">${c.projects.map((slug) => {
             const project = bySlug[slug];
-            const main = project.numbers.find((n) => n.main);
             return `
-            <details name="results"${i ? "" : " open"}>
-              <summary><span class="figure">${esc(main.figure)}</span> <span class="label">${esc(project.client)}</span></summary>
-              <div class="pane">
-                <div class="pane-head"><p>${result(main)} <span class="label">${esc(main.label)}</span>${status(project)}</p>${logos(project.logos) || (art[project.art] ?? "")}</div>
-                <h4>${esc(project.question)}</h4>
-                <p class="pane-summary">${esc(project.summary)}</p>
-                ${project.numbers.length > 1 ? `<ul class="trail">${project.numbers.filter((n) => !n.main).map((n) => `<li><strong>${esc(n.figure)}</strong> ${esc(n.label)}</li>`).join("")}</ul>` : ""}
-                ${isReady(project) ? `<a class="button academic" data-wipe href="work/${slug}.html">Explore case study</a>` : ""}
-              </div>
-            </details>`;}).join("")}
-          </div>
+            <li><p class="figure">${esc(project.numbers.find((n) => n.main).figure)}</p>
+              <div><p class="label">${esc(project.award.label)}</p><p class="context">${esc(project.award.context)}</p>${status(project)}</div>
+              <p class="from">${projectLink(slug, esc(project.client))}</p></li>`;}).join("")}
+          </ul>
           <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
   leadership: (c) => {
-    const share = (g) => `<div class="share"><h4>${esc(g.name)}</h4><ul>${g.items.map((i) => `
-              <li>${askPlain(i, c.slug)}</li>`).join("")}</ul></div>`;
     const [mine, everyone] = c.groups;
+    const group = (g) => `<h4>${esc(g.name)}</h4>
+          <ul class="wins">${g.items.map((item) => `
+            <li>${stat(item)}</li>`).join("")}</ul>`;
     return `
         <div class="glance-text glance-head"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
-        <div class="surface glass"><h4>${esc(mine.name)}</h4>
-          ${askPlain(c.lead, c.slug, "lead")}
-          <ul class="wins">${mine.items.map((i) => `
-            <li>${askPlain(i, c.slug)}</li>`).join("")}</ul>
-          ${logos([...bySlug.sife.logos, ...bySlug["peaking-point"].logos])}</div>
-        <div class="glance-text">${share(everyone)}${seeMore(c)}</div>`;
+        <div class="surface glass">${stat(c.lead, "lead")}
+          <div>${group(mine)}</div>
+          <div class="together">${group(everyone)}</div>
+          ${seeMore(c)}</div>`;
   },
 };
 
@@ -182,6 +178,33 @@ const articles = (shelf) => shelf ? `
 /* ---------- Pages ---------- */
 
 const { hero } = site;
+// What the Q uncovers behind the headline
+const lensLayer = ({ rest, label, notes }) => `
+      <div class="hero-layer hero-under" aria-hidden="true">
+        <p class="under-label">${esc(label)}</p>
+        <ul class="notes">${notes.map((note) => `
+          <li><strong>${esc(note.title)}</strong><span>${esc(note.text)}</span>${note.from ? `<em>${esc(note.from)}</em>` : ""}</li>`).join("")}
+        </ul>
+        <span class="rest" aria-hidden="true">${esc(rest)}</span>
+      </div>`;
+const brands = ({ heading, note, groups }) => `
+    <section class="brands glass" id="brands">
+      <h2>${esc(heading)}</h2>
+      <div class="brand-groups">${groups.map((group) => `
+        <div class="brand-group${group.runs ? " is-running-row" : ""}" style="--span:${group.items.length}">
+          <h3>${esc(group.name)}</h3>${group.runs ? `<button class="strip-stop" type="button" aria-pressed="false">Pause</button>` : ""}
+          ${group.runs ? `<div class="strip">` : ""}<ul>${group.items.map((item) => {
+            const href = item.project && isReady(bySlug[item.project]) ? `work/${item.project}.html` : item.category ? `${item.category}.html` : "";
+            const colour = item.category ?? categoryOf[item.project]?.slug ?? "";
+            const inside = `${logoFile(item.logo) ? logoImage(item.logo, "") : `<span class="logo is-name">${esc(item.name)}</span>`}<span class="brand-name">${esc(item.name)}</span>${item.tie ? `<span class="brand-tie">${esc(item.tie)}</span>` : ""}<span class="brand-detail">${esc(item.detail)}</span>`;
+            return `
+            <li>${href ? `<a class="brand ${colour}" data-wipe draggable="false" href="${href}">${inside}</a>` : `<span class="brand">${inside}</span>`}</li>`;}).join("")}
+          </ul>${group.runs ? "</div>" : ""}
+        </div>`).join("")}
+      </div>
+      <p class="brand-note">${esc(note)}</p>
+    </section>
+`;
 const home = page({
   title: site.title,
   description: site.description,
@@ -191,8 +214,8 @@ const home = page({
     <div class="top">
     <section class="hero" id="hero">
       <div class="hero-layer"><h1 class="headline">${esc(hero.english)}</h1></div>
-      <div class="hero-layer hero-vi" lang="vi" aria-hidden="true"><p class="headline">${esc(hero.vietnamese)}</p><span class="hello" aria-hidden="true">${esc(hero.hello)}</span></div>
-      <button class="lens" id="lens" type="button" aria-pressed="false" aria-label="Read the headline in Vietnamese">${qMark("lens-ring")}</button>
+      ${lensLayer(hero.lens)}
+      <button class="lens" id="lens" type="button" aria-pressed="false" aria-label="Look behind the headline">${qMark("lens-ring")}</button>
     </section>
     <div class="intro">
       <p class="intro-text">${esc(hero.intro)}</p>
@@ -202,11 +225,12 @@ const home = page({
 
     <section class="glance" id="work">
       <h2>${esc(site.glance.heading)}</h2>
-      <p class="glance-hint">${esc(site.glance.hint)}</p>${site.categories.map((c) => `
+      ${site.categories.map((c) => `
       <article class="glance-block is-${c.slug} ${c.slug}">${compositions[c.slug](c)}
       </article>`).join("")}
     </section>
 
+${brands(site.brands)}
     <section class="row glass" id="skills">
       <h2>${esc(site.capabilities.heading)}</h2>
       <ul class="list">${site.capabilities.items.map((skill) => `

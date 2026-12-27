@@ -1,10 +1,10 @@
-// Everything that answers the visitor's hand: cards that lean, shapes that follow, petals, counting numbers.
+// Everything that answers the visitor's hand: cards that lean, shapes that follow and petals.
 // All of it is extra. The pages read and work the same without this file, or when a visitor asks for less motion.
 const PLAY = {
   lean: 3.5,       // how far a card leans, in degrees
+  run: 42,        // how fast the row of logos runs, in pixels a second
   magnet: 0.22,   // how strongly buttons are drawn to the pointer
   pieces: 11,     // petals or bubbles in one press
-  count: 900,     // how long a number counts, in milliseconds
 };
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 const categoryNames = ["professional", "academic", "leadership"];
@@ -52,6 +52,23 @@ function followPointer(event) {
     const limit = (value, max) => Math.max(-max, Math.min(max, value));
     magnet.style.setProperty("--tx", `${limit((clientX - box.left - box.width / 2 + tx) * PLAY.magnet, 12).toFixed(1)}px`);
     magnet.style.setProperty("--ty", `${limit((clientY - box.top - box.height / 2 + ty) * PLAY.magnet, 7).toFixed(1)}px`);
+  }
+
+  // The rim of the brands turns its colours towards the pointer
+  const brands = target.closest(".brands");
+  if (brands) {
+    const box = brands.getBoundingClientRect();
+    const wanted = (Math.atan2(clientY - box.top - box.height / 2, clientX - box.left - box.width / 2) * 180) / Math.PI + 20;
+    const now = Number(brands.dataset.aim ?? 0);
+    const aim = now + ((((wanted - now) % 360) + 540) % 360) - 180; // the short way round
+    brands.dataset.aim = aim;
+    brands.style.setProperty("--aim", `${aim.toFixed(1)}deg`);
+    const brand = target.closest(".brand");
+    if (brand) {
+      const own = brand.getBoundingClientRect();
+      brand.style.setProperty("--bx", `${clientX - own.left}px`);
+      brand.style.setProperty("--by", `${clientY - own.top}px`);
+    }
   }
 
   // The big Q in the contact section keeps its tail on the pointer
@@ -128,42 +145,7 @@ document.addEventListener("click", (event) => {
   burst(x, y, nameOf(place));
 });
 
-/* ---------- Numbers count up to their value ---------- */
-const counting = new WeakMap();
-function countUp(element, length = PLAY.count) {
-  const text = counting.get(element) ?? element.textContent;
-  const [, before, digits, after] = text.match(/^([^\d]*)([\d,]+)([^\d]*)$/) ?? [];
-  const goal = Number(digits?.replaceAll(",", ""));
-  if (quiet.matches || counting.has(element) || !(goal > 2) || /[a-z]/i.test(text)) return;
-  counting.set(element, text);
-  element.style.minWidth = `${element.getBoundingClientRect().width}px`; // nothing beside it moves
-  let over = false;
-  const finish = () => {
-    if (over) return;
-    over = true;
-    element.textContent = text;
-    element.style.minWidth = "";
-    counting.delete(element);
-  };
-  const began = performance.now();
-  const step = (now) => {
-    if (over) return;
-    const at = Math.min((now - began) / length, 1);
-    if (at === 1) return finish();
-    const value = Math.round(goal * (1 - (1 - at) ** 4));
-    element.textContent = before + (digits.includes(",") ? value.toLocaleString("en-US") : value) + after;
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-  setTimeout(finish, length + 250); // the true number always stands in the end
-}
-document.addEventListener("toggle", (event) => {
-  if (!event.target.open) return;
-  if (event.target.matches(".ask")) countUp(event.target.querySelector(".figure"), 600);
-  if (event.target.matches(".results details")) event.target.querySelectorAll(".trail strong").forEach((number) => countUp(number, 700));
-}, true);
-
-/* ---------- Arrow keys walk through the results and the chapters ---------- */
+/* ---------- Arrow keys walk through the chapters ---------- */
 document.addEventListener("keydown", (event) => {
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   const summary = step && event.target.closest?.(".pick summary");
@@ -201,6 +183,114 @@ document.addEventListener("click", async (event) => {
   }
 });
 
+/* ---------- Brands: the line below tells how I worked with the one being pointed at ---------- */
+function tellBrand(event) {
+  const brand = event.target.closest?.(".brand");
+  const note = document.querySelector(".brand-note");
+  if (!note || (!brand && !note.classList.contains("is-detail"))) return;
+  note.dataset.rest ??= note.textContent;
+  note.textContent = brand ? brand.querySelector(".brand-detail").textContent : note.dataset.rest;
+  note.classList.toggle("is-detail", Boolean(brand));
+}
+document.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") tellBrand(event); }, { passive: true });
+document.addEventListener("focusin", tellBrand);
+
+/* ---------- The row of logos runs. It slows to a stop under the pointer, and can be dragged and thrown ---------- */
+function startStrip() {
+  const strip = document.querySelector(".strip");
+  if (!strip) return;
+  // Start from one plain list, whatever was here before
+  const list = strip.querySelector("ul");
+  strip.replaceChildren(list);
+  strip.className = "strip";
+  if (quiet.matches) return;
+  const track = document.createElement("div");
+  track.className = "strip-track";
+  strip.append(track);
+  track.append(list);
+  strip.classList.add("is-running");
+  const length = list.getBoundingClientRect().width;
+  // Enough copies to fill the widest window. They are only for the eye
+  for (let i = 0; i < Math.ceil(2600 / length); i++) {
+    const copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((link) => { link.tabIndex = -1; });
+    track.append(copy);
+  }
+
+  const stop = strip.parentElement.querySelector(".strip-stop");
+  let paused = false;
+  let over = false;
+  let held = null; // where the hand took hold
+  let at = 0;
+  let speed = PLAY.run;
+  let before = performance.now();
+  const place = () => { at = ((at % length) + length) % length; track.style.transform = `translate3d(${-at}px, 0, 0)`; };
+  const step = (now) => {
+    if (!strip.isConnected) return;
+    const passed = Math.min(now - before, 50) / 1000;
+    before = now;
+    if (!held) {
+      const wanted = paused || over || strip.contains(document.activeElement) ? 0 : PLAY.run;
+      speed += (wanted - speed) * (1 - Math.exp(-passed * 4.5));
+      if (Math.abs(speed) > 0.5) { at += speed * passed; place(); }
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+
+  const setPaused = (value) => {
+    paused = value;
+    stop.textContent = paused ? "Play" : "Pause";
+    stop.setAttribute("aria-pressed", paused);
+  };
+  setPaused(false);
+  stop.onclick = () => setPaused(!paused);
+  strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") over = true; });
+  strip.addEventListener("pointerleave", () => { over = false; });
+  // A logo reached with the keyboard is brought into view
+  strip.addEventListener("focusin", (event) => {
+    strip.scrollLeft = 0;
+    if (!event.target.matches(":focus-visible")) return;
+    at = event.target.closest("li").offsetLeft - 48;
+    speed = 0;
+    place();
+  });
+
+  strip.addEventListener("pointerdown", (event) => {
+    if (event.button) return;
+    held = { x: event.clientX, at, last: event.clientX, when: performance.now(), moved: false };
+  });
+  const move = (event) => {
+    if (!held) return;
+    if (!strip.isConnected) { removeEventListener("pointermove", move); return; }
+    const way = event.clientX - held.x;
+    if (!held.moved && Math.abs(way) < 6) return;
+    held.moved = true;
+    strip.classList.add("is-held");
+    const now = performance.now();
+    speed = 0.6 * speed + 0.4 * (-(event.clientX - held.last) / Math.max(now - held.when, 8)) * 1000;
+    speed = Math.max(-2400, Math.min(2400, speed));
+    Object.assign(held, { last: event.clientX, when: now });
+    at = held.at - way;
+    place();
+  };
+  const release = () => {
+    if (!held) return;
+    if (performance.now() - held.when > 90) speed = 0;
+    if (held.moved) { strip.dataset.thrown = "yes"; setTimeout(() => { delete strip.dataset.thrown; }, 60); }
+    held = null;
+    strip.classList.remove("is-held");
+  };
+  addEventListener("pointermove", move, { passive: true });
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+}
+// Letting go after a drag is not a press on the logo below
+document.addEventListener("click", (event) => {
+  if (event.target.closest?.(".strip")?.dataset.thrown) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+
 /* ---------- Each page and each scroll ---------- */
 let watchers = [];
 function startPlay() {
@@ -211,14 +301,7 @@ function startPlay() {
   }, { rootMargin: "-45% 0px -45% 0px" });
   document.querySelectorAll("main > *, .glance > *").forEach((part) => { if (!part.matches(".glance")) mood.observe(part); });
 
-  const numbers = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      numbers.unobserve(target);
-      countUp(target);
-    }
-  }, { threshold: 0.4 });
-  document.querySelectorAll(".band .figure, .results details[open] .trail strong").forEach((number) => numbers.observe(number));
-  watchers = [mood, numbers];
+  watchers = [mood];
+  startStrip();
 }
 startPlay();

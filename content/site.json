@@ -5,10 +5,34 @@
   "url": "",
   "hero": {
     "english": "I start with a question and follow the evidence.",
-    "vietnamese": "Tôi bắt đầu từ một câu hỏi và lần theo bằng chứng.",
-    "hello": "Chào!",
-    "hint": "I go by Q. Move the Q over the headline to read it in Vietnamese, or press it to switch.",
-    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam, following a Digital Marketing internship at Savills Vietnam. My work spans SEO, consumer research, marketing strategy and business case competitions, with one focus throughout: turning evidence into decisions a team can act on."
+    "hint": "I go by Q. Move the Q over the headline to see what sits behind it, or press it to open the full view.",
+    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam, following a Digital Marketing internship at Savills Vietnam. My work spans SEO, consumer research, marketing strategy and business case competitions, with one focus throughout: turning evidence into decisions a team can act on.",
+    "lens": {
+      "rest": "Look closer",
+      "label": "Look beyond the headline: how I work",
+      "notes": [
+        {
+          "title": "Research the problem",
+          "text": "How young adults use, trust and verify AI",
+          "from": "Pathfindr"
+        },
+        {
+          "title": "Question the assumptions",
+          "text": "Is investing only for professionals?",
+          "from": "Dragon Capital"
+        },
+        {
+          "title": "Connect the evidence",
+          "text": "PESTLE and CAGE pointed to Malaysia",
+          "from": "CANIFA"
+        },
+        {
+          "title": "Develop the strategy",
+          "text": "An omnichannel case for Pizza 4P's",
+          "from": "Heading for the Future"
+        }
+      ]
+    }
   },
   "contact": {
     "email": "quangnguyen6a@gmail.com",
@@ -16,8 +40,7 @@
     "cv": ""
   },
   "glance": {
-    "heading": "My work at a glance",
-    "hint": "Select a figure or a result to see its context and evidence."
+    "heading": "My work at a glance"
   },
   "categories": [
     {
@@ -32,9 +55,8 @@
       ],
       "lead": {
         "figure": "~30",
-        "label": "content pieces per month at Savills Vietnam",
-        "question": "What does this include?",
-        "answer": "SEO articles on property topics, researched, outlined and written in Vietnamese and English.",
+        "label": "Content pieces produced monthly",
+        "context": "Bilingual, search-oriented real estate content, researched, outlined and written during my internship.",
         "project": "savills"
       },
       "roles": [
@@ -80,10 +102,14 @@
       ],
       "lead": {
         "figure": "15",
-        "label": "members led within an organising team of about 80",
-        "question": "What was the department responsible for?",
-        "answer": "Competition briefs, judging criteria and support for contestants through every round.",
-        "project": "peaking-point"
+        "label": "Members led",
+        "context": "I led the Specialised Department, responsible for the competition briefs, the judging criteria and support for contestants.",
+        "project": "peaking-point",
+        "share": {
+          "part": 15,
+          "whole": 80,
+          "label": "15 of an organising team of about 80"
+        }
       },
       "groups": [
         {
@@ -91,15 +117,13 @@
           "items": [
             {
               "figure": "4",
-              "label": "competition rounds developed",
-              "question": "What did each round involve?",
-              "answer": "A brief, the round requirements and the judging criteria."
+              "label": "Competition rounds developed",
+              "context": "Each with its own brief, requirements and judging criteria."
             },
             {
               "figure": "2",
-              "label": "sponsors secured",
-              "question": "Who were the sponsors?",
-              "answer": "TOPI as social sponsor, and RMIT The Business School as specialised sponsor."
+              "label": "Sponsors secured",
+              "context": "TOPI as social sponsor, RMIT The Business School as specialised sponsor."
             }
           ]
         },
@@ -108,15 +132,13 @@
           "items": [
             {
               "figure": "1,022",
-              "label": "registrations",
-              "question": "Which season does this cover?",
-              "answer": "Season 5 in 2025, themed Smart Spending."
+              "label": "Competition registrations",
+              "context": "Achieved by the Peaking Point Season 5 organising team in 2025."
             },
             {
               "figure": "1M+",
-              "label": "social media impressions",
-              "question": "What period does this cover?",
-              "answer": "The full 2025 season, across the competition's social media activity."
+              "label": "Social media impressions",
+              "context": "Across the competition's channels during the full 2025 season."
             }
           ]
         }
@@ -220,6 +242,112 @@
         "when": "Mar–Oct 2024",
         "text": "Supported the opening workshop and coordinated the technical team for the finale.",
         "category": "leadership"
+      }
+    ]
+  },
+  "brands": {
+    "heading": "Brands & Organisations Behind My Work",
+    "note": "Internships, university briefs, competitions and student leadership. A logo here shows context, not a partnership or an endorsement.",
+    "groups": [
+      {
+        "name": "Professional experience",
+        "items": [
+          {
+            "name": "redBus Vietnam",
+            "logo": "redbus",
+            "project": "redbus",
+            "detail": "Performance Marketing Intern, Nov 2026–Present."
+          },
+          {
+            "name": "Savills Vietnam",
+            "logo": "savills",
+            "project": "savills",
+            "detail": "Digital Marketing Intern, Jun–Sep 2026."
+          }
+        ]
+      },
+      {
+        "name": "Student organisation",
+        "items": [
+          {
+            "name": "SIFE RMIT Vietnam",
+            "logo": "sife",
+            "category": "leadership",
+            "detail": "The student organisation that runs Peaking Point."
+          }
+        ]
+      },
+      {
+        "name": "Peaking Point 2025 sponsors",
+        "items": [
+          {
+            "name": "TOPI",
+            "logo": "topi",
+            "project": "peaking-point",
+            "detail": "Social sponsor of Peaking Point 2025."
+          },
+          {
+            "name": "RMIT The Business School",
+            "logo": "rmit",
+            "project": "peaking-point",
+            "detail": "Specialised sponsor of Peaking Point 2025."
+          }
+        ]
+      },
+      {
+        "name": "Academic projects & competitions",
+        "runs": true,
+        "items": [
+          {
+            "name": "Dragon Capital",
+            "logo": "dragon-capital",
+            "project": "dragon-capital",
+            "detail": "A content strategy and digital video brief from my Digital Content Creation course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "University Medical Centre HCMC",
+            "logo": "umc",
+            "project": "umc",
+            "detail": "A campaign brief from my Digital Marketing Communication course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "CANIFA",
+            "logo": "canifa",
+            "project": "canifa",
+            "detail": "A market entry brief from my Global Business course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "Pathfindr",
+            "logo": "pathfindr",
+            "project": "pathfindr",
+            "detail": "A research brief on AI adoption from my Market Research course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "Pizza 4P's",
+            "logo": "pizza-4ps",
+            "project": "heading-for-the-future",
+            "detail": "The case client in Heading for the Future, Digital Marketing Track.",
+            "tie": "Competition case client"
+          },
+          {
+            "name": "HSBC",
+            "logo": "hsbc",
+            "project": "hsbc",
+            "detail": "HSBC Business Case Competition, RMIT screening round.",
+            "tie": "Case competition"
+          },
+          {
+            "name": "AIESEC in Vietnam",
+            "logo": "aiesec",
+            "project": "heading-for-the-future",
+            "detail": "Organiser of Heading for the Future.",
+            "tie": "Competition organiser"
+          }
+        ]
       }
     ]
   }

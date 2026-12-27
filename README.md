@@ -11,7 +11,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 | Nền chuyển sắc, độ mờ và viền của kính | `:root` ở đầu `src/glass.css` |
 | Font, bố cục | `src/style.css` |
 | Chuyển động | `src/motion.css` và `src/motion.js` |
-| Hiệu ứng theo chuột, cánh mai, số chạy | `src/play.js`, chỉnh số ở đầu file |
+| Hiệu ứng theo chuột, cánh mai | `src/play.js`, chỉnh số ở đầu file |
 | Logo của các bên | thả file vào `public/img/logos/` |
 | Nền chữ Q tương tác | `src/field.js`, chỉnh số ở đầu file |
 | Hình minh họa động | `art.mjs` |
@@ -29,9 +29,13 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 "images": [{ "file": "ten-hinh.jpg", "alt": "Mô tả hình", "caption": "Chú thích" }]
 ```
 
-**Thêm logo:** thả file vào `public/img/logos/` với đúng tên trong `logos` của dự án, ví dụ `savills.svg`. Nhận `svg`, `png`, `webp`, `jpg`. Logo tự hiện ở trang chủ, trang nhóm và trang dự án. Chưa có file thì ô logo không hiện trên web.
+**Thêm logo:** thả file vào `public/img/logos/` với đúng tên trong `logos` của dự án, ví dụ `savills.svg`. Nhận `svg`, `png`, `webp`, `jpg`. Logo tự hiện ở trang chủ, trang nhóm và trang dự án. Chưa có file thì hiện tên bằng chữ ở phần Brands. Chiều cao từng logo nằm ở `content/logos.json`, chọn sao cho các logo nặng ngang nhau. Nên dùng nền trong suốt.
 
-**Phần mở ra sau mỗi con số ở trang chủ:** sửa `question` và `answer` cạnh con số đó trong `categories`.
+**Con số ở trang chủ:** mỗi số có `figure`, `label` và `context` trong `categories`. Kết quả các cuộc thi nằm ở `award` trong file dự án.
+
+**Kính Q:** nội dung nằm ở `hero.lens` trong `content/site.json`.
+
+**Phần Brands:** sửa `brands` trong `content/site.json`. Nhóm có `runs` là dải logo chạy. Tốc độ là `run` ở đầu `src/play.js`.
 
 **Thẻ dự án:** mọi thẻ đi theo một thứ tự. Trong file dự án, `role` là vai trò hoặc trọng tâm, `question` là câu hỏi, `figure` và `title` là kết quả chính, `label` là bối cảnh, `status` là trạng thái nếu cuộc thi còn diễn ra.
 

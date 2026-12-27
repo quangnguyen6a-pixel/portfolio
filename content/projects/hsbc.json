@@ -114,5 +114,9 @@
       "text": "My team was one of the Top 5 finalist teams in the final round, and was named among the Top 3 Best Performing Teams."
     }
   },
-  "images": []
+  "images": [],
+  "award": {
+    "label": "Best Performing Teams",
+    "context": "The RMIT screening for a competition that has drawn more than 100,000 students since 2008."
+  }
 }
