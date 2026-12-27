@@ -268,7 +268,7 @@ const numbersBand = (project) => project.numbers.length ? `
 
 // Rounds of a competition in order, with who moved on after each one
 const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
-          <li><h3>${esc(step.name)}</h3>${step.when ? `<p class="when">${esc(step.when)}</p>` : ""}<p>${esc(step.text)}</p>${step.result ? `<p class="step-result">${esc(step.result)}</p>` : ""}</li>`).join("")}</ol>` : "";
+          <li><h3>${esc(step.name)}</h3>${step.when ? `<p class="when">${esc(step.when)}</p>` : ""}<p>${esc(step.text)}</p>${step.result ? `<p class="step-result">${esc(step.result)}</p>` : ""}${step.image ? `<img class="step-image" src="../img/${esc(step.image.file)}" alt="${esc(step.image.alt)}" loading="lazy">` : ""}</li>`).join("")}</ol>` : "";
 // A small chart inside a chapter. Small groups are drawn as one dot for each person, larger totals as a bar. Every value is also written out
 const chart = (c) => c ? `<figure class="chart"><figcaption>${esc(c.title)}</figcaption><dl>${c.items.map(([name, value]) => `
           <div><dt>${esc(name)}</dt><dd><span class="chart-marks${c.total <= 20 ? "" : " is-bar"}" aria-hidden="true">${c.total <= 20

@@ -50,22 +50,34 @@
     },
     "events": {
       "name": "Selected events",
-      "text": "Three events the department shaped, each with a different job to do.",
+      "text": "Three events the department shaped, each with a different job to do. Each one comes with a working document from its planning.",
       "steps": [
         {
           "name": "Du Nhien, a haunted house",
           "when": "Dec 2024",
-          "text": "One story told across five rooms. The department wrote the plot, the puzzles, the sound cues and the script for every character."
+          "text": "One story told across five rooms. The department wrote the plot, the puzzles, the sound cues and the script for every character.",
+          "image": {
+            "file": "sife-rooms-sketch.jpg",
+            "alt": "Part of a hand-drawn plan of the haunted house rooms, with furniture, doors and props"
+          }
         },
         {
           "name": "toTETti, a Lunar New Year exhibition",
           "when": "Jan 2025",
-          "text": "Crafts and paintings by underprivileged children, planned alongside workshops, a documentary screening and seasonal food."
+          "text": "Crafts and paintings by underprivileged children, planned alongside workshops, a documentary screening and seasonal food.",
+          "image": {
+            "file": "sife-tet-plan.jpg",
+            "alt": "Floor plan with the exhibition area, workshop tables and entrance"
+          }
         },
         {
           "name": "FOMO Workshop",
           "when": "Apr 2025",
-          "text": "A panel discussion on the fear of missing out, planned with RMIT Wellbeing."
+          "text": "A panel discussion on the fear of missing out, organised with RMIT Wellbeing.",
+          "image": {
+            "file": "sife-fomo-plan.jpg",
+            "alt": "Planning table with tasks, deliverables and dates for the workshop"
+          }
         }
       ]
     },
@@ -74,13 +86,6 @@
       "text": "The department delivered nine events during my year as head, each with more than 30 participants from RMIT and beyond."
     }
   },
-  "images": [
-    {
-      "file": "sife-rooms-sketch.jpg",
-      "alt": "Hand-drawn floor plan of five connected rooms with furniture, doors and props",
-      "caption": "The team's sketch of the five rooms in Du Nhien, labelled in Vietnamese"
-    }
-  ],
   "figure": "9",
   "title": "events delivered",
   "label": "Each with more than 30 participants",
