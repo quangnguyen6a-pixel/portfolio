@@ -191,15 +191,15 @@ const brands = ({ heading, note, groups }) => `
     <section class="brands glass" id="brands">
       <h2>${esc(heading)}</h2>
       <div class="brand-groups">${groups.map((group) => `
-        <div class="brand-group" style="--span:${group.items.length}">
-          <h3>${esc(group.name)}</h3>
-          <ul>${group.items.map((item) => {
+        <div class="brand-group${group.runs ? " is-running-row" : ""}" style="--span:${group.items.length}">
+          <h3>${esc(group.name)}</h3>${group.runs ? `<button class="strip-stop" type="button" aria-pressed="false">Pause</button>` : ""}
+          ${group.runs ? `<div class="strip">` : ""}<ul>${group.items.map((item) => {
             const href = item.project && isReady(bySlug[item.project]) ? `work/${item.project}.html` : item.category ? `${item.category}.html` : "";
             const colour = item.category ?? categoryOf[item.project]?.slug ?? "";
-            const inside = `${logoFile(item.logo) ? logoImage(item.logo, "") : `<span class="logo is-name" aria-hidden="true">${esc(item.name)}</span>`}<span class="brand-name">${esc(item.name)}</span><span class="brand-detail">${esc(item.detail)}</span>`;
+            const inside = `${logoFile(item.logo) ? logoImage(item.logo, "") : `<span class="logo is-name">${esc(item.name)}</span>`}<span class="brand-name">${esc(item.name)}</span>${item.tie ? `<span class="brand-tie">${esc(item.tie)}</span>` : ""}<span class="brand-detail">${esc(item.detail)}</span>`;
             return `
-            <li>${href ? `<a class="brand ${colour}" data-wipe href="${href}">${inside}</a>` : `<span class="brand">${inside}</span>`}</li>`;}).join("")}
-          </ul>
+            <li>${href ? `<a class="brand ${colour}" data-wipe draggable="false" href="${href}">${inside}</a>` : `<span class="brand">${inside}</span>`}</li>`;}).join("")}
+          </ul>${group.runs ? "</div>" : ""}
         </div>`).join("")}
       </div>
       <p class="brand-note">${esc(note)}</p>

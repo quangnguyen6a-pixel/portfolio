@@ -314,29 +314,52 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
   }
 }
 
-/* ---------- Brands ---------- */
+/* ---------- Brands: logos on plain white, inside a rim that answers the pointer ---------- */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --aim { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .brands { margin: clamp(3rem, 7vw, 6.5rem) var(--outside) 0; padding: var(--inside); }
+.brands.glass { --rim: conic-gradient(from calc(var(--turn) + var(--aim)), var(--color-primary), #a07bff 14%, #ffab7d 28%, #f8d558 42%, #ffc6a3 56%, #cdbfff 72%, #a9c9ff 86%, var(--color-primary)); background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--glass-shadow); transition: --aim 0.5s var(--ease); }
+/* The coloured part of the rim turns towards the pointer, and a soft light runs along the edge beside it */
+.brands.glass::after { padding: 3px; background: radial-gradient(16rem circle at var(--gx, 50%) var(--gy, 50%), rgb(54 89 227 / var(--shine)), transparent 75%), var(--rim); opacity: 1; }
+.brands::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--rim); filter: blur(1.75rem); opacity: 0.22; transition: opacity 0.35s ease-out; pointer-events: none; }
+.brands.is-lit::before { opacity: 0.55; }
 .brands h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
-.brand-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.5rem 1.25rem; margin-top: 1.5rem; }
-.brand-group { grid-column: span min(2, var(--span)); display: grid; align-content: start; border-top: 1px solid var(--hairline); padding-top: 0.75rem; }
+.brand-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin-top: 1.5rem; }
+.brand-group { grid-column: 1 / -1; }
 .brand-group h3 { font-size: 1rem; font-weight: 500; color: var(--color-muted); line-height: 1.3; }
-.brand-group ul { display: grid; grid-template-columns: repeat(min(2, var(--span)), minmax(0, 1fr)); gap: 0.5rem 1.25rem; }
-.brand { display: grid; align-content: start; padding: 0.6rem 0; text-decoration: none; }
+.brand-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.25rem; margin-top: 0.5rem; }
+.brand { position: relative; display: grid; align-content: start; width: fit-content; min-width: min(8rem, 100%); padding: 0.6rem 0; text-decoration: none; isolation: isolate; }
 .brand .logo { height: 4.25rem; margin-bottom: 0.25rem; transition: translate 0.25s var(--ease), scale 0.25s var(--ease); transform-origin: left; }
+.brand .logo img { -webkit-user-drag: none; }
 .brand .is-name { font-weight: 700; font-size: 1.125rem; line-height: 1.15; letter-spacing: -0.02em; }
 .brand:has(.is-name) .brand-name { visibility: hidden; }
 .brand-name { font-size: 1rem; line-height: 1.3; }
+.brand-tie { color: var(--color-muted); font-size: 0.9375rem; line-height: 1.35; }
 a.brand .brand-name { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.22s var(--ease); }
 a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 100% 1.5px; }
 .brand:hover .logo, .brand:focus-visible .logo { translate: 0 -3px; scale: 1.03; }
-.brand-note, .brand-detail { font-size: 1rem; line-height: 1.5; }
-.brand-note { max-width: 72ch; margin-top: 1.25rem; transition: opacity 0.18s ease-out; }
+/* A rim of its own for the logo under the pointer */
+.brand::after { content: ""; position: absolute; z-index: -1; inset: 0 -0.9rem; padding: 2px; border-radius: 1.1rem; background: radial-gradient(9rem circle at var(--bx, 50%) var(--by, 50%), var(--color-primary), #a07bff 45%, #ffab7d 80%, rgb(255 171 125 / 0.25)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 0.22s ease-out; pointer-events: none; }
+.brand:hover::after, .brand:focus-visible::after { opacity: 1; }
+.brand:focus-visible { outline: 0; }
+.brand-note { max-width: 72ch; min-height: 3em; margin-top: 1.25rem; font-size: 1rem; line-height: 1.5; }
+.brand-note.is-detail { font-weight: 500; }
 .brand-detail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* Pointing at a brand tells how I worked with it, in the line below the logos */
-@media (min-width: 52rem) {
-  .brand:hover .brand-detail, .brand:focus-visible .brand-detail { left: var(--inside); bottom: var(--inside); width: auto; height: auto; clip-path: none; font-weight: 500; }
-  .brands:has(.brand:hover, .brand:focus-visible) .brand-note { opacity: 0; }
-}
+
+/* The row that runs. play.js sets it in motion. Without it, or with less motion, the logos simply stand in rows */
+.is-running-row { padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
+.strip-stop { display: none; }
+.strip.is-running { margin-inline: calc(var(--inside) * -1); padding-block: 0.25rem; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask: linear-gradient(90deg, transparent 3px, #000 var(--inside) calc(100% - var(--inside)), transparent calc(100% - 3px)); mask: linear-gradient(90deg, transparent 3px, #000 var(--inside) calc(100% - var(--inside)), transparent calc(100% - 3px)); }
+.strip.is-held { cursor: grabbing; }
+.strip-track { display: flex; width: max-content; will-change: transform; }
+.strip-track ul { display: flex; gap: 0; }
+.strip-track li { flex: none; width: max-content; min-width: 10rem; margin-right: 3.25rem; }
+.strip-track .is-name { max-width: 11rem; }
+.strip.is-held .brand { pointer-events: none; }
+.is-running-row:has(.is-running) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.is-running-row:has(.is-running) .strip { grid-column: 1 / -1; }
+.is-running-row:has(.is-running) .strip-stop { display: inline-block; min-width: 5rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--hairline); border-radius: 99rem; background: none; color: inherit; font: 500 1rem/1.4 var(--body); cursor: pointer; }
+.strip-stop:hover { border-color: var(--color-primary); color: var(--color-primary); }
 
 /* A link that leads on: its Q turns until the tail points the way */
 .more { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 1.75rem; min-height: 2.75rem; color: var(--color-ink); font-weight: 700; text-decoration: none; }
@@ -414,9 +437,12 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .awards li { grid-template-columns: minmax(0, 3.4fr) minmax(0, 6fr) minmax(0, 2.6fr); align-items: center; }
   .awards .from { margin: 0; }
-  .brand-groups { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .brand-groups { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .brand-group { grid-column: span var(--span); }
   .brand-group ul { grid-template-columns: repeat(var(--span), minmax(0, 1fr)); }
+  .is-running-row { grid-column: 1 / -1; }
+  .is-running-row ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .is-running-row .strip-track ul { display: flex; }
   .roles { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .js .pick { position: relative; }
   .js .pick .pane { position: absolute; top: 0; right: 0; }

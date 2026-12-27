@@ -329,63 +329,6 @@
         ]
       },
       {
-        "name": "Academic client projects",
-        "items": [
-          {
-            "name": "Dragon Capital",
-            "logo": "dragon-capital",
-            "project": "dragon-capital",
-            "detail": "A content strategy and digital video brief from my Digital Content Creation course."
-          },
-          {
-            "name": "University Medical Centre HCMC",
-            "logo": "umc",
-            "project": "umc",
-            "detail": "A campaign brief from my Digital Marketing Communication course."
-          },
-          {
-            "name": "CANIFA",
-            "logo": "canifa",
-            "project": "canifa",
-            "detail": "A market entry brief from my Global Business course."
-          },
-          {
-            "name": "Pathfindr",
-            "logo": "pathfindr",
-            "project": "pathfindr",
-            "detail": "A research brief on AI adoption from my Market Research course."
-          }
-        ]
-      },
-      {
-        "name": "Competition case client",
-        "items": [
-          {
-            "name": "Pizza 4P's",
-            "logo": "pizza-4ps",
-            "project": "heading-for-the-future",
-            "detail": "The case client in Heading for the Future, Digital Marketing Track."
-          }
-        ]
-      },
-      {
-        "name": "Business case competitions",
-        "items": [
-          {
-            "name": "HSBC",
-            "logo": "hsbc",
-            "project": "hsbc",
-            "detail": "HSBC Business Case Competition, RMIT screening round."
-          },
-          {
-            "name": "AIESEC in Vietnam",
-            "logo": "aiesec",
-            "project": "heading-for-the-future",
-            "detail": "Organiser of Heading for the Future."
-          }
-        ]
-      },
-      {
         "name": "Student organisation",
         "items": [
           {
@@ -410,6 +353,61 @@
             "logo": "rmit",
             "project": "peaking-point",
             "detail": "Specialised sponsor of Peaking Point 2025."
+          }
+        ]
+      },
+      {
+        "name": "Academic projects & competitions",
+        "runs": true,
+        "items": [
+          {
+            "name": "Dragon Capital",
+            "logo": "dragon-capital",
+            "project": "dragon-capital",
+            "detail": "A content strategy and digital video brief from my Digital Content Creation course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "University Medical Centre HCMC",
+            "logo": "umc",
+            "project": "umc",
+            "detail": "A campaign brief from my Digital Marketing Communication course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "CANIFA",
+            "logo": "canifa",
+            "project": "canifa",
+            "detail": "A market entry brief from my Global Business course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "Pathfindr",
+            "logo": "pathfindr",
+            "project": "pathfindr",
+            "detail": "A research brief on AI adoption from my Market Research course.",
+            "tie": "Course client"
+          },
+          {
+            "name": "Pizza 4P's",
+            "logo": "pizza-4ps",
+            "project": "heading-for-the-future",
+            "detail": "The case client in Heading for the Future, Digital Marketing Track.",
+            "tie": "Competition case client"
+          },
+          {
+            "name": "HSBC",
+            "logo": "hsbc",
+            "project": "hsbc",
+            "detail": "HSBC Business Case Competition, RMIT screening round.",
+            "tie": "Case competition"
+          },
+          {
+            "name": "AIESEC in Vietnam",
+            "logo": "aiesec",
+            "project": "heading-for-the-future",
+            "detail": "Organiser of Heading for the Future.",
+            "tie": "Competition organiser"
           }
         ]
       }
