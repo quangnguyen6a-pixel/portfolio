@@ -110,7 +110,7 @@ strong { font-weight: 500; }
 .hero:not(.is-moving) .lens-ring .done { visibility: hidden; }
 .hero.is-open .lens::after { content: "Close"; font: 700 calc(var(--r) * 0.3)/1 var(--body); letter-spacing: -0.03em; color: var(--color-ink); }
 /* Figures on squared paper */
-.is-evidence { background-image: linear-gradient(rgb(31 27 58 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(31 27 58 / 0.09) 1px, transparent 1px), var(--under-light); background-size: 1.5rem 1.5rem, 1.5rem 1.5rem, auto; }
+.hero-under.is-evidence { background-image: linear-gradient(rgb(31 27 58 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(31 27 58 / 0.09) 1px, transparent 1px), var(--under-light); background-size: 1.5rem 1.5rem, 1.5rem 1.5rem, auto; }
 .is-evidence .notes { gap: 1rem; }
 .is-evidence .notes strong { font-size: 1.5rem; letter-spacing: -0.04em; }
 .headline {
