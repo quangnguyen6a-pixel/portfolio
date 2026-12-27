@@ -66,6 +66,13 @@ export const art = {
     <rect class="accent step s1" x="70" y="66" width="60" height="124"/>
     <circle class="paper head h2" cx="39" cy="74" r="15"/><circle class="paper head h1" cx="100" cy="36" r="15"/><circle class="paper head h3" cx="161" cy="100" r="15"/>`),
 
+  // SIFE: a house lights up and opens its door
+  house: draw("house", `
+    <path class="paper sheet" d="M22 90 100 16 178 90V190H22Z"/>
+    <rect class="ink dot d1" x="44" y="104" width="28" height="28"/><rect class="ink dot d2" x="128" y="104" width="28" height="28"/>
+    <circle class="ink dot d3" cx="100" cy="68" r="12"/>
+    <path class="accent peak" d="M78 190V146A22 22 0 0 1 122 146V190Z"/>`),
+
   // Heading for the Future: a whole meal, and the slice that comes away
   slice: draw("slice", `
     <circle class="paper pie" cx="94" cy="106" r="84"/>

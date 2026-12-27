@@ -36,7 +36,7 @@
   },
   "contact": {
     "email": "quangnguyen6a@gmail.com",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/quang-nguyen-hung-7819811b1/",
     "cv": ""
   },
   "glance": {
@@ -94,7 +94,7 @@
       "slug": "leadership",
       "nav": "Leadership",
       "name": "Leadership & Extracurricular Experience",
-      "line": "Progressing from assistant to head of department on Peaking Point, the marketing competition run by SIFE RMIT Vietnam.",
+      "line": "Leading the departments that shape what SIFE's events and its marketing competition, Peaking Point, are about.",
       "link": "View leadership experience",
       "projects": [
         "peaking-point",
@@ -124,6 +124,12 @@
               "figure": "2",
               "label": "Sponsors secured",
               "context": "TOPI as social sponsor, RMIT The Business School as specialised sponsor."
+            },
+            {
+              "figure": "9",
+              "label": "Events delivered",
+              "context": "As Head of R&D Department at SIFE, each with more than 30 participants.",
+              "project": "sife"
             }
           ]
         },
@@ -207,7 +213,8 @@
         "name": "Leadership & Stakeholder Coordination",
         "evidence": "Team leadership, competition development and sponsor alignment.",
         "projects": [
-          "peaking-point"
+          "peaking-point",
+          "sife"
         ]
       }
     ]
@@ -234,6 +241,13 @@
         "place": "Peaking Point 2025",
         "when": "Nov 2024–Oct 2025",
         "text": "Led 15 members, developed four competition rounds and secured two sponsors.",
+        "category": "leadership"
+      },
+      {
+        "role": "Head of R&D Department",
+        "place": "SIFE RMIT Vietnam",
+        "when": "Jun 2024–Jun 2025",
+        "text": "Led 15 members and oversaw the content of nine events.",
         "category": "leadership"
       },
       {
@@ -272,8 +286,8 @@
           {
             "name": "SIFE RMIT Vietnam",
             "logo": "sife",
-            "category": "leadership",
-            "detail": "The student organisation that runs Peaking Point."
+            "detail": "Head of R&D Department, Jun 2024–Jun 2025.",
+            "project": "sife"
           }
         ]
       },

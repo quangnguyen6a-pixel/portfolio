@@ -7,29 +7,87 @@
       "name": "SIFE RMIT Vietnam"
     }
   ],
-  "art": "",
+  "art": "house",
   "client": "SIFE RMIT Vietnam",
-  "role": "Hanoi Campus",
-  "question": "Research and Development Executive",
-  "summary": "Research and Development Executive at SIFE RMIT Vietnam, Hanoi Campus.",
+  "role": "Head of R&D Department, Jun 2024–Jun 2025",
+  "question": "How do you turn a club idea into an event people want to step into?",
+  "summary": "Leading the department that shapes the concept, story and run of show behind SIFE's events.",
   "facts": {
     "Organisation": "SIFE RMIT Vietnam",
-    "Role": "Research and Development Executive"
+    "Campus": "Hanoi",
+    "Role": "Head of R&D Department",
+    "Duration": "Jun 2024–Jun 2025"
   },
-  "numbers": [],
+  "numbers": [
+    {
+      "figure": "9",
+      "label": "events delivered",
+      "chapter": "outcome",
+      "main": true
+    },
+    {
+      "figure": "15",
+      "label": "members led in the R&D Department",
+      "chapter": "part"
+    },
+    {
+      "figure": "30+",
+      "label": "participants at every event",
+      "chapter": "outcome"
+    }
+  ],
   "chapters": {
     "challenge": {
-      "need": "Bạn tham gia SIFE từ tháng nào đến tháng nào? Ban R&D phụ trách việc gì?"
+      "text": "SIFE is a student organisation at RMIT Vietnam that promotes social enterprise. Its events have to welcome new students, involve members and still carry that purpose. The R&D Department settles what an event is about before the other departments can plan it."
     },
     "part": {
-      "need": "Ở vai trò R&D Executive, bạn đã trực tiếp làm những việc nào?"
+      "text": "As Head of R&D Department, I led 15 members and oversaw event content from the first concept to the run of show.",
+      "points": [
+        "Supervised the production and refinement of event content.",
+        "Coordinated with the External Relations, Media, and Finance and Logistics departments.",
+        "Reviewed team performance, gave feedback and supported members' development."
+      ]
     },
-    "deliverables": {
-      "need": "Bạn tham gia dự án hoặc sự kiện nào ngoài Peaking Point?"
+    "events": {
+      "name": "Selected events",
+      "text": "Three events the department shaped, each with a different job to do.",
+      "steps": [
+        {
+          "name": "Du Nhien, a haunted house",
+          "when": "Dec 2024",
+          "text": "One story told across five rooms. The department wrote the plot, the puzzles, the sound cues and the script for every character."
+        },
+        {
+          "name": "toTETti, a Lunar New Year exhibition",
+          "when": "Jan 2025",
+          "text": "Crafts and paintings by underprivileged children, planned alongside workshops, a documentary screening and seasonal food."
+        },
+        {
+          "name": "FOMO Workshop",
+          "when": "Apr 2025",
+          "text": "A panel discussion on the fear of missing out, planned with RMIT Wellbeing."
+        }
+      ]
     },
     "outcome": {
-      "need": "Có kết quả nào đo được không?"
+      "name": "Outcomes",
+      "text": "The department delivered nine events during my year as head, each with more than 30 participants from RMIT and beyond."
     }
   },
-  "images": []
+  "images": [
+    {
+      "file": "sife-rooms-sketch.jpg",
+      "alt": "Hand-drawn floor plan of five connected rooms with furniture, doors and props",
+      "caption": "The team's sketch of the five rooms in Du Nhien, labelled in Vietnamese"
+    }
+  ],
+  "figure": "9",
+  "title": "events delivered",
+  "label": "Each with more than 30 participants",
+  "plan": [
+    "challenge",
+    "part",
+    "events",
+    "outcome"
+  ]
 }

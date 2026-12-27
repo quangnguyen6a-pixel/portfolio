@@ -40,7 +40,7 @@
     {
       "figure": "4",
       "label": "competition rounds developed",
-      "chapter": "year-2025"
+      "chapter": "rounds"
     },
     {
       "figure": "2",
@@ -57,11 +57,12 @@
     "challenge",
     "year-2024",
     "year-2025",
+    "rounds",
     "outcome"
   ],
   "chapters": {
     "challenge": {
-      "text": "Peaking Point is an annual marketing competition by SIFE RMIT Vietnam, in which students respond to real social issues. Season 5 took Smart Spending as its theme, which had to become a clear direction for every competing team."
+      "text": "Peaking Point is an annual marketing competition by SIFE RMIT Vietnam, in which students respond to real social issues. Season 5 took Smart Spending as its theme. It had to become a clear direction for every competing team, with TOPI, a personal finance and investment app, as the brand."
     },
     "year-2024": {
       "name": "My contribution in 2024",
@@ -78,6 +79,7 @@
         "Led 15 members within an organising team of about 80.",
         "Developed four competition rounds, including briefs, requirements and judging criteria.",
         "Contributed to developing the Smart Spending theme with the core team.",
+        "Set out written guidance for markers, so that every entry was judged against the same standard.",
         "Secured TOPI as social sponsor and RMIT The Business School as specialised sponsor.",
         "Aligned the organisers and both sponsors on the briefs, judging criteria and moderation framework."
       ]
@@ -85,7 +87,65 @@
     "outcome": {
       "name": "Collective outcomes",
       "text": "The 2025 season recorded 1,022 registrations and more than 1 million social media impressions. Both are collective outcomes of the organising team."
+    },
+    "rounds": {
+      "name": "The four rounds",
+      "text": "Each round asked for a different skill, and every one built on the work before it.",
+      "steps": [
+        {
+          "name": "Research, insight and big idea",
+          "text": "Teams studied how young people in Vietnam spend, defined an audience and an insight, and proposed one big idea for TOPI."
+        },
+        {
+          "name": "Integrated marketing plan",
+          "text": "A three-month plan with a set budget, followed by a live online pitch.",
+          "result": "10 teams pitched to the judges."
+        },
+        {
+          "name": "Digital video",
+          "text": "Teams turned one key idea into a video, judged on concept, storytelling, craft and reach."
+        },
+        {
+          "name": "Finale",
+          "text": "Pitching, a debate between teams and a case solved on stage, without notes or devices.",
+          "result": "4 teams reached the finale."
+        }
+      ],
+      "chart": {
+        "title": "How the finale was scored",
+        "total": 100,
+        "unit": "points",
+        "items": [
+          [
+            "Debate",
+            35
+          ],
+          [
+            "Problem solving",
+            35
+          ],
+          [
+            "Digital video",
+            15
+          ],
+          [
+            "Pitching",
+            15
+          ]
+        ]
+      }
     }
   },
-  "images": []
+  "images": [
+    {
+      "file": "peaking-point-workshop.jpg",
+      "alt": "Three speakers on stage in front of an audience at the Peaking Point workshop",
+      "caption": "The opening workshop in April 2024"
+    },
+    {
+      "file": "peaking-point-exhibition.jpg",
+      "alt": "Embroidered traditional theatre costumes on display beside photo panels",
+      "caption": "Traditional theatre costumes on display at the workshop"
+    }
+  ]
 }

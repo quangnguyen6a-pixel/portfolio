@@ -18,7 +18,8 @@
   "facts": {
     "Client": "Pathfindr, Australia",
     "Project type": "Competition",
-    "Course": "Market Research, RMIT"
+    "Course": "Market Research, RMIT",
+    "Duration": "2026"
   },
   "numbers": [
     {
@@ -27,6 +28,11 @@
       "chapter": "outcome",
       "title": "Finalist",
       "main": true
+    },
+    {
+      "figure": "12",
+      "label": "in-depth interviews",
+      "chapter": "evidence"
     },
     {
       "figure": "450+",
@@ -39,11 +45,65 @@
       "text": "Pathfindr, an Australian AI education and training company, wanted to understand how young adults use AI and what would help them use it with confidence."
     },
     "evidence": {
-      "text": "We conducted qualitative research on how young adults use, trust and verify AI in their studies and work.",
-      "need": "Báo cáo cuối có đúng 12 cuộc phỏng vấn không, độ tuổi 18 đến 25 hay 18 đến 27?"
+      "text": "We ran twelve semi-structured interviews with people aged 18 to 25 who use generative AI for study or early career work, then grouped the answers into themes.",
+      "points": [
+        "Interviews were held online over ten days and lasted about 30 minutes each.",
+        "Participants came from low, medium and high levels of AI use, so the sample was not made up of enthusiasts only."
+      ],
+      "chart": {
+        "title": "How participants checked AI output",
+        "total": 12,
+        "unit": "participants",
+        "items": [
+          [
+            "Searching the web",
+            9
+          ],
+          [
+            "Checking sources or readings",
+            7
+          ],
+          [
+            "Checking only when something looked wrong",
+            6
+          ],
+          [
+            "Asking a classmate or friend",
+            5
+          ]
+        ]
+      }
     },
     "insight": {
-      "text": "Young adults learn prompting by trial and error. They know AI output should be verified, yet verification has not become a habit."
+      "text": "Young adults learn prompting by trial and error. They know AI output should be verified, yet verification has not become a habit.",
+      "points": [
+        "Trust depends on the stakes. Participants checked more carefully when grades or work quality were at risk.",
+        "8 of 12 felt confident but checked inconsistently, and 7 of 12 struggled to spot factual errors."
+      ],
+      "chart": {
+        "title": "The support participants asked for",
+        "total": 12,
+        "unit": "participants",
+        "items": [
+          [
+            "Verifying output",
+            10
+          ],
+          [
+            "Writing better prompts",
+            9
+          ],
+          [
+            "Using AI ethically",
+            8
+          ],
+          [
+            "Building AI into a workflow",
+            7
+          ]
+        ],
+        "note": "With twelve interviews, these are patterns to explore rather than statistics."
+      }
     },
     "decision": {
       "text": "We proposed one recommendation for each insight.",
@@ -56,12 +116,18 @@
       "text": "Our project was a Top 5 Finalist among 450+ entries."
     },
     "part": {
-      "need": "Bạn phỏng vấn, phân tích hay viết phần đề xuất?"
+      "text": "I was one of six researchers. Each of us recruited and interviewed two participants, using one shared interview guide."
     }
   },
   "images": [],
   "award": {
     "label": "Finalist, among 450+ entries",
     "context": "An AI adoption research project on young adults' prompting, confidence and verification behaviours."
-  }
+  },
+  "slides": [
+    "Decision problem, research questions and objectives",
+    "Interview guide",
+    "Key insights and recommendations"
+  ],
+  "slidesNoun": "pages"
 }

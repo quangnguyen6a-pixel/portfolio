@@ -277,6 +277,20 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .steps h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 .steps p { margin-top: 0.25rem; }
 .step-result { font-weight: 700; }
+/* Charts in a chapter: one colour, one row for each answer, the value always in words */
+.chart { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); font-size: 1rem; line-height: 1.4; }
+.chart figcaption { font-size: 1.1875rem; font-weight: 700; }
+.chart dl > div { display: grid; gap: 0.3rem 1.25rem; margin-top: 0.9rem; }
+.chart dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
+.chart-marks { display: flex; flex: none; gap: 0.3rem; }
+.chart-marks i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: rgb(31 27 58 / 0.16); }
+.chart-marks .is-on { background: var(--color-primary); }
+.chart-marks.is-bar { width: min(12rem, 45vw); }
+.chart-marks.is-bar i { height: 0.8rem; border-radius: 0 4px 4px 0; }
+.chart-value { font-variant-numeric: tabular-nums; }
+.chart-note { margin-top: 1rem; color: var(--color-muted); }
+@media (min-width: 36rem) { .chart dl > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: center; } }
+@media (forced-colors: active) { .chart-marks i { border: 1px solid CanvasText; } .chart-marks .is-on { background: CanvasText; forced-color-adjust: none; } }
 .sources { margin-top: 1.5rem; color: var(--color-muted); font-size: 1rem; }
 .need { padding: 1rem 1.25rem; border: 2px dashed var(--color-primary); font-size: 1.125rem; }
 .pane p + .need { margin-top: 1.5rem; }
@@ -386,7 +400,7 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
 }
 .facts dt { color: var(--color-muted); font-size: 1rem; }
 .facts dd { font-weight: 500; }
-.shots { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
+.shots { display: grid; align-items: start; gap: clamp(1.25rem, 3vw, 2.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) clamp(3rem, 7vw, 6rem); }
 .shots figcaption { margin-top: 0.5rem; color: var(--color-muted); font-size: 1rem; }
 
 
@@ -445,6 +459,8 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .contact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .contact-q { width: clamp(9rem, 17vw, 16rem); margin-right: 1.5rem; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .shots:has(figure + figure) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wins:has(li:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shelf li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
   .shelf li h3 { grid-row: 1 / 3; }
   .shelf li h3 + p { margin-top: 0; }

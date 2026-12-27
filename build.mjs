@@ -269,6 +269,12 @@ const numbersBand = (project) => project.numbers.length ? `
 // Rounds of a competition in order, with who moved on after each one
 const steps = (list) => list ? `<ol class="steps">${list.map((step) => `
           <li><h3>${esc(step.name)}</h3>${step.when ? `<p class="when">${esc(step.when)}</p>` : ""}<p>${esc(step.text)}</p>${step.result ? `<p class="step-result">${esc(step.result)}</p>` : ""}</li>`).join("")}</ol>` : "";
+// A small chart inside a chapter. Small groups are drawn as one dot for each person, larger totals as a bar. Every value is also written out
+const chart = (c) => c ? `<figure class="chart"><figcaption>${esc(c.title)}</figcaption><dl>${c.items.map(([name, value]) => `
+          <div><dt>${esc(name)}</dt><dd><span class="chart-marks${c.total <= 20 ? "" : " is-bar"}" aria-hidden="true">${c.total <= 20
+            ? Array.from({ length: c.total }, (_, i) => `<i${i < value ? ' class="is-on"' : ""}></i>`).join("")
+            : `<i class="is-on" style="width:${(value / Math.max(...c.items.map((item) => item[1]))) * 100}%"></i>`}</span><span class="chart-value">${value} of ${c.total} ${esc(c.unit)}</span></dd></div>`).join("")}
+          </dl>${c.note ? `<p class="chart-note">${esc(c.note)}</p>` : ""}</figure>` : "";
 // Facts that come from someone else always name their source
 const sources = (list) => list ? `<p class="sources">${list.length > 1 ? "Sources" : "Source"}: ${list.map(({ name, url }) => `<a href="${esc(url)}">${esc(name)}</a>`).join(", ")}</p>` : "";
 
@@ -276,7 +282,7 @@ const chapters = (project) => `
     <div class="pick chapters ${categoryOf[project.slug].slug}">${chaptersOf(project).map((c, i) => `
       <details name="chapters"${i ? "" : " open"}${draft && c.need ? ' class="is-waiting"' : ""}>
         <summary><h2>${esc(c.name)}</h2></summary>
-        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${steps(c.steps)}${sources(c.sources)}${
+        <div class="pane" id="${c.key}">${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.points ? `<ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>` : ""}${steps(c.steps)}${chart(c.chart)}${sources(c.sources)}${
           c.need && draft ? `<p class="need" lang="vi"><strong>Chờ nội dung của bạn.</strong> ${esc(c.need)}</p>` : ""}</div>
       </details>`).join("")}
     </div>`;
@@ -284,7 +290,7 @@ const chapters = (project) => `
 // The work a team handed in. Files in public/work appear by themselves:
 // <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
 const workFiles = readdirSync("public/work");
-const submission = ({ slug, client, slides: titles = [] }) => {
+const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides" }) => {
   const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
   const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
   const deck = workFiles.includes(`${slug}.pdf`);
@@ -296,7 +302,7 @@ const submission = ({ slug, client, slides: titles = [] }) => {
   return `
     <section class="submission glass">
       <h2>Our submission</h2>
-      <p>${slides.length ? "Selected slides from the work our team handed in. Open one to read it in full size." : "The work our team handed in."}</p>${slides.length ? `
+      <p>${slides.length ? `Selected ${slidesNoun} from the work our team handed in. Open one to read it in full size.` : "The work our team handed in."}</p>${slides.length ? `
       <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
         <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(titles[i] ?? `${client} submission, slide ${i + 1} of ${slides.length}`)}" loading="lazy"></a></li>`).join("")}
       </ul>` : ""}${deck ? `
