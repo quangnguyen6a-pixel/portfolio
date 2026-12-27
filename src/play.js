@@ -1,10 +1,9 @@
-// Everything that answers the visitor's hand: cards that lean, shapes that follow, petals, counting numbers.
+// Everything that answers the visitor's hand: cards that lean, shapes that follow and petals.
 // All of it is extra. The pages read and work the same without this file, or when a visitor asks for less motion.
 const PLAY = {
   lean: 3.5,       // how far a card leans, in degrees
   magnet: 0.22,   // how strongly buttons are drawn to the pointer
   pieces: 11,     // petals or bubbles in one press
-  count: 900,     // how long a number counts, in milliseconds
 };
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 const categoryNames = ["professional", "academic", "leadership"];
@@ -128,42 +127,7 @@ document.addEventListener("click", (event) => {
   burst(x, y, nameOf(place));
 });
 
-/* ---------- Numbers count up to their value ---------- */
-const counting = new WeakMap();
-function countUp(element, length = PLAY.count) {
-  const text = counting.get(element) ?? element.textContent;
-  const [, before, digits, after] = text.match(/^([^\d]*)([\d,]+)([^\d]*)$/) ?? [];
-  const goal = Number(digits?.replaceAll(",", ""));
-  if (quiet.matches || counting.has(element) || !(goal > 2) || /[a-z]/i.test(text)) return;
-  counting.set(element, text);
-  element.style.minWidth = `${element.getBoundingClientRect().width}px`; // nothing beside it moves
-  let over = false;
-  const finish = () => {
-    if (over) return;
-    over = true;
-    element.textContent = text;
-    element.style.minWidth = "";
-    counting.delete(element);
-  };
-  const began = performance.now();
-  const step = (now) => {
-    if (over) return;
-    const at = Math.min((now - began) / length, 1);
-    if (at === 1) return finish();
-    const value = Math.round(goal * (1 - (1 - at) ** 4));
-    element.textContent = before + (digits.includes(",") ? value.toLocaleString("en-US") : value) + after;
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-  setTimeout(finish, length + 250); // the true number always stands in the end
-}
-document.addEventListener("toggle", (event) => {
-  if (!event.target.open) return;
-  if (event.target.matches(".ask")) countUp(event.target.querySelector(".figure"), 600);
-  if (event.target.matches(".results details")) event.target.querySelectorAll(".trail strong").forEach((number) => countUp(number, 700));
-}, true);
-
-/* ---------- Arrow keys walk through the results and the chapters ---------- */
+/* ---------- Arrow keys walk through the chapters ---------- */
 document.addEventListener("keydown", (event) => {
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   const summary = step && event.target.closest?.(".pick summary");
@@ -211,14 +175,6 @@ function startPlay() {
   }, { rootMargin: "-45% 0px -45% 0px" });
   document.querySelectorAll("main > *, .glance > *").forEach((part) => { if (!part.matches(".glance")) mood.observe(part); });
 
-  const numbers = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      numbers.unobserve(target);
-      countUp(target);
-    }
-  }, { threshold: 0.4 });
-  document.querySelectorAll(".band .figure, .results details[open] .trail strong").forEach((number) => numbers.observe(number));
-  watchers = [mood, numbers];
+  watchers = [mood];
 }
 startPlay();

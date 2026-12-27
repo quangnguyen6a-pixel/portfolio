@@ -54,11 +54,11 @@
       "text": "Patients want to keep going but feel overwhelmed, and need emotional support from medical staff and caretakers. Medical staff need encouragement too, which made words of support the link between both groups."
     },
     "decision": {
-      "text": "We proposed one integrated campaign, Những cánh thư chở nắng vẽ cầu vồng, in three phases from October to December.",
+      "text": "We proposed one integrated campaign in three phases from October to December. Its Vietnamese title translates as \"Letters that carry sunshine and draw a rainbow\".",
       "points": [
-        "Nắng (sunshine): encouraging messages for patients inside the hospital and on digital channels.",
-        "Cánh thư (letters): thank-you messages from patients, caregivers and doctors, brought together in a public digital mosaic.",
-        "Cầu vồng (rainbow): a branded video and a two-day health conference that marks the anniversary."
+        "Sunshine: encouraging messages for patients inside the hospital and on digital channels.",
+        "Letters: thank-you messages from patients, caregivers and doctors, brought together in a public digital mosaic.",
+        "Rainbow: a branded video and a two-day health conference that marks the anniversary."
       ]
     },
     "outcome": {
@@ -71,5 +71,9 @@
     "Key message and tone of voice",
     "Three-phase execution plan",
     "First phase, messages inside the hospital"
-  ]
+  ],
+  "award": {
+    "label": "Team with the Creative Idea, among 500+ participants",
+    "context": "One campaign for a 30th anniversary and for patients who give up on treatment too early."
+  }
 }

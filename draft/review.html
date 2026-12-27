@@ -1,0 +1,26 @@
+
+    <div class="review" lang="vi">
+      <p><a href="index.html">Quay lại trang chủ bản thử</a></p>
+      <h1>So sánh logo</h1>
+      <div class="pair">
+        <section class="glass"><h2>Hiện tại</h2><div class="set"><span class="old"><img src="img/before/savills.png" alt="Savills, bản cũ"></span><span class="old"><img src="img/before/redbus.png" alt="redBus, bản cũ"></span></div><p>Hai ô trắng viền đen cùng cỡ. redBus trông lớn hơn, còn khung nổi hơn cả logo.</p></section>
+        <section class="glass"><h2>Đề xuất</h2><div class="set"><span class="logo" style="--h:56"><img src="img/logos/savills.png" alt="Savills"></span><span class="logo" style="--h:65"><img src="img/logos/redbus.png" alt="redBus"></span></div><p>Bỏ khung và nền trắng. Savills cao 56 px, redBus cao 64 px vì nét mảnh hơn, nên mắt thấy ngang nhau.</p></section>
+      </div>
+      <section class="glass"><h2>Cả bộ, cùng một quy tắc</h2><div class="set"><span class="logo" style="--h:56"><img src="img/logos/savills.png" alt="Savills"></span><span class="logo" style="--h:65"><img src="img/logos/redbus.png" alt="redBus"></span><span class="logo" style="--h:39"><img src="img/logos/dragon-capital.png" alt="Dragon Capital"></span><span class="logo" style="--h:41"><img src="img/logos/canifa.png" alt="CANIFA"></span><span class="logo" style="--h:30"><img src="img/logos/pathfindr.png" alt="Pathfindr"></span><span class="logo" style="--h:23"><img src="img/logos/pizza-4ps.png" alt="Pizza 4P's"></span><span class="logo" style="--h:35"><img src="img/logos/hsbc.png" alt="HSBC"></span><span class="logo" style="--h:23"><img src="img/logos/aiesec.png" alt="AIESEC"></span><span class="logo" style="--h:53"><img src="img/logos/topi.png" alt="TOPI"></span><span class="logo" style="--h:41"><img src="img/logos/rmit.png" alt="RMIT"></span></div><p>Logo càng dài hoặc càng đặc màu thì càng thấp. Màu và tỉ lệ gốc giữ nguyên.</p></section>
+      <section class="glass"><h2>Cần bạn gửi</h2>
+        <ul><li><strong>University Medical Centre HCMC</strong> và <strong>SIFE RMIT Vietnam</strong>: chưa có logo, đang hiện tên bằng chữ.</li>
+        <li><strong>redBus</strong>: file hiện tại chỉ rộng 217 px, đủ cho trang chủ nhưng sẽ hơi mờ khi phóng lớn. Nếu có bản SVG thì tốt nhất.</li></ul></section>
+    </div>
+    <style>
+      .review { display: grid; gap: 1.25rem; padding: 2rem var(--outside) 6rem; }
+      .review h1 { font-size: clamp(2.125rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.03em; }
+      .review h2 { font-size: 1.375rem; margin-bottom: 1rem; }
+      .review section { padding: var(--inside); }
+      .review section p { max-width: 60ch; margin-top: 1rem; }
+      .review li + li { margin-top: 0.6rem; }
+      .review .set { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+      .pair { display: grid; gap: 1.25rem; }
+      .old { display: grid; place-items: center; width: min(15rem, 100%); aspect-ratio: 5 / 2; padding: 0.85rem 1.1rem; background: #fff; border: 1.5px solid var(--color-ink); border-radius: 0.875rem; }
+      .old img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+      @media (min-width: 52rem) { .pair { grid-template-columns: 1fr 1fr; } }
+    </style>

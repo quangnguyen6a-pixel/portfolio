@@ -86,7 +86,7 @@
 /* ---------- Hero: the Q draws itself before it sweeps the headline ---------- */
 .motion .hero.is-drawing .lens-ring circle { stroke-dasharray: 1.01; animation: write 0.7s ease-in-out both; }
 .motion .hero.is-drawing .lens-ring path { stroke-dasharray: 1.01; animation: write 0.25s 0.65s ease-out both; }
-.motion .hero.is-closed .hero-vi { clip-path: circle(0px at var(--x) var(--y)); transition: none; }
+.motion .hero.is-closed .hero-under { clip-path: circle(0px at var(--x) var(--y)); transition: none; }
 
 /* ---------- Contact: the Q rolls in ---------- */
 .contact-q { overflow: visible; fill: none; stroke: var(--color-academic); stroke-width: 10; }
@@ -95,18 +95,8 @@
 .motion .contact.play .contact-q { animation-play-state: running; }
 @keyframes roll { from { transform: translateX(45%) rotate(200deg); opacity: 0; } }
 
-/* ---------- Data: first the number, then what it means, then the proof ---------- */
-.motion .surface:not(.play) .figure, .motion .share:not(.play) .figure { clip-path: inset(0 0 100% 0); }
-.motion .play .figure { animation: uncover 0.42s var(--ease) both; }
-.motion .play .logos { animation: settle 0.36s 0.26s var(--ease) both; }
-.motion .play .label { animation: settle 0.36s 0.14s var(--ease) both; }
-.motion .ask[open] .answer { animation: settle 0.32s var(--ease) both; }
+/* Figures are revealed by motion.js, on top of their visible state */
 .motion .pick details[open] .pane { animation: settle 0.36s var(--ease) both; }
-.motion .results details[open] .pane .figure { animation: uncover 0.42s 0.06s var(--ease) both; }
-.motion .results details[open] .trail li { animation: settle 0.36s 0.24s var(--ease) both; }
-.motion .results details[open] .trail li:nth-child(2) { animation-delay: 0.32s; }
-.motion .results details[open] .trail li:nth-child(3) { animation-delay: 0.4s; }
-@keyframes uncover { from { clip-path: inset(-10% 0 100% 0); } to { clip-path: inset(-10% -5% -20% -5%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Opening a project: its colour spreads over the page ---------- */

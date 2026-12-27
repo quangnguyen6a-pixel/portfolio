@@ -59,5 +59,9 @@
       "need": "Bạn phỏng vấn, phân tích hay viết phần đề xuất?"
     }
   },
-  "images": []
+  "images": [],
+  "award": {
+    "label": "Finalist, among 450+ entries",
+    "context": "An AI adoption research project on young adults' prompting, confidence and verification behaviours."
+  }
 }
