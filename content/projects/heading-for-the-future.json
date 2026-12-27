@@ -53,6 +53,8 @@
   "plan": [
     "scale",
     "format",
+    "case",
+    "decision",
     "part",
     "outcome"
   ],
@@ -112,15 +114,58 @@
       ]
     },
     "part": {
-      "text": "I was the Strategic Planner in a team of three, responsible for the strategy sections of our submission."
+      "text": "As Strategic Planner in a team of three, I worked on the strategy that would carry the campaign to its objectives, then connected it to the creative idea and the execution roadmap.",
+      "points": [
+        "Strategy: how the audience should move from waiting for the right occasion to setting time aside for each other.",
+        "Creative: the link between that shift and the big idea.",
+        "Execution: the role of each stage in the six-week roadmap."
+      ]
     },
     "outcome": {
       "text": "Our team is among the Top 4 Finalist Teams. The final is expected on 3 January 2027."
+    },
+    "case": {
+      "name": "The case we solved",
+      "text": "The case centred on Market 4P's, the retail brand of Pizza 4P's. The task was a six-week omnichannel plan to sell more frozen pizza online and bring customers back.",
+      "points": [
+        "Audience: couples aged 22 to 35 with busy schedules, who love Pizza 4P's but have not tried its frozen pizza.",
+        "Insight: they want to set aside time for a proper date at home, as long as it takes little preparation.",
+        "Big idea: Freshly “reserved”, Peacefully LOVE. A pizza in the freezer becomes a date already booked."
+      ]
+    },
+    "decision": {
+      "text": "The strategy would move frozen pizza from a quick fix on a busy day to something kept ready for a date at home. Each stage of the plan was designed to remove one barrier.",
+      "steps": [
+        {
+          "name": "Awaken the need",
+          "when": "Weeks 1–2",
+          "text": "Barrier: frozen pizza does not feel relevant to a date. A social stunt would open the idea, and sampling booths would let couples test the quality."
+        },
+        {
+          "name": "Turn it into a purchase",
+          "when": "Weeks 3–4",
+          "text": "Barrier: no reason to buy ahead. Creators would suggest complete date meals, linked to Shopee and TikTok Shop."
+        },
+        {
+          "name": "Keep the habit",
+          "when": "Weeks 5–6",
+          "text": "Barrier: one good experience does not guarantee another. Zalo messages would give couples a reason to plan the next date."
+        }
+      ]
     }
   },
   "images": [],
   "award": {
     "label": "Finalist Teams",
     "context": "Digital Marketing Track, with a business case for Pizza 4P's. I was the Strategic Planner in a team of three."
-  }
+  },
+  "slides": [
+    "Strategic approach, where brand strength, product advantage and customer desire meet",
+    "The shift in customer behaviour and the strategic mechanism behind it",
+    "Six-week strategic roadmap, with a barrier and an answer for each stage",
+    "Big idea and key message",
+    "Visual identity and art direction",
+    "Customer journey across the six weeks"
+  ],
+  "slidesNote": "The slides are in Vietnamese."
 }

@@ -296,7 +296,7 @@ const video = (v) => v ? `
       <div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div>
       <a class="button" href="${esc(v.url)}" target="_blank" rel="noopener">Watch on ${v.url.includes("drive.google") ? "Google Drive" : "YouTube"}</a>
     </section>` : "";
-const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides" }) => {
+const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides", slidesNote }) => {
   const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
   const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
   const deck = workFiles.includes(`${slug}.pdf`);
@@ -308,7 +308,7 @@ const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides" }
   return `
     <section class="submission glass">
       <h2>Our submission</h2>
-      <p>${slides.length ? `Selected ${slidesNoun} from the work our team handed in. Open one to read it in full size.` : "The work our team handed in."}</p>${slides.length ? `
+      <p>${slides.length ? `Selected ${slidesNoun} from the work our team handed in. Open one to read it in full size.${slidesNote ? ` ${esc(slidesNote)}` : ""}` : "The work our team handed in."}</p>${slides.length ? `
       <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
         <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(titles[i] ?? `${client} submission, slide ${i + 1} of ${slides.length}`)}" loading="lazy"></a></li>`).join("")}
       </ul>` : ""}${deck ? `
