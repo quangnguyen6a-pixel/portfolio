@@ -217,9 +217,10 @@ const home = page({
       ${lensLayer(hero.lens)}
       <button class="lens" id="lens" type="button" aria-pressed="false" aria-label="Look behind the headline">${qMark("lens-ring")}</button>
     </section>
-    <div class="intro">
-      <p class="intro-text">${esc(hero.intro)}</p>
-      <p class="hint">${esc(hero.hint)}</p>
+    <div class="intro">${hero.portrait ? `
+      <div class="portrait-stand"><figure class="portrait glass"><img src="img/${esc(hero.portrait.file)}" alt="${esc(hero.portrait.alt)}" width="880" height="1099"></figure></div>` : ""}
+      <div><p class="intro-text">${esc(hero.intro)}</p>
+      <p class="hint">${esc(hero.hint)}</p></div>
     </div>
     </div>
 
