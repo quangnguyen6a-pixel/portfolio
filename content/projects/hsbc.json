@@ -48,6 +48,7 @@
   "plan": [
     "scale",
     "format",
+    "case",
     "part",
     "outcome"
   ],
@@ -107,16 +108,32 @@
       ]
     },
     "part": {
-      "text": "I competed as Solution Strategist, focused on developing the solution my team put forward.",
-      "need": "Bạn kiểm tra câu này giúp tôi. Nếu muốn, thêm một hoặc hai việc bạn trực tiếp làm."
+      "text": "I was one of two Solution Strategists in a team of four, working alongside an analyst and a financial lead. My focus was the solution my team put forward."
     },
     "outcome": {
       "text": "My team was one of the Top 5 finalist teams in the final round, and was named among the Top 3 Best Performing Teams."
+    },
+    "case": {
+      "name": "The case we solved",
+      "text": "The case-solving round asked how Tencent could lead in the AI era. Tencent already had the services and the users in China, but each service worked on its own. Abroad, changing rules made its AI cloud hard to scale. We proposed a different answer for each market.",
+      "points": [
+        "In China, one shared assistant would connect games, social and payments around the same user, so that each service leads to the next.",
+        "Abroad, the core product would stay the same while local partners adapt compliance and support. We called it one passport, with a new visa for each market.",
+        "Both plans would grow in stages. Each stage is tested before Tencent commits to the next."
+      ]
     }
   },
   "images": [],
   "award": {
     "label": "Best Performing Teams",
     "context": "The RMIT screening for a competition that has drawn more than 100,000 students since 2008."
-  }
+  },
+  "slides": [
+    "Analysis summary, the domestic and global issues with an insight for each",
+    "The connected customer journey, from play to discover, buy and pay",
+    "How one assistant works across selected Tencent services",
+    "Implementation roadmap in four phases",
+    "Global expansion with local partners and enterprise clients",
+    "Execution plan for global expansion in five phases"
+  ]
 }
