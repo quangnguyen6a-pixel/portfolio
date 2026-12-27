@@ -108,7 +108,11 @@
       ]
     },
     "part": {
-      "text": "I was one of two Solution Strategists in a team of four, working alongside an analyst and a financial lead. My focus was the solution my team put forward."
+      "text": "I competed as Solution Strategist in a team of four. Our analysis identified the issues first, and I worked on the recommendations that answered them.",
+      "points": [
+        "For the domestic issue, services that did not connect around the same user, the recommendation was to integrate them.",
+        "For the global issue, rules that differ in every market, the recommendation was to keep one core and adapt only what local rules require."
+      ]
     },
     "outcome": {
       "text": "My team was one of the Top 5 finalist teams in the final round, and was named among the Top 3 Best Performing Teams."
