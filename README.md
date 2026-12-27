@@ -21,6 +21,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 ## Việc hay làm
 
+**Thêm link video:** trong file của dự án (ví dụ `content/projects/dragon-capital.json`), sửa `url` trong mục `video`. Link Google Drive hoặc YouTube đều được, nhưng phải mở được khi không đăng nhập.
+
 **Thêm LinkedIn hoặc CV:** trong `content/site.json`, điền `linkedin`, và điền `cv` là `docs/cv.pdf` sau khi tải CV lên `public/docs/cv.pdf`. Ô nào để trống thì không hiện.
 
 **Thêm hình vào dự án:** tải hình lên `public/img/`, rồi thêm vào `images` của dự án:

@@ -290,6 +290,12 @@ const chapters = (project) => `
 // The work a team handed in. Files in public/work appear by themselves:
 // <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
 const workFiles = readdirSync("public/work");
+// A video that lives somewhere else, such as Google Drive or YouTube. The site only links to it
+const video = (v) => v ? `
+    <section class="video glass">
+      <div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div>
+      <a class="button" href="${esc(v.url)}" target="_blank" rel="noopener">Watch on ${v.url.includes("drive.google") ? "Google Drive" : "YouTube"}</a>
+    </section>` : "";
 const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides" }) => {
   const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
   const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
@@ -338,7 +344,7 @@ const casePage = (project, next) => page({
     </div>
     <dl class="facts glass">${Object.entries({ ...project.facts, ...(project.status && { Status: project.status }) }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>${numbersBand(project)}${chapters(project)}${submission(project)}${articles(project.articles)}${figures(project.images)}
+    </dl>${numbersBand(project)}${chapters(project)}${video(project.video)}${submission(project)}${articles(project.articles)}${figures(project.images)}
 ${next ? `
     <h2 class="wall-title">Explore next</h2>
     <div class="wall is-single">${block(next, "../", "h3")}

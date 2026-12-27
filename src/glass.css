@@ -177,6 +177,12 @@ main > *, .glance-block { position: relative; }
 .shelf li:last-child { border-bottom: 0; padding-bottom: 0; }
 .shots img { border-radius: var(--round-inner); }
 
+/* A link to a video */
+.video { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin: clamp(2rem, 4vw, 3.5rem) var(--outside) 0; padding: var(--inside); }
+.video h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
+.video p { margin-top: 0.5rem; }
+.video + .submission { margin-top: clamp(0.75rem, 1.6vw, 1.5rem); }
+
 /* The work a team handed in: slides in a row that is swiped or scrolled */
 .submission { margin: clamp(2rem, 4vw, 3.5rem) var(--outside) 0; padding: var(--inside); }
 .submission h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
