@@ -33,7 +33,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Con số ở trang chủ:** mỗi số có `figure`, `label` và `context` trong `categories`. Kết quả các cuộc thi nằm ở `award` trong file dự án.
 
-**Kính Q:** nội dung nằm ở `hero.lenses` trong `content/site.json`, `hero.lens` chọn phiên bản đang dùng.
+**Kính Q:** nội dung nằm ở `hero.lens` trong `content/site.json`.
 
 **Phần Brands:** sửa `brands` trong `content/site.json`. Nhóm có `runs` là dải logo chạy. Tốc độ là `run` ở đầu `src/play.js`.
 

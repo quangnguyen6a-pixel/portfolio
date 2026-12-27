@@ -7,93 +7,31 @@
     "english": "I start with a question and follow the evidence.",
     "hint": "I go by Q. Move the Q over the headline to see what sits behind it, or press it to open the full view.",
     "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam, following a Digital Marketing internship at Savills Vietnam. My work spans SEO, consumer research, marketing strategy and business case competitions, with one focus throughout: turning evidence into decisions a team can act on.",
-    "lens": "surface",
-    "lenses": {
-      "surface": {
-        "rest": "Look closer",
-        "label": "Look beyond the headline: how I work",
-        "notes": [
-          {
-            "title": "Research the problem",
-            "text": "How young adults use, trust and verify AI",
-            "from": "Pathfindr"
-          },
-          {
-            "title": "Question the assumptions",
-            "text": "Is investing only for professionals?",
-            "from": "Dragon Capital"
-          },
-          {
-            "title": "Connect the evidence",
-            "text": "PESTLE and CAGE pointed to Malaysia",
-            "from": "CANIFA"
-          },
-          {
-            "title": "Develop the strategy",
-            "text": "An omnichannel case for Pizza 4P's",
-            "from": "Heading for the Future"
-          }
-        ]
-      },
-      "path": {
-        "rest": "Follow the Q",
-        "label": "From one question to a strategy",
-        "notes": [
-          {
-            "title": "Question",
-            "text": "How do you get mothers to see investing differently?"
-          },
-          {
-            "title": "Evidence",
-            "text": "Investing felt complex, and only for professionals"
-          },
-          {
-            "title": "Insight",
-            "text": "A mother who invests in herself becomes a role model"
-          },
-          {
-            "title": "Strategy",
-            "text": "Three content pillars across three months",
-            "from": "Dragon Capital, Grand Prize"
-          }
-        ]
-      },
-      "evidence": {
-        "rest": "See the evidence",
-        "label": "See the evidence behind the headline",
-        "notes": [
-          {
-            "title": "~30",
-            "text": "content pieces a month",
-            "from": "Savills Vietnam"
-          },
-          {
-            "title": "Grand Prize",
-            "text": "Best Strategy and Video",
-            "from": "Dragon Capital"
-          },
-          {
-            "title": "Top 5",
-            "text": "Finalist, 450+ entries",
-            "from": "Pathfindr"
-          },
-          {
-            "title": "15",
-            "text": "members led",
-            "from": "Peaking Point 2025"
-          },
-          {
-            "title": "Top 3",
-            "text": "Best Performing Teams",
-            "from": "HSBC Business Case Competition"
-          },
-          {
-            "title": "1,022",
-            "text": "registrations, team outcome",
-            "from": "Peaking Point 2025"
-          }
-        ]
-      }
+    "lens": {
+      "rest": "Look closer",
+      "label": "Look beyond the headline: how I work",
+      "notes": [
+        {
+          "title": "Research the problem",
+          "text": "How young adults use, trust and verify AI",
+          "from": "Pathfindr"
+        },
+        {
+          "title": "Question the assumptions",
+          "text": "Is investing only for professionals?",
+          "from": "Dragon Capital"
+        },
+        {
+          "title": "Connect the evidence",
+          "text": "PESTLE and CAGE pointed to Malaysia",
+          "from": "CANIFA"
+        },
+        {
+          "title": "Develop the strategy",
+          "text": "An omnichannel case for Pizza 4P's",
+          "from": "Heading for the Future"
+        }
+      ]
     }
   },
   "contact": {

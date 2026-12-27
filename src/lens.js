@@ -6,7 +6,7 @@ function startLens() {
   const lens = document.getElementById("lens");
   if (!hero || !lens) return;
   const headline = hero.querySelector(".hero-layer");
-  const layer = () => hero.querySelector(".hero-under:not([hidden])");
+  const layer = () => hero.querySelector(".hero-under");
   const isOpen = () => hero.classList.contains("is-open");
   const clamp = (value, max) => Math.min(Math.max(value, 0), max);
 
@@ -23,11 +23,10 @@ function startLens() {
   const moveTo = (x, y) => {
     hero.style.setProperty("--x", `${clamp(x, hero.clientWidth)}px`);
     hero.style.setProperty("--y", `${clamp(y, hero.clientHeight)}px`);
-    // The ring fills up as the Q gets further along the notes
+    // The note under the Q grows a little
     const list = notes();
     const { element, far } = nearest(x, y);
     list.forEach((note) => note.element.classList.toggle("is-near", note.element === element && far < lens.offsetWidth * 0.55));
-    lens.style.setProperty("--done", hero.classList.contains("is-moving") ? (list.findIndex((note) => note.element === element) + 1) / list.length : 0);
   };
 
   // The Q catches up with the hand instead of jumping to it, and settles on a note that is close
@@ -65,7 +64,6 @@ function startLens() {
     hero.classList.remove("is-moving");
     hero.style.removeProperty("--x");
     hero.style.removeProperty("--y");
-    lens.style.removeProperty("--done");
     hero.querySelectorAll(".is-near").forEach((note) => note.classList.remove("is-near"));
   };
   const follow = (event) => {

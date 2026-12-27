@@ -178,9 +178,9 @@ const articles = (shelf) => shelf ? `
 /* ---------- Pages ---------- */
 
 const { hero } = site;
-// What the Q uncovers. A DRAFT=1 build holds all three concepts, with a switch to compare them
-const lensLayer = (key, { rest, label, notes }) => `
-      <div class="hero-layer hero-under is-${key}" aria-hidden="true"${key === hero.lens ? "" : " hidden"}>
+// What the Q uncovers behind the headline
+const lensLayer = ({ rest, label, notes }) => `
+      <div class="hero-layer hero-under" aria-hidden="true">
         <p class="under-label">${esc(label)}</p>
         <ul class="notes">${notes.map((note) => `
           <li><strong>${esc(note.title)}</strong><span>${esc(note.text)}</span>${note.from ? `<em>${esc(note.from)}</em>` : ""}</li>`).join("")}
@@ -209,13 +209,13 @@ const home = page({
   title: site.title,
   description: site.description,
   root: "",
-  script: `\n  <script src="lens.js"></script>${draft ? `\n  <script>${readFileSync("draft/bar.js", "utf8")}</script>` : ""}`,
+  script: `\n  <script src="lens.js"></script>`,
   body: `
     <div class="top">
     <section class="hero" id="hero">
       <div class="hero-layer"><h1 class="headline">${esc(hero.english)}</h1></div>
-      ${Object.entries(hero.lenses).filter(([key]) => draft || key === hero.lens).map(([key, lens]) => lensLayer(key, lens)).join("")}
-      <button class="lens" id="lens" type="button" aria-pressed="false" aria-label="Look behind the headline">${qMark("lens-ring").replace("<path", `<circle class="done" cx="50" cy="50" r="45" pathLength="1"/><path`)}</button>
+      ${lensLayer(hero.lens)}
+      <button class="lens" id="lens" type="button" aria-pressed="false" aria-label="Look behind the headline">${qMark("lens-ring")}</button>
     </section>
     <div class="intro">
       <p class="intro-text">${esc(hero.intro)}</p>
@@ -254,7 +254,7 @@ ${brands(site.brands)}
         </ul>
       </div>
       ${qMark("contact-q")}
-    </section>${draft ? readFileSync("draft/bar.html", "utf8") : ""}
+    </section>
   `,
 });
 
@@ -349,8 +349,6 @@ mkdirSync("dist/work", { recursive: true });
 cpSync("public", "dist", { recursive: true });
 cpSync("src", "dist", { recursive: true });
 writeFileSync("dist/index.html", home);
-if (draft) cpSync("draft/before", "dist/img/before", { recursive: true });
-if (draft) writeFileSync("dist/review.html", page({ title: "Review", description: "", root: "", body: readFileSync("draft/review.html", "utf8") }));
 site.categories.forEach((category) => writeFileSync(`dist/${category.slug}.html`, categoryPage(category)));
 const ready = projects.filter(isReady);
 // The next project always comes from the same category

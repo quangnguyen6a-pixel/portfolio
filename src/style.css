@@ -102,17 +102,7 @@ strong { font-weight: 500; }
 .notes li { display: grid; align-content: start; justify-self: start; gap: 0.3rem; max-width: calc(var(--r) * 1.75); line-height: 1.25; font-size: 0.9375rem; }
 .notes strong { font-weight: 700; font-size: 1.1875rem; line-height: 1.1; letter-spacing: -0.02em; }
 .notes em { font-style: normal; font-weight: 500; }
-/* One question, followed from left to right */
-.is-path .notes li { padding-top: 0.75rem; position: relative; }
-.is-path .notes li::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; border-top: 3px solid var(--color-ink); }
-.lens-ring .done { stroke: none; }
-.hero:has(.is-path:not([hidden])) .lens-ring .done { stroke: var(--color-ink); stroke-width: 10.5; stroke-dasharray: var(--done, 0) 2; transform: rotate(-90deg); transform-origin: 50px 50px; transition: stroke-dasharray 0.35s var(--ease); }
-.hero:not(.is-moving) .lens-ring .done { visibility: hidden; }
 .hero.is-open .lens::after { content: "Close"; font: 700 calc(var(--r) * 0.3)/1 var(--body); letter-spacing: -0.03em; color: var(--color-ink); }
-/* Figures on squared paper */
-.hero-under.is-evidence { background-image: linear-gradient(rgb(31 27 58 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(31 27 58 / 0.09) 1px, transparent 1px), var(--under-light); background-size: 1.5rem 1.5rem, 1.5rem 1.5rem, auto; }
-.is-evidence .notes { gap: 1rem; }
-.is-evidence .notes strong { font-size: 1.5rem; letter-spacing: -0.04em; }
 .headline {
   max-width: 16ch;
   text-wrap: balance;
@@ -411,17 +401,10 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .hero-under { align-content: center; }
   /* Opened in full, the notes no longer have to fit inside the Q */
   .hero.is-open .notes li { max-width: 24rem; font-size: clamp(1.125rem, 1.45vw, 1.5rem); }
-  .hero.is-open .is-surface .notes strong { font-size: clamp(1.625rem, 2.7vw, 2.75rem); }
-  .hero.is-open .is-path .notes li { max-width: none; font-size: clamp(1rem, 1.3vw, 1.375rem); }
+  .hero.is-open .notes strong { font-size: clamp(1.625rem, 2.7vw, 2.75rem); }
   .notes { width: 62%; gap: clamp(1.75rem, 3.6vw, 3.5rem) 2rem; }
   .notes li { max-width: calc(var(--r) * 1.55); font-size: clamp(1rem, 1.25vw, 1.25rem); gap: 0.45rem; }
   .notes strong { font-size: clamp(1.375rem, 2.15vw, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
-  .is-path .notes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 71%; }
-  .is-path .notes li { max-width: none; padding: 1.1rem 1.1rem 0 0; }
-  .is-path .notes li:last-child::before { width: calc(100% - 1.1rem); }
-  .is-evidence .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 68%; gap: 2.75rem 1rem; }
-  .is-evidence .notes strong { font-size: clamp(1.75rem, 3.1vw, 3.25rem); }
-  .is-evidence .notes li:nth-child(3n + 2) { translate: 0 1.75rem; }
   .intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .is-professional { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
