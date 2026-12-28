@@ -31,7 +31,7 @@ const qMark = (className = "q-mark") => `<svg class="${className}" viewBox="0 0 
   <circle cx="50" cy="50" r="45" pathLength="1"/><path d="M70 70 106 106" pathLength="1"/></svg>`;
 
 const page = ({ title, description, root, body, current = "", script = "" }) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${site.analytics ? ` data-analytics="${esc(site.analytics)}"` : ""}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,11 +59,12 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
     </nav>
   </header>
   <main id="main">${body}</main>
-  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
+  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City<button class="privacy-link" type="button" hidden>Visit statistics</button></footer>
   <script src="${root}${asset("field.js")}"></script>
   <script src="${root}${asset("pick.js")}"></script>
   <script src="${root}${asset("motion.js")}"></script>
-  <script src="${root}${asset("play.js")}"></script>${script}
+  <script src="${root}${asset("play.js")}"></script>
+  <script src="${root}${asset("track.js")}"></script>${script}
 </body>
 </html>
 `;

@@ -135,8 +135,8 @@ strong { font-weight: 500; }
   padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
 }
 .hero + .intro { padding-top: 1.75rem; }
-.intro-text { max-width: 60ch; text-wrap: pretty; }
-.hint { max-width: 44ch; margin-top: 1rem; color: var(--color-muted); }
+.intro-text { max-width: 34em; font-size: clamp(1.1875rem, 1.75vw, 1.75rem); line-height: 1.5; letter-spacing: -0.01em; text-wrap: pretty; }
+.hint { max-width: 44ch; margin-top: 1.5rem; color: var(--color-muted); }
 
 /* ---------- Project wall ---------- */
 .wall-title, .row h2, .contact :focus-visible { outline-color: #fff; }
@@ -454,7 +454,9 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .notes { width: 62%; gap: clamp(1.75rem, 3.6vw, 3.5rem) 2rem; }
   .notes li { max-width: calc(var(--r) * 1.55); font-size: clamp(1rem, 1.25vw, 1.25rem); gap: 0.45rem; }
   .notes strong { font-size: clamp(1.375rem, 2.15vw, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
-  .intro { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  /* The words continue the headline on the left, the portrait stands under the Q on the right */
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); align-items: center; }
+  .portrait-stand { grid-area: 1 / 2; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .is-academic .surface { padding-block: clamp(2rem, 3.4vw, 3.25rem); }
   .glance-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: end; }
@@ -518,3 +520,13 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Visit statistics: the question and the way back to it (src/track.js) ---------- */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; }
+.privacy-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.privacy-link[hidden] { display: none; }
+.consent { position: fixed; z-index: 20; right: 1rem; bottom: 1rem; width: min(26rem, calc(100% - 2rem)); padding: 1.1rem 1.25rem; background: var(--color-surface); border: 1.5px solid var(--color-ink); font-size: 1rem; line-height: 1.45; }
+.consent div { display: flex; gap: 0.75rem; margin-top: 0.9rem; }
+.consent button { flex: 1; padding: 0.55rem 1rem; border: 1.5px solid var(--color-ink); background: var(--color-surface); color: var(--color-ink); font: 500 1rem/1.3 var(--body); cursor: pointer; }
+.consent button:hover { background: var(--color-ink); color: var(--color-surface); }
+@media print { .consent { display: none; } }

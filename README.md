@@ -76,3 +76,7 @@ Cần cài một lần: Git, Node.js (bản LTS) và extension **Live Server** t
 ## Font
 
 Google Sans, tải từ Google Fonts, giấy phép SIL Open Font License 1.1.
+
+## Thống kê lượt xem
+
+Mã Google nằm ở `analytics` trong `content/site.json`, để trống là tắt. Phần xử lý nằm trong `src/track.js`. Chỉ đếm trên website đã công khai và chỉ khi người xem bấm **Allow**.
