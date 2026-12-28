@@ -59,7 +59,7 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
     </nav>
   </header>
   <main id="main">${body}</main>
-  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City<button class="privacy-link" type="button" hidden>Visit statistics</button></footer>
+  <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City<button class="privacy-link" type="button" hidden>Cookie settings</button></footer>
   <script src="${root}${asset("field.js")}"></script>
   <script src="${root}${asset("pick.js")}"></script>
   <script src="${root}${asset("motion.js")}"></script>

@@ -34,9 +34,11 @@ function startTracking() {
     if (document.querySelector(".consent")) return;
     const box = document.createElement("section");
     box.className = "consent";
-    box.setAttribute("aria-label", "Visit statistics");
-    box.innerHTML = `<p>May I use Google Analytics cookies to see which pages people visit? They are not used for advertising.</p>
-      <div><button type="button" data-choice="no">No thanks</button><button type="button" data-choice="yes">Allow</button></div>`;
+    box.setAttribute("aria-label", "Cookies");
+    box.innerHTML = `<p>This site uses cookies to understand how it is visited and make it better. Is that okay with you?</p>
+      <details><summary>Learn more</summary><p>The cookies come from Google Analytics and count visits and the pages viewed. They are not used for advertising, and are only set if you accept: closing this box with × means no cookies. You can change your mind under "Cookie settings" at the bottom of any page.</p></details>
+      <div><button type="button" data-choice="yes">Accept</button></div>
+      <button class="consent-close" type="button" data-choice="no" aria-label="Close without accepting cookies" title="Close without accepting">×</button>`;
     box.addEventListener("click", (event) => {
       const choice = event.target.dataset.choice;
       if (!choice) return;
