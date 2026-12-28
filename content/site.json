@@ -570,19 +570,13 @@
         ]
       },
       {
-        "name": "Leadership, Organisers & Partners",
+        "name": "Leadership & Sponsors",
         "items": [
           {
             "name": "SIFE RMIT Vietnam",
             "logo": "sife",
             "project": "sife",
             "tie": "Student organisation"
-          },
-          {
-            "name": "AIESEC in Vietnam",
-            "logo": "aiesec",
-            "project": "heading-for-the-future",
-            "tie": "Competition organiser"
           },
           {
             "name": "TOPI",
