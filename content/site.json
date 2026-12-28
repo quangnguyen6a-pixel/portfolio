@@ -6,7 +6,7 @@
   "hero": {
     "english": "I start with a question and follow the evidence.",
     "hint": "I go by Q. Move the Q over the headline to see what sits behind it, or press it to open the full view.",
-    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam. My experience runs across performance marketing, media planning, SEO and business strategy. I read the data, question the assumptions behind it, then turn the answer into a plan a team can act on.",
+    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam, with marketing internships at redBus Vietnam and Savills Vietnam. My experience runs across performance marketing, media planning, SEO and business strategy. I read the data, question the assumptions behind it, then turn the answer into a plan a team can act on.",
     "lens": {
       "rest": "Look closer",
       "label": "Look beyond the headline: how I work",
@@ -61,7 +61,7 @@
         {
           "project": "redbus",
           "role": "Performance Marketing Intern",
-          "when": "Nov 2026–Present",
+          "when": "Oct–Dec 2026",
           "link": "View redBus experience",
           "company": "An online bus ticketing platform founded in 2006 and part of MakeMyTrip, a NASDAQ-listed travel company. It operates in eight countries across Asia and South America.",
           "scope": "Media planning support on Facebook and TikTok, performance reporting, and search content for domestic routes.",
@@ -366,8 +366,8 @@
           {
             "role": "Performance Marketing Intern",
             "place": "redBus Vietnam",
-            "when": "Nov 2026–Present",
-            "from": "2026-11",
+            "when": "Oct–Dec 2026",
+            "from": "2026-10",
             "to": "2026-12",
             "category": "professional"
           },
@@ -420,7 +420,7 @@
             "role": "Bachelor of Digital Marketing",
             "place": "RMIT University Vietnam",
             "when": "2023–2026",
-            "text": "GPA 3.5/4.0",
+            "text": "GPA 3.5/4.0. IELTS 7.5 Overall, 2025.",
             "from": "2024-01",
             "to": "2026-12",
             "open": true,
@@ -440,7 +440,7 @@
             "category": "academic"
           },
           {
-            "role": "Top 3 Best Performing Teams",
+            "role": "Second Runner-up",
             "place": "HSBC, RMIT SGS Screening",
             "when": "Oct 2026",
             "project": "hsbc",
@@ -618,7 +618,7 @@
       ],
       [
         "Creative & Visual",
-        "Adobe Photoshop, Canva, CapCut"
+        "Adobe Photoshop, Adobe InDesign, Canva, CapCut"
       ]
     ]
   }
