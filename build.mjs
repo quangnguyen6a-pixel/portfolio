@@ -64,6 +64,7 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <script src="${root}${asset("pick.js")}"></script>
   <script src="${root}${asset("motion.js")}"></script>
   <script src="${root}${asset("play.js")}"></script>
+  <script src="${root}${asset("carousel.js")}"></script>
   <script src="${root}${asset("view.js")}"></script>
   <script src="${root}${asset("track.js")}"></script>${script}
 </body>
@@ -340,22 +341,34 @@ const imageSize = (file) => {
   const data = readFileSync(`public/work/${file}`);
   for (let at = 2; at < data.length; at += 2 + data.readUInt16BE(at + 2)) {
     const marker = data[at + 1];
-    if (marker >= 0xc0 && marker <= 0xc3) return `width="${data.readUInt16BE(at + 7)}" height="${data.readUInt16BE(at + 5)}"`;
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      const [height, width] = [data.readUInt16BE(at + 5), data.readUInt16BE(at + 7)];
+      return `${height > width ? 'class="is-tall" ' : ""}width="${width}" height="${height}"`;
+    }
   }
   throw new Error(`${file} is not a JPEG picture`);
 };
-const submission = ({ slug, work }) => work ? `
+const submission = ({ slug, work }) => {
+  if (!work) return "";
+  const total = work.stages.reduce((sum, stage) => sum + stage.items.length, 0);
+  return `
     <section class="submission glass" id="work">
-      <h2>${esc(work.heading ?? "Inside the work")}</h2>
-      <p>${esc(work.intro)} Open any page to read it in full size.</p>${work.stages.map((stage) => `
-      <div class="stage">
-        <div class="stage-name"><h3>${esc(stage.name)}</h3>${stage.text ? `<p>${esc(stage.text)}</p>` : ""}</div>
-        <ul class="pages">${stage.items.map(({ file, caption }) => `
-          <li><a href="../work/${esc(file)}" data-view><img src="../work/${esc(file)}" alt="" ${imageSize(file)} loading="lazy"><span>${esc(caption)}</span></a></li>`).join("")}
-        </ul>
-      </div>`).join("")}${existsSync(`public/work/${slug}.pdf`) ? `
+      <div class="work-head">
+        <div><h2>${esc(work.heading ?? "Inside the work")}</h2>
+          <p>${esc(work.intro)} Open any page to read it in full size.</p></div>
+        <div class="turn" hidden><span class="turn-count" aria-live="polite">1 of ${total}</span>
+          <button type="button" data-turn="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button type="button" data-turn="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      </div>
+      <ol class="stages" aria-label="Stages of the work">${work.stages.map((stage, i) => `
+        <li><a href="#stage-${i + 1}"${i ? "" : ' aria-current="true"'}>${esc(stage.name)}</a></li>`).join("")}
+      </ol>
+      <ul class="track-pages" tabindex="0" aria-label="Pages of the work">${work.stages.map((stage, i) => stage.items.map(({ file, caption }, k) => `
+        <li${k ? "" : ` id="stage-${i + 1}"`} data-stage="${i}"><a href="../work/${esc(file)}" data-view data-name="${esc(stage.name)}"><img src="../work/${esc(file)}" alt="" ${imageSize(file)} loading="lazy"><span class="page-caption">${esc(caption)}</span></a>${stage.text ? `<p class="page-stage">${esc(stage.text)}</p>` : ""}</li>`).join("")).join("")}
+      </ul>${existsSync(`public/work/${slug}.pdf`) ? `
       <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
-    </section>` : "";
+    </section>`;
+};
 
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,

@@ -32,7 +32,7 @@ function buildViewer() {
     if (event.key === "ArrowRight") showPage(at + 1);
     else if (event.key === "ArrowLeft") showPage(at - 1);
   });
-  viewer.addEventListener("close", () => { document.documentElement.style.overflow = ""; pages[at]?.focus(); });
+  viewer.addEventListener("close", () => { document.documentElement.style.overflow = ""; if (pages[at]) { pages[at].focus({ preventScroll: true }); pages[at].closest("li").dispatchEvent(new CustomEvent("bringpage", { bubbles: true })); } });
   document.body.append(viewer);
 }
 
@@ -46,12 +46,12 @@ function zoomPage(large) {
 function showPage(index) {
   at = (index + pages.length) % pages.length;
   const link = pages[at];
-  const caption = link.textContent.trim();
+  const caption = link.querySelector(".page-caption").textContent;
   const image = viewer.querySelector("img");
   image.src = link.getAttribute("href");
   image.alt = caption;
   viewer.querySelector(".viewer-page").scrollTo(0, 0);
-  viewer.querySelector("strong").textContent = link.closest(".stage").querySelector("h3").textContent;
+  viewer.querySelector("strong").textContent = link.dataset.name;
   viewer.querySelector(".viewer-text span").textContent = caption;
   viewer.querySelector(".viewer-count").textContent = `${at + 1} of ${pages.length}`;
   zoomPage(false);
