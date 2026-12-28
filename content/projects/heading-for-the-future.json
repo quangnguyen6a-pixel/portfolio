@@ -18,19 +18,20 @@
   "summary": "An omnichannel marketing case for Pizza 4P's, in a competition that has drawn nearly 3,000 participants.",
   "figure": "Top 4",
   "title": "Finalist Teams",
-  "label": "Pizza 4P's case, Season 4",
+  "label": "Among 350+ teams, Pizza 4P's case",
   "status": "Competition in progress",
   "facts": {
-    "Client": "Pizza 4P's",
-    "Project type": "Competition, Season 4",
-    "Organiser": "AIESEC in Vietnam, Ho Chi Minh South",
+    "Case brand": "Pizza 4P's",
+    "Discipline": "Digital Marketing",
+    "Format": "72-hour business case",
+    "Organiser": "AIESEC in Vietnam",
     "Role": "Strategic Planner"
   },
   "numbers": [
     {
       "figure": "Top 4",
       "title": "Finalist Teams",
-      "label": "Pizza 4P's case, Season 4",
+      "label": "Among 350+ teams, Pizza 4P's case",
       "chapter": "outcome",
       "main": true
     },
@@ -122,7 +123,7 @@
       ]
     },
     "outcome": {
-      "text": "Our team is among the Top 4 Finalist Teams. The final is expected on 3 January 2027."
+      "text": "Our team is among the Top 4 Finalist Teams, from a field of 350+ teams. The final is expected on 3 January 2027."
     },
     "case": {
       "name": "The case we solved",
@@ -156,8 +157,8 @@
   },
   "images": [],
   "award": {
-    "label": "Finalist Teams",
-    "context": "Digital Marketing Track, with a business case for Pizza 4P's. I was the Strategic Planner in a team of three."
+    "label": "Finalist Teams, among 350+ teams",
+    "context": "A 72-hour case on omnichannel digital marketing for Pizza 4P's, in the Digital Marketing track."
   },
   "slides": [
     "Strategic approach, where brand strength, product advantage and customer desire meet",

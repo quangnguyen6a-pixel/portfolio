@@ -11,10 +11,10 @@
   "client": "Savills Vietnam",
   "role": "Digital Marketing Intern, Jun–Sep 2026",
   "question": "How do you turn search demand into discoverable property content?",
-  "summary": "SEO content that connects property buyers and business owners with the answers they search for.",
-  "figure": "~30",
-  "title": "content pieces per month",
-  "label": "SEO, bilingual content and website optimisation",
+  "summary": "SEO, website content and bilingual communications for an international real estate services company.",
+  "figure": "50+",
+  "title": "articles",
+  "label": "Developed and optimised, targeting 30+ keywords",
   "facts": {
     "Organisation": "Savills Vietnam",
     "Role": "Digital Marketing Intern",
@@ -24,22 +24,38 @@
   },
   "numbers": [
     {
-      "figure": "~30",
-      "label": "content pieces per month, in Vietnamese and English",
+      "figure": "50+",
+      "label": "articles developed and optimised",
       "chapter": "part",
       "main": true
+    },
+    {
+      "figure": "30+",
+      "label": "target keywords",
+      "chapter": "part"
+    },
+    {
+      "figure": "6",
+      "label": "business lines supported",
+      "chapter": "challenge"
     }
   ],
   "chapters": {
     "challenge": {
-      "text": "Property buyers and business owners search with very different questions. My role was to translate that search demand into SEO content that answers both."
+      "text": "Six business lines meant six kinds of reader, from property buyers to business owners. My role was to translate their search demand into content that answers each of them."
     },
     "evidence": {
       "text": "I used Semrush, Google Search Console and Google Analytics 4 to review website performance, and supported technical articles with Vietnamese regulatory sources.",
       "need": "Bạn nghiên cứu từ khóa, ý định tìm kiếm và khoảng trống nội dung của đối thủ như thế nào? Kể một ví dụ thật."
     },
     "part": {
-      "text": "I researched, outlined and wrote SEO articles on property topics, in Vietnamese and English."
+      "text": "I researched, outlined, wrote and optimised content in Vietnamese and English, and supported the team's advertising work.",
+      "points": [
+        "Developed and optimised 50+ articles and three webpages.",
+        "Researched and targeted 30+ keywords, with on-page optimisation.",
+        "Managed website content and supported bilingual marketing communications.",
+        "Supported digital advertising for two residential projects."
+      ]
     },
     "deliverables": {
       "points": [
@@ -50,6 +66,23 @@
     },
     "outcome": {
       "need": "Bài nào vào Top 5, với từ khóa nào, và có ảnh Semrush không? 50+ bài và 30+ từ khóa tính như thế nào?"
+    },
+    "company": {
+      "text": "Savills is an international real estate services company. Its work covers areas such as research, valuation, property management, investment, sales and leasing.",
+      "points": [
+        "Founded in the UK in 1855, with over 42,000 people across 70 countries.",
+        "In Vietnam since 1995, with offices in Ho Chi Minh City and Hanoi."
+      ],
+      "sources": [
+        {
+          "name": "Savills Vietnam",
+          "url": "https://www.savills.com.vn/why-savills/"
+        },
+        {
+          "name": "Savills Vietnam news",
+          "url": "https://www.savills.com.vn/insight-and-opinion/savills-news/203268-0/savills-increases-residential-exposure-with-30--acquisition-of-local-market-leader-realplus"
+        }
+      ]
     }
   },
   "articles": {

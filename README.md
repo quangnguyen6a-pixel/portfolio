@@ -39,7 +39,9 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Kính Q:** nội dung nằm ở `hero.lens` trong `content/site.json`.
 
-**Phần Brands:** sửa `brands` trong `content/site.json`. Nhóm có `runs` là dải logo chạy. Tốc độ là `run` ở đầu `src/play.js`.
+**Phần Brands:** sửa `brands` trong `content/site.json`. `tie` là dòng chữ nhỏ dưới tên.
+
+**Năng lực, công cụ, timeline:** sửa `capabilities`, `tools` và `timeline` trong `content/site.json`. Trong timeline, `from` và `to` là tháng để vẽ thanh, `at` là tháng để vẽ chấm, `when` là chữ hiện ra.
 
 **Thẻ dự án:** mọi thẻ đi theo một thứ tự. Trong file dự án, `role` là vai trò hoặc trọng tâm, `question` là câu hỏi, `figure` và `title` là kết quả chính, `label` là bối cảnh, `status` là trạng thái nếu cuộc thi còn diễn ra.
 

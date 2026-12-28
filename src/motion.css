@@ -142,8 +142,8 @@ body[data-mood="leadership"]::after { --glow: #ffbd9c; }
     .brands { animation: turn linear both; animation-timeline: view(); }
     @keyframes turn { from { --turn: -120deg; } to { --turn: 200deg; } }
     /* The journey draws itself while it is read */
-    .journey li::before { transform-origin: top; animation: lengthen linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
-    @keyframes lengthen { from { transform: scaleY(0); } }
+    .track i:not(.is-point) { transform-origin: left; animation: widen linear both; animation-timeline: view(); animation-range: entry 20% cover 32%; }
+    @keyframes widen { from { transform: scaleX(0.08); } }
   }
 }
 @media (prefers-reduced-motion: reduce) { .nav-pill, .burst { display: none; } }

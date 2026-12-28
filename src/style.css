@@ -179,8 +179,6 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 /* ---------- Rows: heading on the left, detail on the right ---------- */
 .row { display: grid; gap: 1.5rem 3rem; padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
 .row + .row { border-top: 1px solid var(--color-line); }
-.list { display: grid; gap: 2.25rem 3rem; }
-.list h3 { font-size: 1.125rem; font-weight: 700; }
 .when, .see { color: var(--color-muted); }
 .see a { color: var(--color-ink); }
 .prose { max-width: 62ch; }
@@ -217,7 +215,7 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .surface { padding: clamp(2rem, 4vw, 3.75rem) var(--gutter); }
 .surface .glance-text { padding: 0 0 2rem; }
 
-.lead .figure { font-size: clamp(5.5rem, 11vw, 10.5rem); line-height: 0.86; letter-spacing: -0.06em; }
+.lead .figure { font-size: clamp(4.5rem, 8vw, 7.5rem); line-height: 0.9; letter-spacing: -0.05em; }
 .lead .label { font-size: clamp(1.25rem, 1.9vw, 1.625rem); }
 
 /* Logos stand directly on the page. --h is the height that gives each one the same visual weight, see content/logos.json */
@@ -225,10 +223,8 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .logo { display: flex; align-items: center; height: 4rem; }
 .logo img { width: auto; height: calc(var(--h) * 1px); max-width: 100%; object-fit: contain; object-position: left; }
 .block-top { display: grid; gap: 0.9rem; }
-.roles .logos { margin-bottom: 0.6rem; }
 .case-hero .logos { margin-top: 1.75rem; }
 
-.roles { display: grid; gap: 1.5rem 2.5rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 2px solid var(--color-ink); }
 
 /* A list with one entry open at a time, used for chapters. See src/pick.js */
 .pick summary { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
@@ -333,14 +329,19 @@ a.block:hover .question { text-decoration: underline; text-decoration-thickness:
 .brands.glass::after { padding: 3px; background: radial-gradient(16rem circle at var(--gx, 50%) var(--gy, 50%), rgb(54 89 227 / var(--shine)), transparent 75%), var(--rim); opacity: 1; }
 .brands::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--rim); filter: blur(1.75rem); opacity: 0.22; transition: opacity 0.35s ease-out; pointer-events: none; }
 .brands.is-lit::before { opacity: 0.55; }
-.brands h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
-.brand-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin-top: 1.5rem; }
-.brand-group { grid-column: 1 / -1; }
-.brand-group h3 { font-size: 1rem; font-weight: 500; color: var(--color-muted); line-height: 1.3; }
-.brand-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.25rem; margin-top: 0.5rem; }
-.brand { position: relative; display: grid; align-content: start; width: fit-content; min-width: min(8rem, 100%); padding: 0.6rem 0; text-decoration: none; isolation: isolate; }
-.brand .logo { height: 4.25rem; margin-bottom: 0.25rem; transition: translate 0.25s var(--ease), scale 0.25s var(--ease); transform-origin: left; }
-.brand .logo img { -webkit-user-drag: none; }
+.brands-head { display: grid; gap: 1.25rem 3rem; }
+.brands h2 span { display: block; }
+.brands h2 { font-size: clamp(1.75rem, 3.3vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.brands-head .button { margin-top: 1.25rem; }
+.brand-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.brand-stats .figure { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
+.brand-group { display: grid; gap: 0.75rem 2rem; margin-top: clamp(1.5rem, 2.4vw, 2rem); padding-top: clamp(1.25rem, 2vw, 1.5rem); border-top: 1px solid var(--hairline); }
+.brand-group h3 { max-width: 16rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.brand-group div > p { max-width: 22rem; margin-top: 0.4rem; color: var(--color-muted); font-size: 1rem; line-height: 1.45; }
+.brand-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; }
+/* No box around a logo. They share one line and one visual weight, see content/logos.json */
+.brand { position: relative; display: grid; align-content: start; padding: 0.35rem 0 0.6rem; text-decoration: none; isolation: isolate; }
+.brand .logo { height: 4.25rem; margin-bottom: 0.2rem; transition: translate 0.25s var(--ease), scale 0.25s var(--ease); transform-origin: left; }
 .brand .is-name { font-weight: 700; font-size: 1.125rem; line-height: 1.15; letter-spacing: -0.02em; }
 .brand:has(.is-name) .brand-name { visibility: hidden; }
 .brand-name { font-size: 1rem; line-height: 1.3; }
@@ -349,27 +350,56 @@ a.brand .brand-name { width: fit-content; background: linear-gradient(currentCol
 a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 100% 1.5px; }
 .brand:hover .logo, .brand:focus-visible .logo { translate: 0 -3px; scale: 1.03; }
 /* A rim of its own for the logo under the pointer */
-.brand::after { content: ""; position: absolute; z-index: -1; inset: 0 -0.9rem; padding: 2px; border-radius: 1.1rem; background: radial-gradient(9rem circle at var(--bx, 50%) var(--by, 50%), var(--color-primary), #a07bff 45%, #ffab7d 80%, rgb(255 171 125 / 0.25)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 0.22s ease-out; pointer-events: none; }
+.brand::after { content: ""; position: absolute; z-index: -1; inset: -0.25rem -0.7rem; padding: 2px; border-radius: 1.1rem; background: radial-gradient(9rem circle at var(--bx, 50%) var(--by, 50%), var(--color-primary), #a07bff 45%, #ffab7d 80%, rgb(255 171 125 / 0.25)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 0.22s ease-out; pointer-events: none; }
 .brand:hover::after, .brand:focus-visible::after { opacity: 1; }
 .brand:focus-visible { outline: 0; }
-.brand-note { max-width: 72ch; min-height: 3em; margin-top: 1.25rem; font-size: 1rem; line-height: 1.5; }
-.brand-note.is-detail { font-weight: 500; }
-.brand-detail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.brand-note { max-width: 80ch; margin-top: 1.5rem; color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
 
-/* The row that runs. play.js sets it in motion. Without it, or with less motion, the logos simply stand in rows */
-.is-running-row { padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
-.strip-stop { display: none; }
-.strip.is-running { margin-inline: calc(var(--inside) * -1); padding-block: 0.25rem; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask: linear-gradient(90deg, transparent 3px, #000 var(--inside) calc(100% - var(--inside)), transparent calc(100% - 3px)); mask: linear-gradient(90deg, transparent 3px, #000 var(--inside) calc(100% - var(--inside)), transparent calc(100% - 3px)); }
-.strip.is-held { cursor: grabbing; }
-.strip-track { display: flex; width: max-content; will-change: transform; }
-.strip-track ul { display: flex; gap: 0; }
-.strip-track li { flex: none; width: max-content; min-width: 10rem; margin-right: 3.25rem; }
-.strip-track .is-name { max-width: 11rem; }
-.strip.is-held .brand { pointer-events: none; }
-.is-running-row:has(.is-running) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.is-running-row:has(.is-running) .strip { grid-column: 1 / -1; }
-.is-running-row:has(.is-running) .strip-stop { display: inline-block; min-width: 5rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--hairline); border-radius: 99rem; background: none; color: inherit; font: 500 1rem/1.4 var(--body); cursor: pointer; }
-.strip-stop:hover { border-color: var(--color-primary); color: var(--color-primary); }
+/* ---------- Professional experience: two jobs, read in the same order ---------- */
+.jobs { display: grid; gap: 2.75rem clamp(2.5rem, 5vw, 5rem); }
+.jobs > li { display: flex; flex-direction: column; align-items: flex-start; }
+.jobs > li + li { padding-top: 2.75rem; border-top: 1px solid var(--hairline); }
+.glance .jobs h4 { margin-top: 0.75rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+.job-role { margin-top: 0.35rem; font-weight: 500; }
+.job-company { margin-top: 1.1rem; }
+.jobs h5 { margin: 1.35rem 0 0.25rem; font-size: 1rem; font-weight: 700; }
+.jobs li li { position: relative; padding: 0.2rem 0 0.2rem 1.25rem; }
+.jobs li li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--color-primary); }
+.jobs .more { margin-top: auto; padding-top: 1.5rem; }
+.fields { margin-top: 0.25rem; color: var(--color-muted); line-height: 1.4; }
+
+/* ---------- Core capabilities and tools ---------- */
+.skills > h2, .timeline > h2 { font-size: clamp(1.75rem, 3.3vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.skill-group { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid var(--hairline); }
+.skill-group h3, .tools h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.skill-group ul { display: grid; gap: 2rem clamp(1.5rem, 2.6vw, 2.5rem); }
+.skills h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.terms { margin: 0.35rem 0 0.7rem; color: var(--color-muted); font-size: 1rem; line-height: 1.45; }
+.skills .see { margin-top: 0.4rem; }
+.tools { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid var(--hairline); }
+.tools dl, .range dl { display: grid; gap: 1rem clamp(1.5rem, 2.6vw, 2.5rem); }
+.tools dt { font-weight: 700; }
+.tools dd { margin-top: 0.15rem; font-size: 1rem; line-height: 1.5; }
+
+/* ---------- Timeline: one scale of months, so overlaps are visible ---------- */
+.timeline h3 { margin-top: 2rem; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.timeline ul { margin-top: 0.5rem; }
+.timeline li { display: grid; gap: 0.6rem 2.5rem; padding: 0.9rem 0; border-top: 1px solid var(--hairline); }
+.timeline h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.timeline .context { margin-top: 0.15rem; }
+.years { display: none; }
+.track { position: relative; align-self: center; height: 0.85rem; border-radius: 1rem; background: repeating-linear-gradient(90deg, rgb(31 27 58 / 0.22) 0 1px, transparent 1px calc(100% / var(--years))), rgb(31 27 58 / 0.06); }
+.track i { position: absolute; top: 0; bottom: 0; left: var(--at); width: var(--size); min-width: 0.85rem; border-radius: inherit; background: linear-gradient(90deg, var(--category, #b9b4d6), var(--partner, #8f86ff)); box-shadow: inset 0 0 0 1px rgb(31 27 58 / 0.28); }
+.track .is-open { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.track .is-point { width: 1.15rem; height: 1.15rem; top: -0.15rem; bottom: auto; border-radius: 50%; translate: -50% 0; }
+
+/* ---------- What the cases called for ---------- */
+.range { margin: clamp(2rem, 4vw, 3.5rem) var(--outside) 0; padding: var(--inside); }
+.range h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
+.range > p { max-width: 72ch; margin-top: 0.6rem; }
+.range dl { gap: 0; margin-top: 1.5rem; }
+.range dl div { display: grid; gap: 0.1rem 2rem; padding: 0.8rem 0; border-top: 1px solid var(--hairline); }
+.range dt { font-weight: 700; }
 
 /* A link that leads on: its Q turns until the tail points the way */
 .more { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 1.75rem; min-height: 2.75rem; color: var(--color-ink); font-weight: 700; text-decoration: none; }
@@ -390,7 +420,6 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
 .wall .block { border-bottom: 1px solid var(--color-line); transition: background-color 0.22s ease-out; }
 .wall.is-single .block { border: 0; }
 .others { display: flex; flex-wrap: wrap; gap: 0.5rem 3rem; padding: clamp(2rem, 4vw, 3.5rem) var(--gutter); }
-.journey li { padding-left: 1.5rem; border-left: 0.5rem solid var(--category); }
 
 /* ---------- Project page ---------- */
 .case-hero { background: var(--category); display: grid; gap: 2rem 3rem; align-items: center; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
@@ -427,11 +456,7 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .notes strong { font-size: clamp(1.375rem, 2.15vw, 2.25rem); line-height: 1.05; letter-spacing: -0.03em; }
   .intro { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .is-professional { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
   .is-academic .surface { padding-block: clamp(2rem, 3.4vw, 3.25rem); }
-  .is-professional .glance-text { padding-right: 2.5rem; }
-  .is-professional .surface { padding-left: clamp(2rem, 4vw, 3.75rem); }
-  .is-professional .roles { margin-top: 2.5rem; }
   .glance-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: end; }
   .is-leadership .surface { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3.4vw, 3.25rem); align-content: start; }
   .is-leadership .surface > * { grid-column: span 7; margin: 0; }
@@ -440,13 +465,18 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .awards li { grid-template-columns: minmax(0, 3.4fr) minmax(0, 6fr) minmax(0, 2.6fr); align-items: center; }
   .awards .from { margin: 0; }
-  .brand-groups { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .brand-group { grid-column: span var(--span); }
-  .brand-group ul { grid-template-columns: repeat(var(--span), minmax(0, 1fr)); }
-  .is-running-row { grid-column: 1 / -1; }
-  .is-running-row ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .is-running-row .strip-track ul { display: flex; }
-  .roles { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brands-head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+  .brand-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .brand-group { grid-template-columns: 12rem minmax(0, 1fr); }
+  .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs > li + li { padding: 0 0 0 clamp(1.25rem, 2.5vw, 2.5rem); margin-left: calc(clamp(1.25rem, 2.5vw, 2.5rem) * -1); border-top: 0; border-left: 1px solid var(--hairline); }
+  .skill-group, .tools { grid-template-columns: 12rem minmax(0, 1fr); }
+  .skill-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .years { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); width: calc((100% - 2.5rem) * 7 / 12); margin: 1.5rem 0 -1.5rem auto; font-weight: 500; }
+  .range dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .brand-group ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .js .pick { position: relative; }
   .js .pick .pane { position: absolute; top: 0; right: 0; }
   .js .chapters details { width: 34%; }
@@ -470,7 +500,11 @@ a.brand:hover .brand-name, a.brand:focus-visible .brand-name { background-size: 
   .shelf li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
   .shelf li h3 { grid-row: 1 / 3; }
   .shelf li h3 + p { margin-top: 0; }
-  #skills .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 75rem) {
+  .brand-group ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .skill-group:has(li:nth-child(3)) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

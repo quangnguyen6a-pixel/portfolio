@@ -11,16 +11,23 @@
   "client": "redBus Vietnam",
   "role": "Performance Marketing Intern, Nov 2026–Present",
   "question": "How do you make intercity travel easier to search, plan and book?",
-  "summary": "Search-oriented content for intercity route pages, in Vietnamese and English.",
-  "figure": "Bilingual route content",
-  "label": "Search intent, localisation, internal linking and content auditing",
+  "summary": "Media planning support, performance reporting and bilingual search content for an online bus ticketing platform.",
+  "figure": "10+",
+  "label": "Bilingual SEO content and keyword mapping",
   "facts": {
     "Organisation": "redBus Vietnam",
     "Role": "Performance Marketing Intern",
     "Duration": "Nov 2026–Present",
-    "Core focus": "Organic search and content localisation"
+    "Core focus": "Performance marketing and search"
   },
-  "numbers": [],
+  "numbers": [
+    {
+      "figure": "10+",
+      "label": "domestic routes with bilingual SEO content",
+      "chapter": "part",
+      "main": true
+    }
+  ],
   "chapters": {
     "challenge": {
       "text": "Route pages help travellers who search for an intercity journey find clear, useful information before they book, in Vietnamese or in English."
@@ -29,13 +36,36 @@
       "text": "Content is organised around the route a traveller is searching for, then connected to related pages through internal links."
     },
     "part": {
+      "text": "I support campaign planning and reporting, and develop the search content for route pages.",
       "points": [
-        "Write search-oriented content for intercity route pages.",
-        "Localise content between Vietnamese and English.",
-        "Add internal links and support on-page optimisation.",
-        "Audit content for quality and accuracy."
+        "Support digital media planning across Facebook and TikTok.",
+        "Map keywords and develop bilingual SEO content for 10+ domestic routes.",
+        "Audit landing pages and internal links.",
+        "Localise content between Vietnamese and English, and check it for accuracy."
       ]
+    },
+    "company": {
+      "text": "redBus is an online bus ticketing platform. It connects travellers with bus operators, so they can compare schedules, choose a seat and book online.",
+      "points": [
+        "Founded in 2006 and part of MakeMyTrip, a travel company listed on NASDAQ.",
+        "Operates in India, Singapore, Malaysia, Indonesia, Vietnam, Cambodia, Peru and Colombia."
+      ],
+      "sources": [
+        {
+          "name": "redBus",
+          "url": "https://www.redbus.com/info/aboutus"
+        },
+        {
+          "name": "redBus Vietnam",
+          "url": "https://www.redbus.vn/en/info/aboutus"
+        }
+      ]
+    },
+    "evidence": {
+      "name": "Performance analysis",
+      "text": "I monitor and report on performance in Excel, using PivotTables and lookup functions to read traffic, click-through rate and conversion indicators."
     }
   },
-  "images": []
+  "images": [],
+  "title": "domestic routes"
 }

@@ -2,7 +2,6 @@
 // All of it is extra. The pages read and work the same without this file, or when a visitor asks for less motion.
 const PLAY = {
   lean: 3.5,       // how far a card leans, in degrees
-  run: 42,        // how fast the row of logos runs, in pixels a second
   magnet: 0.22,   // how strongly buttons are drawn to the pointer
   pieces: 11,     // petals or bubbles in one press
 };
@@ -183,114 +182,6 @@ document.addEventListener("click", async (event) => {
   }
 });
 
-/* ---------- Brands: the line below tells how I worked with the one being pointed at ---------- */
-function tellBrand(event) {
-  const brand = event.target.closest?.(".brand");
-  const note = document.querySelector(".brand-note");
-  if (!note || (!brand && !note.classList.contains("is-detail"))) return;
-  note.dataset.rest ??= note.textContent;
-  note.textContent = brand ? brand.querySelector(".brand-detail").textContent : note.dataset.rest;
-  note.classList.toggle("is-detail", Boolean(brand));
-}
-document.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") tellBrand(event); }, { passive: true });
-document.addEventListener("focusin", tellBrand);
-
-/* ---------- The row of logos runs. It slows to a stop under the pointer, and can be dragged and thrown ---------- */
-function startStrip() {
-  const strip = document.querySelector(".strip");
-  if (!strip) return;
-  // Start from one plain list, whatever was here before
-  const list = strip.querySelector("ul");
-  strip.replaceChildren(list);
-  strip.className = "strip";
-  if (quiet.matches) return;
-  const track = document.createElement("div");
-  track.className = "strip-track";
-  strip.append(track);
-  track.append(list);
-  strip.classList.add("is-running");
-  const length = list.getBoundingClientRect().width;
-  // Enough copies to fill the widest window. They are only for the eye
-  for (let i = 0; i < Math.ceil(2600 / length); i++) {
-    const copy = list.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.querySelectorAll("a").forEach((link) => { link.tabIndex = -1; });
-    track.append(copy);
-  }
-
-  const stop = strip.parentElement.querySelector(".strip-stop");
-  let paused = false;
-  let over = false;
-  let held = null; // where the hand took hold
-  let at = 0;
-  let speed = PLAY.run;
-  let before = performance.now();
-  const place = () => { at = ((at % length) + length) % length; track.style.transform = `translate3d(${-at}px, 0, 0)`; };
-  const step = (now) => {
-    if (!strip.isConnected) return;
-    const passed = Math.min(now - before, 50) / 1000;
-    before = now;
-    if (!held) {
-      const wanted = paused || over || strip.contains(document.activeElement) ? 0 : PLAY.run;
-      speed += (wanted - speed) * (1 - Math.exp(-passed * 4.5));
-      if (Math.abs(speed) > 0.5) { at += speed * passed; place(); }
-    }
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-
-  const setPaused = (value) => {
-    paused = value;
-    stop.textContent = paused ? "Play" : "Pause";
-    stop.setAttribute("aria-pressed", paused);
-  };
-  setPaused(false);
-  stop.onclick = () => setPaused(!paused);
-  strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") over = true; });
-  strip.addEventListener("pointerleave", () => { over = false; });
-  // A logo reached with the keyboard is brought into view
-  strip.addEventListener("focusin", (event) => {
-    strip.scrollLeft = 0;
-    if (!event.target.matches(":focus-visible")) return;
-    at = event.target.closest("li").offsetLeft - 48;
-    speed = 0;
-    place();
-  });
-
-  strip.addEventListener("pointerdown", (event) => {
-    if (event.button) return;
-    held = { x: event.clientX, at, last: event.clientX, when: performance.now(), moved: false };
-  });
-  const move = (event) => {
-    if (!held) return;
-    if (!strip.isConnected) { removeEventListener("pointermove", move); return; }
-    const way = event.clientX - held.x;
-    if (!held.moved && Math.abs(way) < 6) return;
-    held.moved = true;
-    strip.classList.add("is-held");
-    const now = performance.now();
-    speed = 0.6 * speed + 0.4 * (-(event.clientX - held.last) / Math.max(now - held.when, 8)) * 1000;
-    speed = Math.max(-2400, Math.min(2400, speed));
-    Object.assign(held, { last: event.clientX, when: now });
-    at = held.at - way;
-    place();
-  };
-  const release = () => {
-    if (!held) return;
-    if (performance.now() - held.when > 90) speed = 0;
-    if (held.moved) { strip.dataset.thrown = "yes"; setTimeout(() => { delete strip.dataset.thrown; }, 60); }
-    held = null;
-    strip.classList.remove("is-held");
-  };
-  addEventListener("pointermove", move, { passive: true });
-  addEventListener("pointerup", release);
-  addEventListener("pointercancel", release);
-}
-// Letting go after a drag is not a press on the logo below
-document.addEventListener("click", (event) => {
-  if (event.target.closest?.(".strip")?.dataset.thrown) { event.preventDefault(); event.stopPropagation(); }
-}, true);
-
 /* ---------- Each page and each scroll ---------- */
 let watchers = [];
 function startPlay() {
@@ -302,6 +193,5 @@ function startPlay() {
   document.querySelectorAll("main > *, .glance > *").forEach((part) => { if (!part.matches(".glance")) mood.observe(part); });
 
   watchers = [mood];
-  startStrip();
 }
 startPlay();

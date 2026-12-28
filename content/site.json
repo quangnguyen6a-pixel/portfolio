@@ -1,12 +1,12 @@
 {
   "name": "Nguyen Hung Quang",
-  "title": "Nguyen Hung Quang, digital marketing portfolio",
-  "description": "Portfolio of Nguyen Hung Quang, a final-year Digital Marketing student at RMIT University Vietnam and Performance Marketing Intern at redBus Vietnam.",
+  "title": "Nguyen Hung Quang, marketing portfolio",
+  "description": "Portfolio of Nguyen Hung Quang, a final-year Digital Marketing student in Ho Chi Minh City, across performance marketing, media planning, SEO, business strategy and leadership.",
   "url": "",
   "hero": {
     "english": "I start with a question and follow the evidence.",
     "hint": "I go by Q. Move the Q over the headline to see what sits behind it, or press it to open the full view.",
-    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam, following a Digital Marketing internship at Savills Vietnam. My work spans SEO, consumer research, marketing strategy and business case competitions, with one focus throughout: turning evidence into decisions a team can act on.",
+    "intro": "I am a final-year Digital Marketing student at RMIT University Vietnam and a Performance Marketing Intern at redBus Vietnam. My experience runs across performance marketing, media planning, SEO and business strategy. I read the data, question the assumptions behind it, then turn the answer into a plan a team can act on.",
     "lens": {
       "rest": "Look closer",
       "label": "Look beyond the headline: how I work",
@@ -51,39 +51,47 @@
       "slug": "professional",
       "nav": "Professional",
       "name": "Professional Experience",
-      "line": "Applying search insight and content strategy to real marketing challenges.",
+      "line": "Two marketing internships, in travel technology and in real estate, from media planning support to search and content.",
       "link": "View all professional experience",
       "projects": [
         "redbus",
         "savills"
       ],
-      "lead": {
-        "figure": "~30",
-        "label": "Content pieces produced monthly",
-        "context": "Bilingual, search-oriented real estate content, researched, outlined and written during my internship.",
-        "project": "savills"
-      },
-      "roles": [
+      "jobs": [
         {
           "project": "redbus",
           "role": "Performance Marketing Intern",
           "when": "Nov 2026–Present",
-          "evidence": "Organic search, content localisation and on-page optimisation"
+          "link": "View redBus experience",
+          "company": "An online bus ticketing platform founded in 2006 and part of MakeMyTrip, a NASDAQ-listed travel company. It operates in eight countries across Asia and South America.",
+          "scope": "Media planning support on Facebook and TikTok, performance reporting, and search content for domestic routes.",
+          "points": [
+            "Develop bilingual SEO content and keyword maps for 10+ domestic routes.",
+            "Analyse traffic, click-through rate and conversion indicators in Excel, using PivotTables and lookup functions.",
+            "Audit landing pages and internal links."
+          ]
         },
         {
           "project": "savills",
           "role": "Digital Marketing Intern",
           "when": "Jun–Sep 2026",
-          "evidence": "SEO, bilingual content and website optimisation"
+          "link": "View Savills experience",
+          "company": "An international real estate services company founded in 1855, with over 42,000 people across 70 countries. It has worked in Vietnam since 1995.",
+          "scope": "Digital marketing across six business lines, covering SEO, website content and bilingual communications.",
+          "points": [
+            "Developed and optimised 50+ articles and three webpages.",
+            "Researched and targeted 30+ keywords, with on-page optimisation.",
+            "Supported digital advertising for two residential projects."
+          ]
         }
       ]
     },
     {
       "slug": "academic",
-      "nav": "Academic",
-      "name": "Academic Projects & Competitions",
-      "line": "Developing evidence-led marketing and business strategies for real client challenges.",
-      "link": "View academic projects",
+      "nav": "Competitions",
+      "name": "Business & Marketing Case Competitions",
+      "line": "Solving business and marketing problems through research, analysis, strategic recommendations and pitching.",
+      "link": "View all case competitions",
       "projects": [
         "dragon-capital",
         "umc",
@@ -92,13 +100,83 @@
         "pathfindr",
         "canifa"
       ],
-      "note": "These are separate competitions, so the results are not ranked against each other."
+      "note": "Each competition has its own field and format, so the results are not ranked against each other.",
+      "origin": "Dragon Capital, University Medical Centre HCMC, CANIFA and Pathfindr were set as client briefs in RMIT courses. HSBC and Heading for the Future are open to students beyond one course.",
+      "fields": [
+        [
+          "Business strategy",
+          [
+            "canifa",
+            "hsbc"
+          ]
+        ],
+        [
+          "Digital marketing",
+          [
+            "dragon-capital",
+            "heading-for-the-future"
+          ]
+        ],
+        [
+          "Customer and market research",
+          [
+            "pathfindr",
+            "canifa"
+          ]
+        ],
+        [
+          "Consumer insights",
+          [
+            "dragon-capital",
+            "umc",
+            "pathfindr",
+            "heading-for-the-future"
+          ]
+        ],
+        [
+          "Competitive analysis",
+          [
+            "umc",
+            "heading-for-the-future"
+          ]
+        ],
+        [
+          "Market expansion",
+          [
+            "canifa",
+            "hsbc"
+          ]
+        ],
+        [
+          "Commercial problem-solving",
+          [
+            "hsbc",
+            "heading-for-the-future"
+          ]
+        ],
+        [
+          "Marketing communications",
+          [
+            "dragon-capital",
+            "umc"
+          ]
+        ],
+        [
+          "Strategic pitching",
+          [
+            "dragon-capital",
+            "umc",
+            "hsbc",
+            "canifa"
+          ]
+        ]
+      ]
     },
     {
       "slug": "leadership",
       "nav": "Leadership",
-      "name": "Leadership & Extracurricular Experience",
-      "line": "Leading the departments that shape what SIFE's events and its marketing competition, Peaking Point, are about.",
+      "name": "Leadership & Organisational Experience",
+      "line": "Leading teams, developing programmes, and coordinating departments and partners under event deadlines.",
       "link": "View leadership experience",
       "projects": [
         "peaking-point",
@@ -157,6 +235,10 @@
   ],
   "chapters": [
     {
+      "key": "company",
+      "name": "The company"
+    },
+    {
       "key": "challenge",
       "name": "The challenge"
     },
@@ -187,186 +269,357 @@
   ],
   "capabilities": {
     "heading": "Core capabilities",
-    "items": [
+    "groups": [
       {
-        "name": "Search & Content Optimisation",
-        "evidence": "SEO content, bilingual localisation, internal linking and content auditing.",
-        "projects": [
-          "redbus",
-          "savills"
+        "name": "How I think",
+        "items": [
+          {
+            "name": "Analytical Thinking & Performance Intelligence",
+            "skills": "Performance analysis, KPI monitoring, insight generation",
+            "evidence": "At redBus, I analyse traffic, click-through rate and conversion indicators to support performance reporting.",
+            "projects": [
+              "redbus"
+            ]
+          },
+          {
+            "name": "Strategic Thinking & Business Problem-Solving",
+            "skills": "Market research, competitive analysis, strategic prioritisation",
+            "evidence": "For CANIFA, my team screened markets with PESTLE and CAGE before recommending Malaysia.",
+            "projects": [
+              "canifa",
+              "hsbc"
+            ]
+          }
         ]
       },
       {
-        "name": "Consumer & Market Intelligence",
-        "evidence": "Audience research, qualitative research and market evaluation.",
-        "projects": [
-          "pathfindr",
-          "canifa"
+        "name": "What I do",
+        "items": [
+          {
+            "name": "Media Planning & Performance Marketing",
+            "skills": "Campaign planning support, digital advertising, reporting",
+            "evidence": "I support media planning on Facebook and TikTok at redBus, and supported advertising for two residential projects at Savills.",
+            "projects": [
+              "redbus",
+              "savills"
+            ]
+          },
+          {
+            "name": "Digital Content & Customer Experience",
+            "skills": "SEO, content strategy, landing page optimisation",
+            "evidence": "At Savills, I developed and optimised 50+ articles and three webpages.",
+            "projects": [
+              "savills"
+            ]
+          },
+          {
+            "name": "Creative Communication & Data Storytelling",
+            "skills": "Presentations, strategic storytelling, insight visualisation",
+            "evidence": "Pathfindr turned twelve interviews into four themes and two recommendations.",
+            "projects": [
+              "pathfindr",
+              "dragon-capital"
+            ]
+          }
         ]
       },
       {
-        "name": "Integrated & Omnichannel Marketing Strategy",
-        "evidence": "Campaign planning, content strategy and customer journey analysis.",
-        "projects": [
-          "dragon-capital",
-          "umc",
-          "heading-for-the-future"
-        ]
-      },
-      {
-        "name": "Leadership & Stakeholder Coordination",
-        "evidence": "Team leadership, competition development and sponsor alignment.",
-        "projects": [
-          "peaking-point",
-          "sife"
+        "name": "How I work",
+        "items": [
+          {
+            "name": "Collaboration & Stakeholder Management",
+            "skills": "Cross-functional work, stakeholder communication, alignment",
+            "evidence": "For Peaking Point 2025, I aligned the organisers and two sponsors on one set of briefs and judging criteria.",
+            "projects": [
+              "peaking-point"
+            ]
+          },
+          {
+            "name": "Leadership & Ownership",
+            "skills": "Team development, delegation, accountability",
+            "evidence": "I led two separate teams of 15, one at SIFE and one at Peaking Point.",
+            "projects": [
+              "sife",
+              "peaking-point"
+            ]
+          },
+          {
+            "name": "Adaptability & Execution Under Pressure",
+            "skills": "Learning agility, time management, competing priorities",
+            "evidence": "Heading for the Future gave my team 72 hours to turn a brief into an omnichannel plan.",
+            "projects": [
+              "heading-for-the-future"
+            ]
+          }
         ]
       }
     ]
   },
   "timeline": {
-    "heading": "Experience & Leadership",
-    "items": [
+    "heading": "Experience & leadership timeline",
+    "from": "2024-01",
+    "to": "2026-12",
+    "groups": [
       {
-        "role": "Performance Marketing Intern",
-        "place": "redBus Vietnam",
-        "when": "Nov 2026–Present",
-        "text": "Search-oriented content and localisation for intercity route pages.",
-        "category": "professional"
+        "name": "Professional",
+        "items": [
+          {
+            "role": "Performance Marketing Intern",
+            "place": "redBus Vietnam",
+            "when": "Nov 2026–Present",
+            "from": "2026-11",
+            "to": "2026-12",
+            "category": "professional"
+          },
+          {
+            "role": "Digital Marketing Intern",
+            "place": "Savills Vietnam",
+            "when": "Jun–Sep 2026",
+            "from": "2026-06",
+            "to": "2026-09",
+            "category": "professional"
+          }
+        ]
       },
       {
-        "role": "Digital Marketing Intern",
-        "place": "Savills Vietnam",
-        "when": "Jun–Sep 2026",
-        "text": "SEO, bilingual content production and real estate marketing.",
-        "category": "professional"
+        "name": "Leadership",
+        "items": [
+          {
+            "role": "Head of Specialised Department",
+            "place": "Peaking Point 2025",
+            "when": "Nov 2024–Oct 2025",
+            "text": "Led 15 members and developed four competition rounds.",
+            "from": "2024-11",
+            "to": "2025-10",
+            "category": "leadership"
+          },
+          {
+            "role": "Head of R&D Department",
+            "place": "SIFE RMIT Vietnam",
+            "when": "Jun 2024–Jun 2025",
+            "text": "Led 15 members and oversaw the content of nine events.",
+            "from": "2024-06",
+            "to": "2025-06",
+            "category": "leadership"
+          },
+          {
+            "role": "Assistant, Specialised Department",
+            "place": "Peaking Point 2024",
+            "when": "Mar–Oct 2024",
+            "text": "Supported the opening workshop and coordinated the technical team for the finale.",
+            "from": "2024-03",
+            "to": "2024-10",
+            "category": "leadership"
+          }
+        ]
       },
       {
-        "role": "Head of Specialised Department",
-        "place": "Peaking Point 2025",
-        "when": "Nov 2024–Oct 2025",
-        "text": "Led 15 members, developed four competition rounds and secured two sponsors.",
-        "category": "leadership"
+        "name": "Education",
+        "items": [
+          {
+            "role": "Bachelor of Digital Marketing",
+            "place": "RMIT University Vietnam",
+            "when": "2023–2026",
+            "text": "GPA 3.5/4.0",
+            "from": "2024-01",
+            "to": "2026-12",
+            "open": true,
+            "category": "study"
+          }
+        ]
       },
       {
-        "role": "Head of R&D Department",
-        "place": "SIFE RMIT Vietnam",
-        "when": "Jun 2024–Jun 2025",
-        "text": "Led 15 members and oversaw the content of nine events.",
-        "category": "leadership"
-      },
-      {
-        "role": "Assistant, Specialised Department",
-        "place": "Peaking Point 2024",
-        "when": "Mar–Oct 2024",
-        "text": "Supported the opening workshop and coordinated the technical team for the finale.",
-        "category": "leadership"
+        "name": "Competition recognition",
+        "items": [
+          {
+            "role": "Top 4 Finalist Teams",
+            "place": "Heading for the Future",
+            "when": "Dec 2026",
+            "project": "heading-for-the-future",
+            "at": "2026-12",
+            "category": "academic"
+          },
+          {
+            "role": "Top 3 Best Performing Teams",
+            "place": "HSBC, RMIT SGS Screening",
+            "when": "Oct 2026",
+            "project": "hsbc",
+            "at": "2026-10",
+            "category": "academic"
+          },
+          {
+            "role": "Top 5 Finalist",
+            "place": "Pathfindr",
+            "when": "Jun 2026",
+            "project": "pathfindr",
+            "at": "2026-06",
+            "category": "academic"
+          },
+          {
+            "role": "Grand Prize",
+            "place": "Dragon Capital",
+            "when": "Jan 2025",
+            "project": "dragon-capital",
+            "at": "2025-01",
+            "category": "academic"
+          },
+          {
+            "role": "Second Place",
+            "place": "University Medical Centre HCMC",
+            "when": "Sep 2024",
+            "project": "umc",
+            "at": "2024-09",
+            "category": "academic"
+          },
+          {
+            "role": "Top 12 Finalist",
+            "place": "CANIFA",
+            "when": "Semester A, 2024",
+            "project": "canifa",
+            "at": "2024-05",
+            "category": "academic"
+          }
+        ]
       }
     ]
   },
   "brands": {
-    "heading": "Brands & Organisations Behind My Work",
-    "note": "Internships, university briefs, competitions and student leadership. A logo here shows context, not a partnership or an endorsement.",
+    "heading": "Different industries. Different challenges. One evidence-led approach.",
+    "text": "From professional marketing teams to business case competitions, my experiences have exposed me to different industries, audiences and strategic challenges.",
+    "link": "Explore my work",
+    "stats": [
+      {
+        "figure": "2",
+        "label": "Marketing internships",
+        "context": "In travel technology and in real estate services."
+      },
+      {
+        "figure": "6",
+        "label": "Case competitions",
+        "context": "Business and marketing challenges, solved in teams."
+      },
+      {
+        "figure": "3",
+        "label": "Top-three finishes",
+        "context": "Dragon Capital, University Medical Centre HCMC and HSBC."
+      },
+      {
+        "figure": "7",
+        "label": "Business sectors",
+        "context": "Travel, real estate, finance, healthcare, fashion, AI education, and food and beverage."
+      }
+    ],
     "groups": [
       {
-        "name": "Professional experience",
+        "name": "Professional Experience",
         "items": [
           {
             "name": "redBus Vietnam",
             "logo": "redbus",
             "project": "redbus",
-            "detail": "Performance Marketing Intern, Nov 2026–Present."
+            "tie": "Travel technology"
           },
           {
             "name": "Savills Vietnam",
             "logo": "savills",
             "project": "savills",
-            "detail": "Digital Marketing Intern, Jun–Sep 2026."
+            "tie": "Real estate services"
           }
         ]
       },
       {
-        "name": "Student organisation",
-        "items": [
-          {
-            "name": "SIFE RMIT Vietnam",
-            "logo": "sife",
-            "detail": "Head of R&D Department, Jun 2024–Jun 2025.",
-            "project": "sife"
-          }
-        ]
-      },
-      {
-        "name": "Peaking Point 2025 sponsors",
-        "items": [
-          {
-            "name": "TOPI",
-            "logo": "topi",
-            "project": "peaking-point",
-            "detail": "Social sponsor of Peaking Point 2025."
-          },
-          {
-            "name": "RMIT The Business School",
-            "logo": "rmit",
-            "project": "peaking-point",
-            "detail": "Specialised sponsor of Peaking Point 2025."
-          }
-        ]
-      },
-      {
-        "name": "Academic projects & competitions",
-        "runs": true,
+        "name": "Business & Marketing Case Competitions",
+        "note": "The brands behind each case. HSBC hosts its own competition.",
         "items": [
           {
             "name": "Dragon Capital",
             "logo": "dragon-capital",
             "project": "dragon-capital",
-            "detail": "A content strategy and digital video brief from my Digital Content Creation course.",
-            "tie": "Course client"
+            "tie": "Finance"
           },
           {
             "name": "University Medical Centre HCMC",
             "logo": "umc",
             "project": "umc",
-            "detail": "A campaign brief from my Digital Marketing Communication course.",
-            "tie": "Course client"
-          },
-          {
-            "name": "CANIFA",
-            "logo": "canifa",
-            "project": "canifa",
-            "detail": "A market entry brief from my Global Business course.",
-            "tie": "Course client"
-          },
-          {
-            "name": "Pathfindr",
-            "logo": "pathfindr",
-            "project": "pathfindr",
-            "detail": "A research brief on AI adoption from my Market Research course.",
-            "tie": "Course client"
-          },
-          {
-            "name": "Pizza 4P's",
-            "logo": "pizza-4ps",
-            "project": "heading-for-the-future",
-            "detail": "The case client in Heading for the Future, Digital Marketing Track.",
-            "tie": "Competition case client"
+            "tie": "Healthcare"
           },
           {
             "name": "HSBC",
             "logo": "hsbc",
             "project": "hsbc",
-            "detail": "HSBC Business Case Competition, RMIT screening round.",
-            "tie": "Case competition"
+            "tie": "Finance"
+          },
+          {
+            "name": "Pizza 4P's",
+            "logo": "pizza-4ps",
+            "project": "heading-for-the-future",
+            "tie": "Food and beverage"
+          },
+          {
+            "name": "Pathfindr",
+            "logo": "pathfindr",
+            "project": "pathfindr",
+            "tie": "AI education"
+          },
+          {
+            "name": "CANIFA",
+            "logo": "canifa",
+            "project": "canifa",
+            "tie": "Fashion retail"
+          }
+        ]
+      },
+      {
+        "name": "Leadership, Organisers & Partners",
+        "items": [
+          {
+            "name": "SIFE RMIT Vietnam",
+            "logo": "sife",
+            "project": "sife",
+            "tie": "Student organisation"
           },
           {
             "name": "AIESEC in Vietnam",
             "logo": "aiesec",
             "project": "heading-for-the-future",
-            "detail": "Organiser of Heading for the Future.",
             "tie": "Competition organiser"
+          },
+          {
+            "name": "TOPI",
+            "logo": "topi",
+            "project": "peaking-point",
+            "tie": "Peaking Point sponsor"
+          },
+          {
+            "name": "RMIT The Business School",
+            "logo": "rmit",
+            "project": "peaking-point",
+            "tie": "Peaking Point sponsor"
           }
         ]
       }
+    ],
+    "note": "Logos show the context of each experience, not a client relationship, a partnership or an endorsement."
+  },
+  "tools": {
+    "heading": "Tools I work with",
+    "groups": [
+      [
+        "Marketing & Advertising",
+        "Meta Ads Manager, Google Ads, Google Analytics 4, Google Search Console, Semrush"
+      ],
+      [
+        "Data & Productivity",
+        "Microsoft Excel (PivotTables, lookup functions), Google Sheets, Microsoft PowerPoint"
+      ],
+      [
+        "Website & Content",
+        "WordPress, Ladipage, HTML"
+      ],
+      [
+        "Creative & Visual",
+        "Adobe Photoshop, Canva, CapCut"
+      ]
     ]
   }
 }

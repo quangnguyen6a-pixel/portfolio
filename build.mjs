@@ -93,7 +93,7 @@ const block = (project, root, level = "h2") => {
         <span class="block-top">${logos(project.logos, root)}<span class="block-client"><strong>${esc(project.client)}</strong><br><span class="block-type">${esc(project.role)}</span></span></span>
         <${level} class="question">${esc(project.question)}</${level}>
         <span class="block-foot"><span>${project.figure ? `${result(project)}<span class="block-label">${esc(project.label)}</span>${status(project)}` : ""}${
-          isReady(project) ? `<span class="block-more">Explore case study</span>` : ""}</span>${art[project.art] ?? ""}</span>
+          isReady(project) ? `<span class="block-more">${categoryOf[project.slug].jobs ? "View experience" : "Explore case study"}</span>` : ""}</span>${art[project.art] ?? ""}</span>
       </${tag}>`;
 };
 
@@ -110,7 +110,8 @@ const figures = (images = []) => images.length ? `
         caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`).join("")}
     </div>` : "";
 
-const seeMore = ({ slug, link }, root = "") => `<a class="more ${slug}" data-wipe href="${root}${slug}.html"><span>${esc(link)}</span>${qMark()}</a>`;
+const more = (href, text, colour) => `<a class="more ${colour}" data-wipe href="${href}"><span>${esc(text)}</span>${qMark()}</a>`;
+const seeMore = ({ slug, link }, root = "") => more(`${root}${slug}.html`, link, slug);
 // A figure always stands with its label, its context and the project it comes from. Nothing has to be pressed to read it
 const stat = ({ figure, label, context, project, share }, kind = "") => `<div class="stat ${kind}">
             <p class="figure">${esc(figure)}</p>
@@ -126,13 +127,25 @@ const dots = ({ part, whole, label }) => {
     `<circle${i < part ? ' class="is-part"' : ""} cx="${(i % columns) * 10 + 5}" cy="${Math.floor(i / columns) * 10 + 5}" r="3.6"/>`).join("")}</svg><p class="dots-label">${esc(label)}</p>`;
 };
 
+// What a case called for, taken from the list on the category
+const fieldsOf = (category, slug) => {
+  const names = category.fields.filter(([, slugs]) => slugs.includes(slug)).map(([name]) => name);
+  return names.map((name, i) => (i ? name.toLowerCase() : name)).join(", ");
+};
+
 // Each category has a composition of its own, because each has a different story to tell
 const compositions = {
   professional: (c) => `
-        <div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${seeMore(c)}</div>
-        <div class="surface glass">${stat(c.lead, "lead")}
-          <ul class="roles">${c.roles.map((r) => `
-            <li>${logos(bySlug[r.project].logos)}<h4>${projectLink(r.project, esc(bySlug[r.project].client))}</h4><p>${esc(r.role)}</p><p>${esc(r.when)}</p><p>${esc(r.evidence)}</p></li>`).join("")}
+        <div class="glance-text glance-head"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
+        <div class="surface glass">
+          <ul class="jobs">${c.jobs.map((job) => `
+            <li>${logos(bySlug[job.project].logos)}
+              <h4>${esc(bySlug[job.project].client)}</h4>
+              <p class="job-role">${esc(job.role)}</p><p class="when">${esc(job.when)}</p>
+              <p class="job-company">${esc(job.company)}</p>
+              <h5>Scope of work</h5><p>${esc(job.scope)}</p>
+              <h5>Selected contributions</h5><ul>${job.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>
+              ${more(`work/${job.project}.html`, job.link, c.slug)}</li>`).join("")}
           </ul></div>`,
   academic: (c) => `
         <div class="surface glass"><div class="glance-text"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p></div>
@@ -141,7 +154,7 @@ const compositions = {
             return `
             <li><p class="figure">${esc(project.numbers.find((n) => n.main).figure)}</p>
               <div><p class="label">${esc(project.award.label)}</p><p class="context">${esc(project.award.context)}</p>${status(project)}</div>
-              <p class="from">${projectLink(slug, esc(project.client))}</p></li>`;}).join("")}
+              <div class="from"><p>${projectLink(slug, esc(project.client))}</p><p class="fields">${esc(fieldsOf(c, slug))}</p></div></li>`;}).join("")}
           </ul>
           <div class="surface-foot"><p>${esc(c.note)}</p>${seeMore(c)}</div></div>`,
   leadership: (c) => {
@@ -187,24 +200,44 @@ const lensLayer = ({ rest, label, notes }) => `
         </ul>
         <span class="rest" aria-hidden="true">${esc(rest)}</span>
       </div>`;
-const brands = ({ heading, note, groups }) => `
+const brands = ({ heading, text, link, stats, groups, note }) => `
     <section class="brands glass" id="brands">
-      <h2>${esc(heading)}</h2>
-      <div class="brand-groups">${groups.map((group) => `
-        <div class="brand-group${group.runs ? " is-running-row" : ""}" style="--span:${group.items.length}">
-          <h3>${esc(group.name)}</h3>${group.runs ? `<button class="strip-stop" type="button" aria-pressed="false">Pause</button>` : ""}
-          ${group.runs ? `<div class="strip">` : ""}<ul>${group.items.map((item) => {
-            const href = item.project && isReady(bySlug[item.project]) ? `work/${item.project}.html` : item.category ? `${item.category}.html` : "";
-            const colour = item.category ?? categoryOf[item.project]?.slug ?? "";
-            const inside = `${logoFile(item.logo) ? logoImage(item.logo, "") : `<span class="logo is-name">${esc(item.name)}</span>`}<span class="brand-name">${esc(item.name)}</span>${item.tie ? `<span class="brand-tie">${esc(item.tie)}</span>` : ""}<span class="brand-detail">${esc(item.detail)}</span>`;
-            return `
-            <li>${href ? `<a class="brand ${colour}" data-wipe draggable="false" href="${href}">${inside}</a>` : `<span class="brand">${inside}</span>`}</li>`;}).join("")}
-          </ul>${group.runs ? "</div>" : ""}
-        </div>`).join("")}
-      </div>
+      <div class="brands-head"><h2>${heading.split(/(?<=\.) /).map((line) => `<span>${esc(line).replaceAll("-", "\u2060-\u2060")}</span>`).join(" ")}</h2>
+        <div><p>${esc(text)}</p><a class="button" href="#work">${esc(link)}</a></div></div>
+      <ul class="brand-stats">${stats.map((item) => `
+        <li>${stat(item)}</li>`).join("")}
+      </ul>${groups.map((group) => `
+      <div class="brand-group">
+        <div><h3>${esc(group.name)}</h3>${group.note ? `<p>${esc(group.note)}</p>` : ""}</div>
+        <ul>${group.items.map((item) => {
+          const inside = `${logoFile(item.logo) ? logoImage(item.logo, "") : `<span class="logo is-name">${esc(item.name)}</span>`}<span class="brand-name">${esc(item.name)}</span><span class="brand-tie">${esc(item.tie)}</span>`;
+          return `
+          <li>${isReady(bySlug[item.project]) ? `<a class="brand ${categoryOf[item.project].slug}" data-wipe href="work/${item.project}.html">${inside}</a>` : `<span class="brand">${inside}</span>`}</li>`;}).join("")}
+        </ul>
+      </div>`).join("")}
       <p class="brand-note">${esc(note)}</p>
     </section>
 `;
+// The timeline is drawn on one scale of months, so roles that overlapped are shown to overlap. Every date is also written out
+const monthOf = (value) => { const [year, month] = value.split("-").map(Number); return year * 12 + month - 1; };
+const timeline = ({ heading, from, to, groups }) => {
+  const start = monthOf(from), length = monthOf(to) - start + 1;
+  const at = (months) => `${((months / length) * 100).toFixed(2)}%`;
+  const years = Array.from({ length: Math.ceil(length / 12) }, (_, i) => Number(from.slice(0, 4)) + i);
+  return `
+    <section class="timeline glass" id="experience" style="--years:${years.length}">
+      <h2>${esc(heading)}</h2>
+      <div class="years" aria-hidden="true">${years.map((year) => `<span>${year}</span>`).join("")}</div>${groups.map((group) => `
+      <h3>${esc(group.name)}</h3>
+      <ul>${group.items.map((item) => {
+        const place = item.at
+          ? `<i class="is-point" style="--at:${at(monthOf(item.at) - start + 0.5)}"></i>`
+          : `<i${item.open ? ' class="is-open"' : ""} style="--at:${at(monthOf(item.from) - start)};--size:${at(monthOf(item.to) - monthOf(item.from) + 1)}"></i>`;
+        return `
+        <li class="${item.category}"><div><h4>${esc(item.role)}</h4><p>${item.project ? projectLink(item.project, esc(item.place)) : esc(item.place)}, <span class="when">${esc(item.when)}</span></p>${item.text ? `<p class="context">${esc(item.text)}</p>` : ""}</div><span class="track" aria-hidden="true">${place}</span></li>`;}).join("")}
+      </ul>`).join("")}
+    </section>`;
+};
 const home = page({
   title: site.title,
   description: site.description,
@@ -224,6 +257,7 @@ const home = page({
     </div>
     </div>
 
+${brands(site.brands)}
     <section class="glance" id="work">
       <h2>${esc(site.glance.heading)}</h2>
       ${site.categories.map((c) => `
@@ -231,21 +265,21 @@ const home = page({
       </article>`).join("")}
     </section>
 
-${brands(site.brands)}
-    <section class="row glass" id="skills">
-      <h2>${esc(site.capabilities.heading)}</h2>
-      <ul class="list">${site.capabilities.items.map((skill) => `
-        <li><h3>${esc(skill.name)}</h3><p>${esc(skill.evidence)}</p>
-          <p class="see">See ${new Intl.ListFormat("en-GB").format(skill.projects.map((slug) => projectLink(slug, esc(bySlug[slug].client))))}</p></li>`).join("")}
-      </ul>
+    <section class="skills glass" id="skills">
+      <h2>${esc(site.capabilities.heading)}</h2>${site.capabilities.groups.map((group) => `
+      <div class="skill-group">
+        <h3>${esc(group.name)}</h3>
+        <ul>${group.items.map((skill) => `
+          <li><h4>${esc(skill.name)}</h4><p class="terms">${esc(skill.skills)}</p><p>${esc(skill.evidence)}</p>
+            <p class="see">See ${new Intl.ListFormat("en-GB").format(skill.projects.map((slug) => projectLink(slug, esc(bySlug[slug].client))))}</p></li>`).join("")}
+        </ul>
+      </div>`).join("")}
+      <div class="tools"><h3>${esc(site.tools.heading)}</h3>
+        <dl>${site.tools.groups.map(([name, list]) => `
+          <div><dt>${esc(name)}</dt><dd>${esc(list)}</dd></div>`).join("")}
+        </dl></div>
     </section>
-
-    <section class="row glass" id="experience">
-      <h2>${esc(site.timeline.heading)}</h2>
-      <ul class="list journey">${site.timeline.items.map((job) => `
-        <li class="${esc(job.category)}"><h3>${esc(job.role)}, ${esc(job.place)}</h3><p class="when">${esc(job.when)}</p><p>${esc(job.text)}</p></li>`).join("")}
-      </ul>
-    </section>
+${timeline(site.timeline)}
 
     <section class="contact" id="contact">
       <div>
@@ -328,6 +362,14 @@ const categoryPage = (category) => page({
     </div>
     <div class="wall">${category.projects.map((slug) => block(bySlug[slug], "")).join("")}
     </div>
+${category.fields ? `
+    <section class="range glass">
+      <h2>What the cases called for</h2>
+      <p>${esc(category.origin)}</p>
+      <dl>${category.fields.map(([name, slugs]) => `
+        <div><dt>${esc(name)}</dt><dd>${slugs.map((slug) => projectLink(slug, esc(bySlug[slug].client))).join(", ")}</dd></div>`).join("")}
+      </dl>
+    </section>` : ""}
     <nav class="others" aria-label="Other categories">${site.categories.filter((c) => c !== category).map((c) => seeMore(c)).join("")}</nav>
   `,
 });
