@@ -51,7 +51,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Năng lực và dòng thời gian:** sửa `capabilities` và `timeline` trong `content/site.json`.
 
-**Bài làm của từng cuộc thi:** thả file vào `public/work/`. `<slug>.pdf` là bài đầy đủ, ví dụ `dragon-capital.pdf`. `<slug>-1.jpg`, `<slug>-2.jpg` là các slide muốn trưng bày. Mô tả từng slide nằm trong `slides` của file dự án, theo đúng thứ tự. Mục "Our submission" tự hiện khi có file. Trước khi thả, xóa mã số sinh viên, số điện thoại và email của cả đội.
+**Bằng chứng của từng dự án ("Inside the work"):** thả ảnh `.jpg` vào `public/work/`, rồi thêm tên file và chú thích vào `work` trong file dự án. `stages` là các bước làm việc theo thứ tự, mỗi bước có `name`, `text` và `items`. Có bài đầy đủ thì đặt tên `<slug>.pdf`, nút mở bài tự hiện. Trước khi thả, xóa tên, mã số sinh viên, số điện thoại, email của người khác và số liệu nội bộ của công ty.
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 

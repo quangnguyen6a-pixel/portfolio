@@ -147,5 +147,35 @@
       "alt": "Embroidered traditional theatre costumes on display beside photo panels",
       "caption": "Traditional theatre costumes on display at the workshop"
     }
-  ]
+  ],
+  "work": {
+    "heading": "Inside the competition",
+    "intro": "Working documents from the 2025 season, prepared by the Specialised Department.",
+    "stages": [
+      {
+        "name": "Judging criteria",
+        "text": "The same scale for every team, with a description of what each score means.",
+        "items": [
+          {
+            "file": "peaking-point-plan-rubric.jpg",
+            "caption": "Rubric for the round 2 marketing plan"
+          },
+          {
+            "file": "peaking-point-pitch-rubric.jpg",
+            "caption": "Rubric for the round 2 online pitch"
+          }
+        ]
+      },
+      {
+        "name": "Finale",
+        "text": "Format, timing and scoring for the final day.",
+        "items": [
+          {
+            "file": "peaking-point-finale-brief.jpg",
+            "caption": "First page of the official brief for the finale"
+          }
+        ]
+      }
+    ]
+  }
 }

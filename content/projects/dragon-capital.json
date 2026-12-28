@@ -60,14 +60,6 @@
     }
   },
   "images": [],
-  "slides": [
-    "Campaign idea, Inspire a Movement",
-    "Marketing objectives, three perceptions to change",
-    "Communication objectives for paid, owned and earned media",
-    "Proposed content strategy in three pillars",
-    "Content pillars from February to April",
-    "Content ideas for the third pillar"
-  ],
   "award": {
     "label": "Best Strategy and Video, among 500+ participants",
     "context": "A video concept and content strategy that reframes investing for mothers."
@@ -76,5 +68,87 @@
     "url": "https://drive.google.com/file/d/1Mfya0YhMdcE5n07mNOqtAosUCDxMMu49/view",
     "title": "Empower Yourself, Inspire a Movement",
     "text": "The digital video our team made for the campaign."
+  },
+  "work": {
+    "intro": "From one insight to a finished video and three months of content, in the team's own slides.",
+    "stages": [
+      {
+        "name": "Insight and idea",
+        "text": "The shift the campaign asks for, and the thought that carries it.",
+        "items": [
+          {
+            "file": "dragon-capital-insight.jpg",
+            "caption": "From investing for my children to investing in myself"
+          },
+          {
+            "file": "dragon-capital-1.jpg",
+            "caption": "Campaign idea, Inspire a Movement"
+          }
+        ]
+      },
+      {
+        "name": "Objectives",
+        "text": "What should change in people's minds, and how that would be measured. The figures are targets, not results.",
+        "items": [
+          {
+            "file": "dragon-capital-2.jpg",
+            "caption": "Marketing objectives, three perceptions to change"
+          },
+          {
+            "file": "dragon-capital-3.jpg",
+            "caption": "Communication objectives for paid, owned and earned media"
+          }
+        ]
+      },
+      {
+        "name": "Content strategy",
+        "text": "Three pillars, planned from February to April.",
+        "items": [
+          {
+            "file": "dragon-capital-4.jpg",
+            "caption": "Proposed content strategy in three pillars"
+          },
+          {
+            "file": "dragon-capital-5.jpg",
+            "caption": "Content pillars by phase, objective and call to action"
+          },
+          {
+            "file": "dragon-capital-6.jpg",
+            "caption": "Content ideas for the third pillar"
+          }
+        ]
+      },
+      {
+        "name": "Video production",
+        "text": "How the team planned, filmed and edited the video.",
+        "items": [
+          {
+            "file": "dragon-capital-story.jpg",
+            "caption": "Story structure, scene by scene"
+          },
+          {
+            "file": "dragon-capital-production.jpg",
+            "caption": "Production plan, storyboard, locations and roles"
+          },
+          {
+            "file": "dragon-capital-shots.jpg",
+            "caption": "Shot choices, with the reason for each"
+          },
+          {
+            "file": "dragon-capital-edit.jpg",
+            "caption": "Colour grading, voice-over and export"
+          }
+        ]
+      },
+      {
+        "name": "Recognition",
+        "items": [
+          {
+            "file": "dragon-capital-certificate.jpg",
+            "caption": "Certificate for the Grand Prize, Best Strategy and Video. Other names and signatures are covered"
+          }
+        ]
+      }
+    ]
   }
 }

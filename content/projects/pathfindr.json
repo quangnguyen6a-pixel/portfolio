@@ -123,10 +123,51 @@
     "label": "Finalist, among 450+ entries",
     "context": "An AI adoption research project on young adults' prompting, confidence and verification behaviours."
   },
-  "slides": [
-    "Decision problem, research questions and objectives",
-    "Interview guide",
-    "Key insights and recommendations"
-  ],
-  "slidesNoun": "pages"
+  "work": {
+    "intro": "Pages from the research report. Interview transcripts stay private, because participants were promised confidentiality.",
+    "stages": [
+      {
+        "name": "Research design",
+        "text": "What Pathfindr needed to decide, and the questions that would inform it.",
+        "items": [
+          {
+            "file": "pathfindr-1.jpg",
+            "caption": "Decision problem, research questions and objectives"
+          }
+        ]
+      },
+      {
+        "name": "Fieldwork",
+        "text": "One guide and one set of criteria kept twelve interviews comparable.",
+        "items": [
+          {
+            "file": "pathfindr-sample.jpg",
+            "caption": "Who we interviewed, and why each criterion matters"
+          },
+          {
+            "file": "pathfindr-2.jpg",
+            "caption": "Interview guide"
+          }
+        ]
+      },
+      {
+        "name": "Recommendations",
+        "text": "Each theme leads to an action Pathfindr could take.",
+        "items": [
+          {
+            "file": "pathfindr-3.jpg",
+            "caption": "Key themes and brief recommendations"
+          },
+          {
+            "file": "pathfindr-report-1.jpg",
+            "caption": "The learning pathway, and the reasoning behind it"
+          },
+          {
+            "file": "pathfindr-report-2.jpg",
+            "caption": "How the pathway would run, and the case for a verification campaign"
+          }
+        ]
+      }
+    ]
+  }
 }

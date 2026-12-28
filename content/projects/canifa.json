@@ -56,14 +56,80 @@
     }
   },
   "images": [],
-  "slides": [
-    "Why Malaysia, trade and labour",
-    "Global integration and local responsiveness",
-    "Entry through a non-equity joint venture",
-    "Digital sizing solution"
-  ],
   "award": {
     "label": "Finalist",
     "context": "Market screening and an entry strategy that recommended Malaysia."
+  },
+  "work": {
+    "intro": "From reading the market to a launch plan, in the team's own slides.",
+    "stages": [
+      {
+        "name": "Market analysis",
+        "text": "Why Malaysia, and what would have to change for local customers.",
+        "items": [
+          {
+            "file": "canifa-1.jpg",
+            "caption": "Trade and labour conditions"
+          },
+          {
+            "file": "canifa-market.jpg",
+            "caption": "Market growth, local taste and shared suppliers"
+          },
+          {
+            "file": "canifa-2.jpg",
+            "caption": "What to keep global, and what to adapt"
+          }
+        ]
+      },
+      {
+        "name": "Entry strategy",
+        "text": "A partner with stores and customers, rather than a costly start from zero.",
+        "items": [
+          {
+            "file": "canifa-3.jpg",
+            "caption": "Entry through a non-equity joint venture"
+          },
+          {
+            "file": "canifa-partner.jpg",
+            "caption": "What the partner would gain"
+          },
+          {
+            "file": "canifa-timeline.jpg",
+            "caption": "Proposed timeline, from planning to launch"
+          }
+        ]
+      },
+      {
+        "name": "Launch campaign",
+        "text": "Choosing the right size was the customer problem behind the launch idea.",
+        "items": [
+          {
+            "file": "canifa-4.jpg",
+            "caption": "Digital sizing solution"
+          },
+          {
+            "file": "canifa-campaign.jpg",
+            "caption": "Campaign in three phases"
+          },
+          {
+            "file": "canifa-storyboard.jpg",
+            "caption": "Storyboard for the film, drawn by the team"
+          },
+          {
+            "file": "canifa-mirror.jpg",
+            "caption": "Interactive mirror for shopping centres"
+          }
+        ]
+      },
+      {
+        "name": "Recognition",
+        "items": [
+          {
+            "file": "canifa-certificate.jpg",
+            "caption": "Finalist certificate, Semester A 2024. Other names and signatures are covered"
+          }
+        ]
+      }
+    ]
   }
 }

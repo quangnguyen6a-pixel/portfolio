@@ -197,14 +197,39 @@ main > *, .glance-block { position: relative; }
 .video p { margin-top: 0.5rem; }
 .video + .submission { margin-top: clamp(0.75rem, 1.6vw, 1.5rem); }
 
-/* The work a team handed in: slides in a row that is swiped or scrolled */
+/* The evidence: pages of the work, one row for each stage */
 .submission { margin: clamp(2rem, 4vw, 3.5rem) var(--outside) 0; padding: var(--inside); }
 .submission h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; }
-.submission p { margin-top: 0.5rem; }
-.slides { display: grid; grid-auto-flow: column; grid-auto-columns: min(100%, 34rem); gap: 1rem; margin: 1.5rem 0 0; padding-bottom: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--color-primary) transparent; }
-.slides li { scroll-snap-align: start; }
-.slides img { aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--round-inner); background: #fff; box-shadow: inset 0 0 0 1px var(--hairline); }
+.submission > p { max-width: 62ch; margin-top: 0.5rem; }
 .submission .button { margin-top: 1.5rem; }
+.stage { display: grid; gap: 1.1rem 2.5rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid var(--hairline); }
+.stage h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.stage-name p { max-width: 44ch; margin-top: 0.4rem; color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
+.pages { display: grid; gap: 1.5rem 1.25rem; }
+.pages a { display: block; text-decoration: none; }
+.pages img { aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; border-radius: var(--round-inner); background: #fff; box-shadow: 0 0 0 1px var(--hairline); transition: box-shadow 0.22s ease-out, translate 0.25s var(--ease); }
+.pages a:hover img, .pages a:focus-visible img { box-shadow: 0 0 0 3px var(--color-primary), var(--glass-shadow); translate: 0 -3px; }
+.pages span { display: block; margin-top: 0.65rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+.pages a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 36rem) { .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .stage { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); } }
+
+/* One page at a time, over the site. view.js fills it */
+.viewer { width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: none; color: var(--color-ink); overscroll-behavior: contain; }
+.viewer::backdrop { background: rgb(31 27 58 / 0.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.viewer-pane { position: absolute; inset: clamp(0.5rem, 1.6vw, 1.5rem); display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; border-radius: var(--round); background: #fff; }
+.viewer-page { overflow: auto; display: grid; padding: clamp(0.5rem, 1.2vw, 1rem); background: #eceaf6; }
+.viewer-page img { width: auto; max-width: 100%; max-height: 100%; margin: auto; border-radius: 0.5rem; }
+.viewer.is-large .viewer-page { display: block; }
+.viewer.is-large .viewer-page img { width: max(130%, min(1600px, 240%)); max-width: none; max-height: none; }
+.viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.9rem clamp(1rem, 2vw, 1.75rem); }
+.viewer-text { flex: 1 1 18rem; font-size: 1rem; line-height: 1.4; }
+.viewer-text strong { display: block; font-weight: 700; }
+.viewer-count { display: block; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.viewer-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.viewer button { min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1.5px solid var(--hairline); border-radius: 99rem; background: none; color: inherit; font: 500 1rem/1.4 var(--body); cursor: pointer; transition: border-color 0.18s ease-out, color 0.18s ease-out; }
+@media (max-width: 30rem) { .viewer-tools { width: 100%; justify-content: space-between; gap: 0.25rem; } .viewer button { padding-inline: 0.75rem; } }
+.viewer button:hover { border-color: var(--color-primary); color: var(--color-primary); }
 
 /* ---------- Skills, journey and contact ---------- */
 .skills, .timeline { margin: 0 var(--outside) clamp(0.75rem, 1.6vw, 1.5rem); padding: clamp(1.75rem, 4vw, 3.75rem) var(--inside); }

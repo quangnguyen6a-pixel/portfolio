@@ -131,12 +131,89 @@
     "label": "Best Performing Teams",
     "context": "The RMIT screening for a competition that has drawn more than 100,000 students since 2008."
   },
-  "slides": [
-    "Analysis summary, the domestic and global issues with an insight for each",
-    "The connected customer journey, from play to discover, buy and pay",
-    "How one assistant works across selected Tencent services",
-    "Implementation roadmap in four phases",
-    "Global expansion with local partners and enterprise clients",
-    "Execution plan for global expansion in five phases"
-  ]
+  "work": {
+    "intro": "Pages from our handwritten deck for the three-day case. The deck was a team effort, and my part was the solution.",
+    "stages": [
+      {
+        "name": "Analysis",
+        "text": "Two markets, and one issue in each that held growth back.",
+        "items": [
+          {
+            "file": "hsbc-context.jpg",
+            "caption": "Market context at home and abroad"
+          },
+          {
+            "file": "hsbc-user.jpg",
+            "caption": "Domestic target user, and why"
+          },
+          {
+            "file": "hsbc-regulation.jpg",
+            "caption": "The global issue, regulation that differs by market"
+          },
+          {
+            "file": "hsbc-1.jpg",
+            "caption": "Analysis summary, with an insight for each issue"
+          }
+        ]
+      },
+      {
+        "name": "Domestic solution",
+        "text": "One assistant that connects the services people already use.",
+        "items": [
+          {
+            "file": "hsbc-2.jpg",
+            "caption": "The connected customer journey, from play to discover, buy and pay"
+          },
+          {
+            "file": "hsbc-3.jpg",
+            "caption": "How one assistant works across selected Tencent services"
+          },
+          {
+            "file": "hsbc-test.jpg",
+            "caption": "How to test whether connecting services creates value"
+          },
+          {
+            "file": "hsbc-4.jpg",
+            "caption": "Implementation roadmap in four phases"
+          }
+        ]
+      },
+      {
+        "name": "Global solution",
+        "text": "The same core in every market, with local partners for what must change.",
+        "items": [
+          {
+            "file": "hsbc-5.jpg",
+            "caption": "Global expansion with local partners and enterprise clients"
+          },
+          {
+            "file": "hsbc-6.jpg",
+            "caption": "Execution plan for global expansion in five phases"
+          }
+        ]
+      },
+      {
+        "name": "Finance and risk",
+        "text": "The team's forecasts for the case, with the assumptions shown. These are estimates, not results.",
+        "items": [
+          {
+            "file": "hsbc-plan.jpg",
+            "caption": "Implementation plan by quarter"
+          },
+          {
+            "file": "hsbc-cost.jpg",
+            "caption": "Cost breakdown"
+          },
+          {
+            "file": "hsbc-returns.jpg",
+            "caption": "Cash flow and financial returns"
+          },
+          {
+            "file": "hsbc-risk.jpg",
+            "caption": "Risk matrix, scenarios and controls"
+          }
+        ]
+      }
+    ]
+  }
 }

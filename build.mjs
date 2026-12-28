@@ -64,6 +64,7 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <script src="${root}${asset("pick.js")}"></script>
   <script src="${root}${asset("motion.js")}"></script>
   <script src="${root}${asset("play.js")}"></script>
+  <script src="${root}${asset("view.js")}"></script>
   <script src="${root}${asset("track.js")}"></script>${script}
 </body>
 </html>
@@ -327,34 +328,34 @@ const chapters = (project) => `
       </details>`).join("")}
     </div>`;
 
-// The work a team handed in. Files in public/work appear by themselves:
-// <slug>.pdf is the full deck, and <slug>-1.jpg, <slug>-2.jpg and so on are the slides worth showing
-const workFiles = readdirSync("public/work");
 // A video that lives somewhere else, such as Google Drive or YouTube. The site only links to it
 const video = (v) => v ? `
     <section class="video glass">
       <div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div>
       <a class="button" href="${esc(v.url)}" target="_blank" rel="noopener">Watch on ${v.url.includes("drive.google") ? "Google Drive" : "YouTube"}</a>
     </section>` : "";
-const submission = ({ slug, client, slides: titles = [], slidesNoun = "slides", slidesNote }) => {
-  const number = (file) => Number(file.match(/-(\d+)\.\w+$/)[1]);
-  const slides = workFiles.filter((file) => new RegExp(`^${slug}-\\d+\\.(png|jpe?g|webp)$`).test(file)).sort((a, b) => number(a) - number(b));
-  const deck = workFiles.includes(`${slug}.pdf`);
-  if (!slides.length && !deck) return draft && categoryOf[slug].slug === "academic" ? `
-    <section class="submission glass">
-      <h2>Our submission</h2>
-      <p class="need" lang="vi"><strong>Chờ bài làm của bạn.</strong> ${slug}.pdf</p>
-    </section>` : "";
-  return `
-    <section class="submission glass">
-      <h2>Our submission</h2>
-      <p>${slides.length ? `Selected ${slidesNoun} from the work our team handed in. Open one to read it in full size.${slidesNote ? ` ${esc(slidesNote)}` : ""}` : "The work our team handed in."}</p>${slides.length ? `
-      <ul class="slides" tabindex="0" aria-label="Slides from our submission">${slides.map((file, i) => `
-        <li><a href="../work/${file}"><img src="../work/${file}" alt="${esc(titles[i] ?? `${client} submission, slide ${i + 1} of ${slides.length}`)}" loading="lazy"></a></li>`).join("")}
-      </ul>` : ""}${deck ? `
-      <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
-    </section>`;
+// The evidence behind a project: pages from the work itself, in the order the work was done.
+// "work" in the project file lists the stages. The pictures are in public/work. A full deck called <slug>.pdf gets its own button
+const imageSize = (file) => {
+  const data = readFileSync(`public/work/${file}`);
+  for (let at = 2; at < data.length; at += 2 + data.readUInt16BE(at + 2)) {
+    const marker = data[at + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) return `width="${data.readUInt16BE(at + 7)}" height="${data.readUInt16BE(at + 5)}"`;
+  }
+  throw new Error(`${file} is not a JPEG picture`);
 };
+const submission = ({ slug, work }) => work ? `
+    <section class="submission glass" id="work">
+      <h2>${esc(work.heading ?? "Inside the work")}</h2>
+      <p>${esc(work.intro)} Open any page to read it in full size.</p>${work.stages.map((stage) => `
+      <div class="stage">
+        <div class="stage-name"><h3>${esc(stage.name)}</h3>${stage.text ? `<p>${esc(stage.text)}</p>` : ""}</div>
+        <ul class="pages">${stage.items.map(({ file, caption }) => `
+          <li><a href="../work/${esc(file)}" data-view><img src="../work/${esc(file)}" alt="" ${imageSize(file)} loading="lazy"><span>${esc(caption)}</span></a></li>`).join("")}
+        </ul>
+      </div>`).join("")}${existsSync(`public/work/${slug}.pdf`) ? `
+      <a class="button" href="../work/${slug}.pdf">Open the full deck (PDF)</a>` : ""}
+    </section>` : "";
 
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,

@@ -160,13 +160,51 @@
     "label": "Finalist Teams, among 350+ teams",
     "context": "A 72-hour case on omnichannel digital marketing for Pizza 4P's, in the Digital Marketing track."
   },
-  "slides": [
-    "Strategic approach, where brand strength, product advantage and customer desire meet",
-    "The shift in customer behaviour and the strategic mechanism behind it",
-    "Six-week strategic roadmap, with a barrier and an answer for each stage",
-    "Big idea and key message",
-    "Visual identity and art direction",
-    "Customer journey across the six weeks"
-  ],
-  "slidesNote": "The slides are in Vietnamese."
+  "work": {
+    "intro": "Selected slides from the work our team handed in. The slides are in Vietnamese.",
+    "stages": [
+      {
+        "name": "Strategy",
+        "text": "Where the brand could win, and the behaviour it would need to change.",
+        "items": [
+          {
+            "file": "heading-for-the-future-1.jpg",
+            "caption": "Strategic approach, where brand strength, product advantage and customer desire meet"
+          },
+          {
+            "file": "heading-for-the-future-2.jpg",
+            "caption": "The shift in customer behaviour and the strategic mechanism behind it"
+          }
+        ]
+      },
+      {
+        "name": "Creative",
+        "text": "How the strategy becomes an idea people can see.",
+        "items": [
+          {
+            "file": "heading-for-the-future-4.jpg",
+            "caption": "Big idea and key message"
+          },
+          {
+            "file": "heading-for-the-future-5.jpg",
+            "caption": "Visual identity and art direction"
+          }
+        ]
+      },
+      {
+        "name": "Roadmap",
+        "text": "What happens in each of the six weeks, and why in that order.",
+        "items": [
+          {
+            "file": "heading-for-the-future-3.jpg",
+            "caption": "Six-week strategic roadmap, with a barrier and an answer for each stage"
+          },
+          {
+            "file": "heading-for-the-future-6.jpg",
+            "caption": "Customer journey across the six weeks"
+          }
+        ]
+      }
+    ]
+  }
 }

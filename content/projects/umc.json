@@ -65,14 +65,104 @@
     }
   },
   "images": [],
-  "slides": [
-    "Campaign cover",
-    "Key message and tone of voice",
-    "Three-phase execution plan",
-    "First phase, messages inside the hospital"
-  ],
   "award": {
     "label": "Team with the Creative Idea, among 500+ participants",
     "context": "One campaign for a 30th anniversary and for patients who give up on treatment too early."
+  },
+  "work": {
+    "intro": "The campaign from first research to budget and measurement, in the team's own slides.",
+    "stages": [
+      {
+        "name": "Research",
+        "text": "Who the audience is, how they search for care and how the hospital compares online.",
+        "items": [
+          {
+            "file": "umc-research.jpg",
+            "caption": "Review analysis, search behaviour, and a comparison with other hospitals. Reviews by members of the public are blurred"
+          }
+        ]
+      },
+      {
+        "name": "Idea",
+        "text": "One message for a 30th anniversary and for patients who are close to giving up.",
+        "items": [
+          {
+            "file": "umc-1.jpg",
+            "caption": "Campaign title, \"Letters that carry sunshine and draw a rainbow\""
+          },
+          {
+            "file": "umc-2.jpg",
+            "caption": "Key message, theme and tone of voice"
+          }
+        ]
+      },
+      {
+        "name": "Plan",
+        "text": "Three phases, laid out over 13 weeks and five types of channel.",
+        "items": [
+          {
+            "file": "umc-3.jpg",
+            "caption": "Execution plan: objective, key hook and tactics for each phase"
+          },
+          {
+            "file": "umc-media-1.jpg",
+            "caption": "Media plan, phase 1"
+          },
+          {
+            "file": "umc-media-2.jpg",
+            "caption": "Media plan, phase 2"
+          },
+          {
+            "file": "umc-media-3.jpg",
+            "caption": "Media plan, phase 3"
+          }
+        ]
+      },
+      {
+        "name": "Execution",
+        "text": "How each phase would look and work for patients, staff and the public.",
+        "items": [
+          {
+            "file": "umc-4.jpg",
+            "caption": "Phase 1, messages inside the hospital"
+          },
+          {
+            "file": "umc-mosaic.jpg",
+            "caption": "Phase 2, the digital mosaic and its message stations. Comments by members of the public are blurred"
+          },
+          {
+            "file": "umc-video.jpg",
+            "caption": "Phase 3, structure of the branded video"
+          },
+          {
+            "file": "umc-summit.jpg",
+            "caption": "Phase 3, programme for the health conference"
+          }
+        ]
+      },
+      {
+        "name": "Budget and measurement",
+        "text": "What the campaign would cost and how it would be judged. All figures are proposals and targets, not results.",
+        "items": [
+          {
+            "file": "umc-budget.jpg",
+            "caption": "Proposed budget of VND 500 million, split by phase and channel"
+          },
+          {
+            "file": "umc-kpis.jpg",
+            "caption": "Target KPIs for every phase, with the benchmark behind each one"
+          }
+        ]
+      },
+      {
+        "name": "Recognition",
+        "items": [
+          {
+            "file": "umc-certificate.jpg",
+            "caption": "Certificate for the Second Place Team with the Creative Idea. Other names and signatures are covered"
+          }
+        ]
+      }
+    ]
   }
 }
