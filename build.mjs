@@ -1,7 +1,11 @@
 // Turns the files in content/ into a finished website in dist/.
 // Run with: node build.mjs (Node 18 or newer, nothing to install)
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { art } from "./art.mjs";
+
+// Adds a short code taken from the file itself, so a browser never pairs a new page with an old stylesheet
+const asset = (file) => `${file}?v=${createHash("sha256").update(readFileSync(`src/${file}`)).digest("hex").slice(0, 8)}`;
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const esc = (value) =>
@@ -40,9 +44,9 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="${root}style.css">
-  <link rel="stylesheet" href="${root}motion.css">
-  <link rel="stylesheet" href="${root}glass.css">
+  <link rel="stylesheet" href="${root}${asset("style.css")}">
+  <link rel="stylesheet" href="${root}${asset("motion.css")}">
+  <link rel="stylesheet" href="${root}${asset("glass.css")}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,10 +60,10 @@ const page = ({ title, description, root, body, current = "", script = "" }) => 
   </header>
   <main id="main">${body}</main>
   <footer class="site-footer">${esc(site.name)}, Ho Chi Minh City</footer>
-  <script src="${root}field.js"></script>
-  <script src="${root}pick.js"></script>
-  <script src="${root}motion.js"></script>
-  <script src="${root}play.js"></script>${script}
+  <script src="${root}${asset("field.js")}"></script>
+  <script src="${root}${asset("pick.js")}"></script>
+  <script src="${root}${asset("motion.js")}"></script>
+  <script src="${root}${asset("play.js")}"></script>${script}
 </body>
 </html>
 `;
@@ -242,7 +246,7 @@ const home = page({
   title: site.title,
   description: site.description,
   root: "",
-  script: `\n  <script src="lens.js"></script>`,
+  script: `\n  <script src="${asset("lens.js")}"></script>`,
   body: `
     <div class="top">
     <section class="hero" id="hero">
