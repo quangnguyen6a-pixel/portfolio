@@ -370,6 +370,17 @@ const submission = ({ slug, work }) => {
     </section>`;
 };
 
+// The certificate stands on its own, after the work it was given for
+const recognition = (project) => project.recognition ? `
+    <section class="recognition glass" id="recognition">
+      <div><h2>Recognition</h2>
+        <p class="figure">${esc(project.figure)}${project.title ? `<span>${esc(project.title)}</span>` : ""}</p>
+        <p class="label">${esc(project.recognition.label ?? project.label)}</p>
+        <p class="recognition-text">${esc(project.recognition.text)}</p></div>
+      <figure><a href="../work/${esc(project.recognition.file)}" data-view data-name="Recognition" data-caption="${esc(project.recognition.text)}"><img src="../work/${esc(project.recognition.file)}" alt="${esc(`Certificate, ${project.client}`)}" ${imageSize(project.recognition.file)} loading="lazy"></a>
+        <figcaption>${esc(project.recognition.note)}</figcaption></figure>
+    </section>` : "";
+
 const categoryPage = (category) => page({
   title: `${category.name}, ${site.name}`,
   description: category.line,
@@ -406,7 +417,7 @@ const casePage = (project, next) => page({
     </div>
     <dl class="facts glass">${Object.entries({ ...project.facts, ...(project.status && { Status: project.status }) }).map(([label, value]) => `
       <div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}
-    </dl>${numbersBand(project)}${chapters(project)}${video(project.video)}${submission(project)}${articles(project.articles)}${figures(project.images)}
+    </dl>${numbersBand(project)}${chapters(project)}${video(project.video)}${submission(project)}${recognition(project)}${articles(project.articles)}${figures(project.images)}
 ${next ? `
     <h2 class="wall-title">Explore next</h2>
     <div class="wall is-single">${block(next, "../", "h3")}

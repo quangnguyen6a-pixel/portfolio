@@ -120,16 +120,13 @@
             "caption": "Interactive mirror for shopping centres"
           }
         ]
-      },
-      {
-        "name": "Recognition",
-        "items": [
-          {
-            "file": "canifa-certificate.jpg",
-            "caption": "Finalist certificate, Semester A 2024. Other names and signatures are covered"
-          }
-        ]
       }
     ]
+  },
+  "recognition": {
+    "label": "Shortlisted for the client pitching session",
+    "file": "canifa-certificate.jpg",
+    "text": "CANIFA internationalisation project, Semester A 2024",
+    "note": "Other names and signatures on the certificate are covered."
   }
 }

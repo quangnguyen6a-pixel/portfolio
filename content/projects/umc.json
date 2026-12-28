@@ -153,16 +153,12 @@
             "caption": "Target KPIs for every phase, with the benchmark behind each one"
           }
         ]
-      },
-      {
-        "name": "Recognition",
-        "items": [
-          {
-            "file": "umc-certificate.jpg",
-            "caption": "Certificate for the Second Place Team with the Creative Idea. Other names and signatures are covered"
-          }
-        ]
       }
     ]
+  },
+  "recognition": {
+    "file": "umc-certificate.jpg",
+    "text": "University Medical Centre HCMC pitching competition, 2024",
+    "note": "Other names and signatures on the certificate are covered."
   }
 }

@@ -53,6 +53,8 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Bằng chứng của từng dự án ("Inside the work"):** thả ảnh `.jpg` vào `public/work/`, rồi thêm tên file và chú thích vào `work` trong file dự án. `stages` là các bước làm việc theo thứ tự, mỗi bước có `name`, `text` và `items`. Các trang tự xếp thành carousel, tên bước là nút nhảy tới bước đó. Có bài đầy đủ thì đặt tên `<slug>.pdf`, nút mở bài tự hiện. Trước khi thả, xóa tên, mã số sinh viên, số điện thoại, email của người khác và số liệu nội bộ của công ty.
 
+**Giấy chứng nhận:** `recognition` trong file dự án, gồm `file` (ảnh trong `public/work/`), `text` và `note`. Mục Recognition tự hiện ngay sau phần bằng chứng.
+
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 
 **Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `house`, `slice`.

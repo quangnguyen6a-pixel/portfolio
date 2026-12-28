@@ -139,16 +139,12 @@
             "caption": "Colour grading, voice-over and export"
           }
         ]
-      },
-      {
-        "name": "Recognition",
-        "items": [
-          {
-            "file": "dragon-capital-certificate.jpg",
-            "caption": "Certificate for the Grand Prize, Best Strategy and Video. Other names and signatures are covered"
-          }
-        ]
       }
     ]
+  },
+  "recognition": {
+    "file": "dragon-capital-certificate.jpg",
+    "text": "Dragon Capital client project, Semester C 2024",
+    "note": "Other names and signatures on the certificate are covered."
   }
 }
