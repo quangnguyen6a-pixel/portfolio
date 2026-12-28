@@ -5,83 +5,98 @@
 .top, .page-head, .case-hero, .contact { position: relative; isolation: isolate; }
 .field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 
-/* ---------- Drawing style ---------- */
-.art { display: block; overflow: visible; stroke-width: 9; stroke-linejoin: miter; }
+/* ---------- Illustrations: glass with colour behind it ---------- */
+/* hue is the Q's blue running into lilac. glow is the second light, which changes with the category */
+.art { --glow-1: #ffd873; --glow-2: #ff9d76; display: block; overflow: visible; }
+.academic .art { --glow-1: #ffb199; --glow-2: #ff7a59; }
 .art * { transform-box: fill-box; transform-origin: center; }
-.art .paper { fill: var(--color-surface); stroke: var(--color-ink); }
-.art .accent { fill: var(--color-primary); stroke: var(--color-ink); }
+.art .hue-1 { stop-color: var(--color-primary); }
+.art .hue-2 { stop-color: #7a68f0; }
+.art .hue-3 { stop-color: #b79bff; }
+.art .glow-1 { stop-color: var(--glow-1); }
+.art .glow-2 { stop-color: var(--glow-2); }
+.art .pane { stroke-width: 2; }
+.art .shade { fill: rgb(58 48 130 / 0.3); translate: 0 8px; }
 .art .ink { fill: var(--color-ink); }
-.art .line { fill: none; stroke: var(--color-ink); stroke-dasharray: 1.01; }
-.art .white { stroke: var(--color-surface); }
+.art .soft { fill: rgb(58 48 130 / 0.2); }
+.art .light { fill: rgb(255 255 255 / 0.85); }
+.art .hub, .art .pearl { fill: #fff; }
+.art .pearl { stroke: rgb(58 48 130 / 0.16); stroke-width: 1.5; }
+.art .rim { fill: none; stroke: rgb(255 255 255 / 0.55); stroke-width: 2; }
+.art .round { stroke-width: 10; stroke-linejoin: round; }
+.art .line { fill: none; stroke: var(--color-ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.art .thin { stroke-width: 4; }
+.art .cut { stroke: rgb(58 48 130 / 0.26); stroke-width: 3; }
+.art .road { stroke: rgb(58 48 130 / 0.26); }
+.art .white { stroke: #fff; }
+.art .write { stroke-dasharray: 1.01 1.3; }
+.art .sheen { opacity: 0; }
 
-/* ---------- Illustrations: wait on the first frame, then play ---------- */
+/* Depth: what is behind the glass drifts one way, what lies on it the other. play.js sets --mx and --my */
+.art .far, .art .near, .art .follow { transition: translate 0.6s var(--ease); }
+.art .far { translate: calc(var(--mx, 0) * 9px) calc(var(--my, 0) * 7px); }
+.art .near { translate: calc(var(--mx, 0) * -3px) calc(var(--my, 0) * -2px); }
+.art .follow { translate: calc(var(--mx, 0) * 26px) calc(var(--my, 0) * 11px); }
+
+/* They wait until they are in view. First the glass settles, then colour comes out from behind it, then the detail.
+   --late holds the last move back until the rest has arrived. Pointing at a card plays only that last move again */
 .motion .art[class] * { animation-play-state: paused; animation-fill-mode: both; }
 .motion .art.play * { animation-play-state: running; }
+.art { --late: 1.15s; }
+.art.again { --late: 0s; }
 
-.motion .lid { animation: lid 2.4s ease-in-out; }
-.motion .pupil { animation: look 2.4s ease-in-out; }
-.motion .pupil .line { animation: write 0.6s 1.9s ease-out; }
-@keyframes lid { 0%, 8% { transform: scaleY(0.04); } 24%, 60% { transform: none; } 66% { transform: scaleY(0.04); } 74%, 100% { transform: none; } }
-@keyframes look { 0%, 28% { transform: none; } 36%, 44% { transform: translateX(-34px); } 52%, 60% { transform: translateX(34px); } 72%, 100% { transform: none; } }
+.motion .body { animation: settle-in 0.9s var(--ease); }
+.motion .emerge { animation: emerge 1.3s calc(0.2s + var(--n) * 0.12s) var(--ease); }
+.motion .arrive { animation: arrive 0.8s calc(0.4s + var(--n) * 0.1s) var(--ease); }
+.motion .typed { transform-origin: left; animation: type 0.9s 0.5s var(--ease); }
+.motion .write { animation: write 1.1s 0.75s cubic-bezier(0.45, 0, 0.2, 1); }
+.motion .write.late { animation-delay: 1.15s; }
+.motion .road { animation-delay: 0.2s; }
+.motion .sheen { animation: sheen 1.5s var(--late) ease-in-out; }
+@keyframes settle-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+@keyframes emerge { from { opacity: 0; transform: translateY(18px) scale(0.55); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
+@keyframes type { from { opacity: 0; transform: scaleX(0.05); } }
+@keyframes write { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes sheen { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateX(340px); } }
 
-.motion .typed { transform-origin: left; animation: type 0.9s steps(8); }
-.motion .climb { animation: climb 0.8s 1.1s cubic-bezier(0.6, 0, 0.2, 1); }
-.motion .drop.one { animation: drop 0.45s 1.45s ease-in-out; }
-.motion .drop.two { animation: drop 0.45s 1.2s ease-in-out; }
-@keyframes type { from { transform: scaleX(0); } }
-@keyframes climb { from { transform: translateY(88px); } }
-@keyframes drop { from { transform: translateY(-44px); } }
-
-.motion .sheet { animation: sheet 0.5s ease-out; }
-.motion .w1 { animation: write 0.45s 0.5s linear; }
-.motion .w2 { animation: write 0.45s 0.95s linear; }
-.motion .w3 { animation: write 0.3s 1.4s linear; }
-.motion .peak { transform-origin: bottom; animation: rise 0.55s 1.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
-@keyframes sheet { from { transform: translateY(24px) rotate(-8deg); } }
-@keyframes write { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
-@keyframes rise { from { transform: scaleY(0); } }
-
-.motion .beat { animation: write 1.8s linear; }
-.motion .heart { animation: heart 1.8s ease-in-out; }
-@keyframes heart { 0%, 34% { transform: scale(0.86); } 42% { transform: scale(1.06); } 50% { transform: scale(0.9); } 58% { transform: scale(1.06); } 72%, 100% { transform: none; } }
-
-.motion .dot { animation: pop 0.25s ease-out; }
-.motion .d1 { animation-delay: 0.45s; }
-.motion .d2 { animation-delay: 0.65s; }
-.motion .d3 { animation-delay: 0.85s; }
-.motion .d4 { animation-delay: 1.05s; }
-.motion .shirt { animation: travel 1.5s 0.2s ease-in-out; }
-.motion .land { animation: pop 0.45s 1.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
-@keyframes pop { from { transform: scale(0); } }
+/* One small move for each drawing, all with the same slow curve */
+.motion .act { animation: 1.4s var(--late) ease-in-out; }
+.motion .look { animation-name: look; animation-duration: 2.2s; }
+.motion .climb { animation: climb 1s calc(var(--late) - 0.35s) cubic-bezier(0.6, 0, 0.2, 1); }
+.motion .drop { animation: drop 1s calc(var(--late) - 0.35s) cubic-bezier(0.6, 0, 0.2, 1); }
+.motion .sun { animation-name: sun; }
+.motion .grow { transform-origin: bottom; animation-name: grow; }
+.motion .beat { animation-name: beat; }
+.motion .travels { animation: travel 1.7s calc(var(--late) - 0.55s) cubic-bezier(0.5, 0, 0.2, 1); }
+.motion .nod, .motion .serve, .motion .hop { animation-name: nod; }
+.motion .serve { animation-name: serve; }
+.motion .hop { animation-name: hop; }
+.motion .lift { transform-origin: bottom; animation-name: grow; }
+.motion .glow { animation: glow 1.4s var(--late) ease-out; }
+.motion .art-route .body { animation: drive 1.7s 0.15s cubic-bezier(0.16, 0.8, 0.24, 1); }
+.motion .art-route.again .body { animation: ride 1.4s ease-in-out; }
+.motion .art-eye .body { animation: open 1s var(--ease); }
+@keyframes look { 0%, 100% { transform: none; } 28%, 40% { transform: translateX(-22px); } 66%, 78% { transform: translateX(22px); } }
+@keyframes climb { from { transform: translateY(66px); } }
+@keyframes drop { from { transform: translateY(-34px); } }
+@keyframes sun { 0%, 100% { transform: none; } 50% { transform: translateY(-9px) scale(1.06); } }
+@keyframes grow { 0%, 100% { transform: none; } 50% { transform: scaleY(1.07); } }
+@keyframes beat { 0%, 44%, 100% { transform: none; } 20%, 66% { transform: scale(1.06); } }
+@keyframes nod { 0%, 100% { transform: none; } 50% { transform: scale(1.07); } }
+@keyframes serve { 0%, 100% { transform: none; } 50% { transform: translate(9px, -9px) rotate(4deg); } }
+@keyframes hop { 0%, 100% { transform: none; } 45% { transform: translateY(-11px); } }
+@keyframes glow { from { opacity: 0; } }
+@keyframes drive { from { opacity: 0; transform: translateX(-70px); } 30% { opacity: 1; } }
+@keyframes ride { 0%, 100% { transform: none; } 50% { transform: translateX(9px); } }
+@keyframes open { from { opacity: 0; transform: scaleY(0.12); } 25% { opacity: 1; } }
 @keyframes travel {
-  0% { transform: translate(-106px, -66px) scale(0.4); }
-  30% { transform: translate(-66px, -104px) scale(0.55) rotate(-10deg); }
-  60% { transform: translate(-12px, -98px) scale(0.75) rotate(8deg); }
+  0% { opacity: 0; transform: translate(-98px, -42px) scale(0.3); }
+  12% { opacity: 1; }
+  45% { transform: translate(-62px, -108px) scale(0.5) rotate(-8deg); }
+  75% { transform: translate(-14px, -48px) scale(0.85) rotate(5deg); }
   100% { transform: none; }
 }
-
-.motion .road { animation: write 0.6s linear; }
-.motion .bus { animation: drive 1.3s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.motion .stop { animation: pop 0.4s 1.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
-@keyframes drive { from { transform: translateX(-60px) scaleX(0.5); opacity: 0; } 12% { opacity: 1; } }
-
-.motion .bubble { animation: sheet 0.5s ease-out; }
-.motion .a1 { animation: write 0.5s 0.5s linear; }
-.motion .a2 { animation: write 0.4s 1s linear; }
-.motion .check { animation: pop 0.45s 1.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.motion .tick { animation: write 0.35s 1.85s ease-out; }
-
-.motion .step { transform-origin: bottom; animation: rise 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.motion .s2 { animation-delay: 0.35s; }
-.motion .s1 { animation-delay: 0.7s; }
-.motion .head { animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.motion .h3 { animation-delay: 1.15s; }
-.motion .h2 { animation-delay: 1.35s; }
-.motion .h1 { animation-delay: 1.55s; }
-
-.motion .cut { animation: write 0.8s 0.2s linear; }
-.motion .piece { animation: serve 0.7s 1.1s cubic-bezier(0.3, 1.5, 0.5, 1); }
-@keyframes serve { from { transform: translate(-18px, 18px); } }
 
 /* ---------- Hero: the Q draws itself before it sweeps the headline ---------- */
 .motion .hero.is-drawing .lens-ring circle { stroke-dasharray: 1.01; animation: write 0.7s ease-in-out both; }

@@ -55,7 +55,7 @@ Nội dung nằm trong `content/`, giao diện nằm trong `src/`. Mỗi lần b
 
 **Bài viết chọn lọc:** sửa `articles` trong `content/projects/savills.json`.
 
-**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `slice`.
+**Thêm dự án:** nhân bản một file trong `content/projects/`, đổi `slug`, `order` và nội dung, rồi thêm `slug` đó vào `projects` của một nhóm trong `categories`. Dự án tự lấy màu của nhóm. Hình có sẵn (`art`): `eye`, `search`, `brief`, `pulse`, `travel`, `route`, `ask`, `podium`, `house`, `slice`.
 
 **Quy ước chữ:** tiếng Anh kiểu Anh, ngày viết như `Jun–Sep 2026`, giải thưởng viết hoa như `Top 5 Finalist`.
 

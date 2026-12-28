@@ -114,6 +114,7 @@ main > *, .glance-block { position: relative; }
 .is-academic::before { left: 52%; top: -4.5rem; }
 .is-leadership::before { left: -5%; top: 2%; }
 .page-head::before { --shape-size: clamp(15rem, 38vw, 36rem); right: 4%; top: 50%; }
+.case-hero.academic { --heart: none; } /* the drawing stands where the middle of the flower would be */
 .case-hero::before { --shape-size: clamp(13rem, 33vw, 32rem); right: 1%; top: 50%; }
 
 /* ---------- Header ---------- */

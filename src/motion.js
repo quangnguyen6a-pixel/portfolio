@@ -23,17 +23,17 @@ function startMotion() {
   });
   document.querySelectorAll(".art, .contact, .stat, .awards li, .band li").forEach((item) => watcher.observe(item));
 
-  // Pointing at a project plays its illustration again, once the last run is over
+  // Pointing at a project lets the light cross its glass and plays the drawing's own small move again
   document.querySelectorAll(".block").forEach((block) => {
     const picture = block.querySelector(".art");
     if (!picture) return;
     const replay = () => {
-      if (picture.getAnimations({ subtree: true }).some((a) => a.playState !== "finished")) return;
-      picture.classList.remove("play");
-      picture.querySelectorAll("*").forEach((part) => { part.style.animation = "none"; });
+      if (!picture.matches(".play") || picture.getAnimations({ subtree: true }).some((a) => a.playState !== "finished")) return;
+      const parts = picture.querySelectorAll(".act, .sheen, .art-route .body");
+      picture.classList.add("again");
+      parts.forEach((part) => { part.style.animation = "none"; });
       picture.getBoundingClientRect();
-      picture.querySelectorAll("*").forEach((part) => { part.style.animation = ""; });
-      picture.classList.add("play");
+      parts.forEach((part) => { part.style.animation = ""; });
     };
     block.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") replay(); });
     block.addEventListener("focus", replay);
